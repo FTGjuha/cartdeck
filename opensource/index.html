@@ -4,119 +4,145 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open Source Notices — CartDeck</title>
-  <meta name="description" content="Open-source licenses, upstream credits, and GPL/AGPL/MPL source code availability for CartDeck.">
+  <meta name="description" content="Open-source licenses, upstream credits, and GPL/AGPL/MPL source availability for CartDeck.">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="wrap">
+    <header class="header">
       <a class="brand" href="../">
-        <span class="brand-badge">CD</span>
-        <span>CART·DECK</span>
+        <img class="brand-icon" src="../icon.png" alt="CartDeck icon" width="28" height="28">
+        <span class="brand-name">CartDeck</span>
       </a>
-      <nav class="nav-group">
-        <a class="nav-link" href="../"><span data-lang="en">Support</span><span data-lang="ko">지원 · FAQ</span></a>
-        <a class="nav-link" href="../privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
-        <a class="nav-link active" href="./"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
-        <div class="lang-toggle" role="group" aria-label="Language">
+      <nav class="nav" aria-label="Main">
+        <a href="../"><span data-lang="en">Support</span><span data-lang="ko">지원</span></a>
+        <a href="../privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보</span></a>
+        <a class="active" href="./"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
+        <span class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
           <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">한국어</button>
-        </div>
+        </span>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">
-        <span data-lang="en">GPL / AGPL / MPL Transparency</span>
-        <span data-lang="ko">GPL / AGPL / MPL 오픈소스 투명 공개</span>
-      </div>
-      <h1>
-        <span data-lang="en">Open Source Licenses &amp; Credits</span>
-        <span data-lang="ko">오픈소스 라이선스 및 고지</span>
-      </h1>
-      <p>
-        <span data-lang="en">CartDeck is built on open-source emulation technology and respects the licenses of all upstream authors. Full license texts are bundled directly inside the app under Settings → Open Source Licenses.</span>
-        <span data-lang="ko">CartDeck은 오픈소스 에뮬레이션 기술 위에 제작되었으며 모든 업스트림 개발자의 라이선스를 준수합니다. 각 컴포넌트의 전문 라이선스는 앱 내 설정 → 오픈소스 라이선스에서도 확인할 수 있습니다.</span>
-      </p>
-    </section>
+    <main>
+      <section class="intro">
+        <div class="intro-meta">
+          <span data-lang="en">Licenses &amp; Attributions &middot; v1.0</span>
+          <span data-lang="ko">라이선스 및 출처 고지 &middot; v1.0</span>
+        </div>
+        <h1>
+          <span data-lang="en">Open Source Notices</span>
+          <span data-lang="ko">오픈소스 라이선스</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="en">CartDeck is built on open-source emulation software. Complete license texts are also bundled inside the app under Settings → Open Source Licenses.</span>
+          <span data-lang="ko">CartDeck은 오픈소스 에뮬레이션 프로젝트 위에 제작되었습니다. 각 컴포넌트의 전문 라이선스는 앱 내 설정 → 오픈소스 라이선스에서도 확인할 수 있습니다.</span>
+        </p>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Frontend &amp; Graphics Layer</span>
-        <span data-lang="ko">프론트엔드 및 그래픽 레이어</span>
-      </h2>
-      <ul>
-        <li><strong>RetroArch (libretro frontend)</strong> — <code>GPL-3.0</code> · <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener">github.com/libretro/RetroArch</a></li>
-        <li><strong>MoltenVK (Vulkan-on-Metal portability layer)</strong> — <code>Apache-2.0</code> · <a href="https://github.com/KhronosGroup/MoltenVK" target="_blank" rel="noopener">github.com/KhronosGroup/MoltenVK</a></li>
-        <li><strong>libarchive / zstd / zlib / libpng / stb / minizip</strong> — Permissive BSD / MIT / Zlib licenses</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span data-lang="en">Bundled Libretro Cores (v1.0 — 13 Cores / 17 Systems)</span>
-        <span data-lang="ko">탑재 Libretro 코어 (v1.0 — 13코어 / 17종 기종)</span>
-      </h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Core</th>
-              <th>Systems</th>
-              <th>License</th>
-              <th>Upstream Source</th>
-            </tr>
-          </thead>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Core Layer</span>
+          <span data-lang="ko">프론트엔드 · 그래픽</span>
+        </p>
+        <h2>
+          <span data-lang="en">Frontend &amp; Libraries</span>
+          <span data-lang="ko">기반 프레임워크 및 라이브러리</span>
+        </h2>
+        <table class="kv-table">
           <tbody>
-            <tr><td><strong>Azahar</strong></td><td>Nintendo 3DS</td><td><code>GPL-2.0-or-later</code></td><td><a href="https://github.com/azahar-emu/azahar" target="_blank" rel="noopener">azahar-emu/azahar</a></td></tr>
-            <tr><td><strong>Gambatte</strong></td><td>GB, GBC</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/gambatte-libretro/tree/13b7af780e9893ae62cc24d567591b5eb6a6dd72" target="_blank" rel="noopener">libretro/gambatte-libretro</a></td></tr>
-            <tr><td><strong>mGBA</strong></td><td>GBA</td><td><code>MPL-2.0</code></td><td><a href="https://github.com/mgba-emu/mgba/tree/affc86e4c07b6e1e8363e0bc1c5ffb813a2e32c9" target="_blank" rel="noopener">mgba-emu/mgba</a></td></tr>
-            <tr><td><strong>melonDS DS</strong></td><td>Nintendo DS</td><td><code>GPL-3.0-or-later</code></td><td><a href="https://github.com/JesseTG/melonds-ds/tree/33c48260402865ef77667487528efd5ca7ce1233" target="_blank" rel="noopener">JesseTG/melonds-ds</a></td></tr>
-            <tr><td><strong>Nestopia</strong></td><td>NES, FDS</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/nestopia/tree/51ad831fcd9f10a02dcb0cbf398c2cd1b028765e" target="_blank" rel="noopener">libretro/nestopia</a></td></tr>
-            <tr><td><strong>bsnes</strong></td><td>SNES</td><td><code>GPL-3.0</code></td><td><a href="https://github.com/libretro/bsnes-libretro/tree/b51612a74c4ff4b91aa55eb094940d9d848e0e96" target="_blank" rel="noopener">libretro/bsnes-libretro</a></td></tr>
-            <tr><td><strong>ClownMDEmu</strong></td><td>Mega Drive / Genesis</td><td><code>AGPL-3.0-or-later</code></td><td><a href="https://github.com/Clownacy/clownmdemu-libretro/tree/7770bd40d73f6ea532dab580ad3b51b0f414f6c4" target="_blank" rel="noopener">Clownacy/clownmdemu-libretro</a></td></tr>
-            <tr><td><strong>Gearsystem</strong></td><td>Master System, Game Gear, SG-1000</td><td><code>GPL-3.0</code></td><td><a href="https://github.com/drhelius/Gearsystem/tree/684908d266fc1fdb1f9835f4c3f06d0a32b3a581" target="_blank" rel="noopener">drhelius/Gearsystem</a></td></tr>
-            <tr><td><strong>PCSX-ReARMed</strong></td><td>PlayStation (PS1)</td><td><code>GPL-2.0-or-later</code></td><td><a href="https://github.com/libretro/pcsx_rearmed/tree/0f544ce1d18ac7dd114cb8f5507f01a29d3cd58c" target="_blank" rel="noopener">libretro/pcsx_rearmed</a></td></tr>
-            <tr><td><strong>PPSSPP</strong></td><td>PlayStation Portable (PSP)</td><td><code>GPL-2.0-or-later</code></td><td><a href="https://github.com/hrydgard/ppsspp/tree/fa50bb1976065c4f8b1b47af227d367fe9771555" target="_blank" rel="noopener">hrydgard/ppsspp</a></td></tr>
-            <tr><td><strong>Mupen64Plus-Next</strong></td><td>Nintendo 64</td><td><code>GPL-2.0-or-later</code></td><td><a href="https://github.com/libretro/mupen64plus-libretro-nx/tree/8623e490a8773fcb6c10f424cebbdb0ac44e88ea" target="_blank" rel="noopener">libretro/mupen64plus-libretro-nx</a></td></tr>
-            <tr><td><strong>MAME</strong></td><td>Arcade</td><td><code>GPL-2.0-or-later</code></td><td><a href="https://github.com/libretro/mame/tree/5f5a07748ce5c239c4118463ce8e6473743d4859" target="_blank" rel="noopener">libretro/mame</a></td></tr>
-            <tr><td><strong>Beetle PCE</strong></td><td>PC Engine / TurboGrafx-16</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/beetle-pce-libretro/tree/974fe085a9842be2069afc95beaf469a90e9ae44" target="_blank" rel="noopener">libretro/beetle-pce-libretro</a></td></tr>
+            <tr>
+              <th>RetroArch</th>
+              <td><code>GPL-3.0</code> &middot; <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener">github.com/libretro/RetroArch</a></td>
+            </tr>
+            <tr>
+              <th>MoltenVK</th>
+              <td><code>Apache-2.0</code> &middot; <a href="https://github.com/KhronosGroup/MoltenVK" target="_blank" rel="noopener">github.com/KhronosGroup/MoltenVK</a></td>
+            </tr>
+            <tr>
+              <th>Support Libs</th>
+              <td>libarchive, zstd, zlib, libpng, stb, minizip (BSD / MIT / Zlib)</td>
+            </tr>
           </tbody>
         </table>
-      </div>
-    </section>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Source Code Availability (GPL / AGPL / MPL)</span>
-        <span data-lang="ko">소스 코드 제공 안내 (GPL / AGPL / MPL)</span>
-      </h2>
-      <p data-lang="en">In accordance with the GNU General Public License (GPL v2/v3), GNU Affero General Public License (AGPL v3), and Mozilla Public License (MPL v2), complete corresponding source code and CartDeck-specific patches for RetroArch and modified open-source libretro cores are provided via our public GitHub repository and upon written request via email.</p>
-      <p data-lang="ko">GNU GPL v2/v3, AGPL v3, MPL v2 라이선스에 따라, CartDeck에 사용된 RetroArch 및 수정된 오픈소스 코어의 소스 코드와 패치는 공개 GitHub 저장소 및 이메일 요청을 통해 제공됩니다.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://github.com/FTGjuha/cartdeck" target="_blank" rel="noopener">
-          <span data-lang="en">GitHub Repository (FTGjuha/cartdeck)</span>
-          <span data-lang="ko">GitHub 저장소 바로가기 (FTGjuha/cartdeck)</span>
-        </a>
-        <a class="btn btn-secondary" href="mailto:pmjuha@gmail.com?subject=CartDeck%20Source%20Code%20Request">
-          <span data-lang="en">Request Source via Email</span>
-          <span data-lang="ko">이메일로 소스 요청</span>
-        </a>
-      </div>
-    </section>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Emulation Cores</span>
+          <span data-lang="ko">탑재 코어</span>
+        </p>
+        <h2>
+          <span data-lang="en">13 Bundled Cores (17 Systems)</span>
+          <span data-lang="ko">탑재 Libretro 코어 13종 (17개 기종)</span>
+        </h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Core</th>
+                <th>Systems</th>
+                <th>License</th>
+                <th>Upstream</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Azahar</td><td>Nintendo 3DS</td><td><code>GPL-2.0+</code></td><td><a href="https://github.com/azahar-emu/azahar" target="_blank" rel="noopener">azahar</a></td></tr>
+              <tr><td>Gambatte</td><td>GB, GBC</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/gambatte-libretro/tree/13b7af780e9893ae62cc24d567591b5eb6a6dd72" target="_blank" rel="noopener">gambatte</a></td></tr>
+              <tr><td>mGBA</td><td>GBA</td><td><code>MPL-2.0</code></td><td><a href="https://github.com/mgba-emu/mgba/tree/affc86e4c07b6e1e8363e0bc1c5ffb813a2e32c9" target="_blank" rel="noopener">mgba</a></td></tr>
+              <tr><td>melonDS DS</td><td>Nintendo DS</td><td><code>GPL-3.0+</code></td><td><a href="https://github.com/JesseTG/melonds-ds/tree/33c48260402865ef77667487528efd5ca7ce1233" target="_blank" rel="noopener">melonds-ds</a></td></tr>
+              <tr><td>Nestopia</td><td>NES, FDS</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/nestopia/tree/51ad831fcd9f10a02dcb0cbf398c2cd1b028765e" target="_blank" rel="noopener">nestopia</a></td></tr>
+              <tr><td>bsnes</td><td>SNES</td><td><code>GPL-3.0</code></td><td><a href="https://github.com/libretro/bsnes-libretro/tree/b51612a74c4ff4b91aa55eb094940d9d848e0e96" target="_blank" rel="noopener">bsnes</a></td></tr>
+              <tr><td>ClownMDEmu</td><td>Mega Drive / Genesis</td><td><code>AGPL-3.0+</code></td><td><a href="https://github.com/Clownacy/clownmdemu-libretro/tree/7770bd40d73f6ea532dab580ad3b51b0f414f6c4" target="_blank" rel="noopener">clownmdemu</a></td></tr>
+              <tr><td>Gearsystem</td><td>SMS, GG, SG-1000</td><td><code>GPL-3.0</code></td><td><a href="https://github.com/drhelius/Gearsystem/tree/684908d266fc1fdb1f9835f4c3f06d0a32b3a581" target="_blank" rel="noopener">gearsystem</a></td></tr>
+              <tr><td>PCSX-ReARMed</td><td>PlayStation (PS1)</td><td><code>GPL-2.0+</code></td><td><a href="https://github.com/libretro/pcsx_rearmed/tree/0f544ce1d18ac7dd114cb8f5507f01a29d3cd58c" target="_blank" rel="noopener">pcsx_rearmed</a></td></tr>
+              <tr><td>PPSSPP</td><td>PSP</td><td><code>GPL-2.0+</code></td><td><a href="https://github.com/hrydgard/ppsspp/tree/fa50bb1976065c4f8b1b47af227d367fe9771555" target="_blank" rel="noopener">ppsspp</a></td></tr>
+              <tr><td>Mupen64Plus-Next</td><td>Nintendo 64</td><td><code>GPL-2.0+</code></td><td><a href="https://github.com/libretro/mupen64plus-libretro-nx/tree/8623e490a8773fcb6c10f424cebbdb0ac44e88ea" target="_blank" rel="noopener">mupen64plus</a></td></tr>
+              <tr><td>MAME</td><td>Arcade</td><td><code>GPL-2.0+</code></td><td><a href="https://github.com/libretro/mame/tree/5f5a07748ce5c239c4118463ce8e6473743d4859" target="_blank" rel="noopener">mame</a></td></tr>
+              <tr><td>Beetle PCE</td><td>PC Engine / TG-16</td><td><code>GPL-2.0</code></td><td><a href="https://github.com/libretro/beetle-pce-libretro/tree/974fe085a9842be2069afc95beaf469a90e9ae44" target="_blank" rel="noopener">beetle-pce</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Trademarks</span>
-        <span data-lang="ko">상표권 고지</span>
-      </h2>
-      <p data-lang="en">CartDeck is an independent application and is not affiliated with, endorsed by, or sponsored by Nintendo, Sony Interactive Entertainment, Sega, NEC, or any other hardware manufacturer. All console names are used strictly to identify compatible open-source emulation systems.</p>
-      <p data-lang="ko">CartDeck은 독립적인 애플리케이션이며 Nintendo, Sony Interactive Entertainment, Sega, NEC 등 어떠한 콘솔 제조사와도 제휴·후원·승인 관계가 없습니다. 모든 기종 명칭은 호환되는 오픈소스 에뮬레이션 시스템 식별 목적으로만 사용됩니다.</p>
-    </section>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Source Availability</span>
+          <span data-lang="ko">소스 코드 제공</span>
+        </p>
+        <h2>
+          <span data-lang="en">Corresponding Source (GPL / AGPL / MPL)</span>
+          <span data-lang="ko">오픈소스 코드 및 패치 안내</span>
+        </h2>
+        <p data-lang="en">Corresponding source code and CartDeck-specific patches for RetroArch and modified open-source libretro cores are available via our public GitHub repository or upon written request by email.</p>
+        <p data-lang="ko">GNU GPL v2/v3, AGPL v3, MPL v2 라이선스에 따라 RetroArch 및 수정된 오픈소스 코어의 소스 코드와 패치는 공개 GitHub 저장소 및 이메일 요청을 통해 제공됩니다.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/FTGjuha/cartdeck" target="_blank" rel="noopener">github.com/FTGjuha/cartdeck</a>
+          <a class="btn btn-ghost" href="mailto:pmjuha@gmail.com?subject=CartDeck%20Source%20Code%20Request">pmjuha@gmail.com</a>
+        </div>
+      </section>
 
-    <footer>
-      <span>&copy; 2026 CartDeck (Juha Jung).</span>
-      <span><a href="../">Support</a> &middot; <a href="../privacy/">Privacy</a> &middot; <a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a></span>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Trademarks</span>
+          <span data-lang="ko">상표권</span>
+        </p>
+        <p data-lang="en">CartDeck is an independent application and is not affiliated with, endorsed by, or sponsored by Nintendo, Sony Interactive Entertainment, Sega, NEC, or any other hardware manufacturer.</p>
+        <p data-lang="ko">CartDeck은 독립 애플리케이션이며 Nintendo, Sony Interactive Entertainment, Sega, NEC 등 어떠한 하드웨어 제조사와도 제휴·후원·승인 관계가 없습니다.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 CartDeck</span>
+      <span class="footer-links">
+        <a href="../"><span data-lang="en">Support</span><span data-lang="ko">지원</span></a>
+        <a href="../privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
+        <a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a>
+      </span>
     </footer>
   </div>
 

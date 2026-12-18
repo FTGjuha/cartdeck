@@ -3,156 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CartDeck — Support &amp; Guide</title>
+  <title>CartDeck — Support</title>
   <meta name="description" content="Official support, FAQ, privacy policy, and open-source notices for CartDeck on iOS.">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="wrap">
+    <header class="header">
       <a class="brand" href="./">
-        <span class="brand-badge">CD</span>
-        <span>CART·DECK</span>
+        <img class="brand-icon" src="./icon.png" alt="CartDeck icon" width="28" height="28">
+        <span class="brand-name">CartDeck</span>
       </a>
-      <nav class="nav-group">
-        <a class="nav-link active" href="./"><span data-lang="en">Support</span><span data-lang="ko">지원 · FAQ</span></a>
-        <a class="nav-link" href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
-        <a class="nav-link" href="./opensource/"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
-        <div class="lang-toggle" role="group" aria-label="Language">
+      <nav class="nav" aria-label="Main">
+        <a class="active" href="./"><span data-lang="en">Support</span><span data-lang="ko">지원</span></a>
+        <a href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보</span></a>
+        <a href="./opensource/"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
+        <span class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
           <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">한국어</button>
-        </div>
+        </span>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">
-        <span data-lang="en">iOS Retro Cartridge Deck · Zero Ads · Zero Tracking</span>
-        <span data-lang="ko">iOS 레트로 카트리지 덱 · 광고 0% · 데이터 수집 0%</span>
-      </div>
-      <h1>
-        <span data-lang="en">CartDeck Support &amp; User Guide</span>
-        <span data-lang="ko">CartDeck 지원 및 사용 가이드</span>
-      </h1>
-      <p>
-        <span data-lang="en">A tactile cartridge library for your legally owned classic game backups on iPhone — featuring 17 systems, instant rewind, offline screen translation, Bluetooth controller dock, 60fps TV output, and iCloud/WebDAV save sync.</span>
-        <span data-lang="ko">보유한 합법적 레트로 게임 백업을 카트리지처럼 즐기는 iPhone 멀티 콘솔 에뮬레이터입니다. 17종 기종, 즉시 되감기, 오프라인 화면 번역, 블루투스 컨트롤러·60fps TV 도크, iCloud/WebDAV 세이브 동기화를 지원합니다.</span>
-      </p>
-      <div class="notice-box">
-        <span data-lang="en"><strong>Important Notice:</strong> CartDeck does not include, host, or distribute any games, ROMs, or copyrighted system BIOS files. Please import only your own legally obtained game backups.</span>
-        <span data-lang="ko"><strong>안내:</strong> CartDeck에는 게임 파일(ROM)이나 저작권이 있는 시스템 BIOS가 포함되어 있지 않습니다. 본인이 적법하게 보유한 게임 백업 파일만 직접 추가해 사용해 주세요.</span>
-      </div>
-    </section>
+    <main>
+      <section class="intro">
+        <div class="intro-meta">
+          <span data-lang="en">CartDeck for iOS &middot; Version 1.0</span>
+          <span data-lang="ko">CartDeck for iOS &middot; 버전 1.0</span>
+        </div>
+        <h1>
+          <span data-lang="en">Support &amp; User Guide</span>
+          <span data-lang="ko">지원 및 사용 가이드</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="en">CartDeck is a multi-system retro cartridge deck for iPhone. Import your legally owned backups via Files or Wi-Fi and play with controllers, TV output, instant rewind, offline screen translation, and cloud save sync.</span>
+          <span data-lang="ko">CartDeck은 iPhone에서 보유한 합법적 레트로 게임 백업을 카트리지처럼 정리하고 플레이하는 멀티 콘솔 에뮬레이터입니다.</span>
+        </p>
+        <p class="quiet-note">
+          <span data-lang="en"><strong>No games included.</strong> CartDeck does not bundle, host, or link to ROMs or copyrighted BIOS files. Please use only your own legally obtained backups.</span>
+          <span data-lang="ko"><strong>게임 파일 미포함.</strong> CartDeck에는 ROM이나 저작권이 있는 BIOS 파일이 포함되어 있지 않습니다. 본인이 적법하게 보유한 백업 파일만 직접 추가해 사용해 주세요.</span>
+        </p>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Supported Systems (v1.0 — 17 Systems)</span>
-        <span data-lang="ko">지원 기종 (v1.0 — 17종 콘솔)</span>
-      </h2>
-      <div class="pill-grid">
-        <span class="pill">Nintendo 3DS</span>
-        <span class="pill">Nintendo DS</span>
-        <span class="pill">Game Boy Advance</span>
-        <span class="pill">Game Boy Color</span>
-        <span class="pill">Game Boy</span>
-        <span class="pill">SNES</span>
-        <span class="pill">NES</span>
-        <span class="pill">Famicom Disk System</span>
-        <span class="pill">Nintendo 64</span>
-        <span class="pill">PlayStation (PS1)</span>
-        <span class="pill">PSP</span>
-        <span class="pill">Mega Drive / Genesis</span>
-        <span class="pill">Master System</span>
-        <span class="pill">Game Gear</span>
-        <span class="pill">SG-1000</span>
-        <span class="pill">PC Engine</span>
-        <span class="pill">Arcade (MAME)</span>
-      </div>
-    </section>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Specifications</span>
+          <span data-lang="ko">지원 기종</span>
+        </p>
+        <h2>
+          <span data-lang="en">17 Systems in v1.0</span>
+          <span data-lang="ko">v1.0 지원 콘솔 (17종)</span>
+        </h2>
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th>Nintendo</th>
+              <td>3DS, DS, Game Boy Advance, Game Boy Color, Game Boy, SNES, NES, Famicom Disk System, N64</td>
+            </tr>
+            <tr>
+              <th>Sony</th>
+              <td>PlayStation (PS1), PSP</td>
+            </tr>
+            <tr>
+              <th>Sega</th>
+              <td>Mega Drive / Genesis, Master System, Game Gear, SG-1000</td>
+            </tr>
+            <tr>
+              <th>NEC &amp; Arcade</th>
+              <td>PC Engine (TurboGrafx-16), Arcade (MAME)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Frequently Asked Questions</span>
-        <span data-lang="ko">자주 묻는 질문 (FAQ)</span>
-      </h2>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">FAQ</span>
+          <span data-lang="ko">자주 묻는 질문</span>
+        </p>
+        <h2>
+          <span data-lang="en">Common Questions</span>
+          <span data-lang="ko">사용 중 궁금한 점</span>
+        </h2>
 
-      <details open>
-        <summary>
-          <span data-lang="en">How do I import games, and which formats are supported?</span>
-          <span data-lang="ko">게임은 어떻게 추가하나요? 어떤 파일 형식을 지원하나요?</span>
-        </summary>
-        <p data-lang="en">Drag the empty cartridge down into the dock slot (or tap the Add button) to import directly from the Files app or over Wi-Fi from a PC/Mac. ROM files, ZIP, 7Z, RAR archives, and entire folders are supported. For Nintendo 3DS, decrypted (.3ds / .cci) dumps are required.</p>
-        <p data-lang="ko">홈 화면의 빈 카트리지를 아래 슬롯으로 끌어 꽂거나(또는 하단 추가 버튼 탭) 파일 앱·Wi-Fi 전송으로 바로 추가할 수 있습니다. ROM 파일은 물론 ZIP·7Z·RAR 압축 파일과 폴더째 가져오기를 지원합니다. 3DS 게임은 복호화된(Decrypted) .3ds/.cci 파일이 필요합니다.</p>
-      </details>
+        <div class="faq-list">
+          <details open>
+            <summary>
+              <span data-lang="en">How do I add games, and which formats work?</span>
+              <span data-lang="ko">게임은 어떻게 추가하고, 어떤 형식을 지원하나요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">Drag the empty cartridge down into the dock slot—or tap the Add button—to import from the Files app or transfer over Wi-Fi from a PC/Mac. Individual ROMs, <code>ZIP</code>, <code>7Z</code>, <code>RAR</code> archives, and folders are all supported. Nintendo 3DS titles require decrypted (<code>.3ds</code> / <code>.cci</code>) dumps.</p>
+              <p data-lang="ko">홈 화면의 빈 카트리지를 아래 슬롯으로 끌어 꽂거나 하단 추가 버튼을 눌러 파일 앱 또는 Wi-Fi 전송으로 바로 넣을 수 있습니다. 개별 ROM은 물론 <code>ZIP</code> · <code>7Z</code> · <code>RAR</code> 압축 파일과 폴더째 가져오기를 지원합니다. 3DS 게임은 복호화된(Decrypted) <code>.3ds</code> / <code>.cci</code> 파일이 필요합니다.</p>
+            </div>
+          </details>
 
-      <details>
-        <summary>
-          <span data-lang="en">Which systems require BIOS or firmware files?</span>
-          <span data-lang="ko">BIOS 파일이 필요한 기종이 있나요?</span>
-        </summary>
-        <p data-lang="en">Most systems run out of the box without any BIOS. Famicom Disk System (disksys.rom) requires BIOS, and PlayStation 1 (scph5501.bin, etc.) works best with a retail BIOS (built-in HLE fallback is also available). Optional BIOS/firmware can be added in App Settings → System BIOS.</p>
-        <p data-lang="ko">대부분의 기종은 BIOS 없이 바로 실행됩니다. 패미컴 디스크 시스템(disksys.rom)은 BIOS가 필요하며, PS1(scph5501.bin 등)은 정품 BIOS를 넣으면 호환성이 가장 높습니다(내장 HLE로도 실행 가능). 선택적 BIOS는 앱 설정 → 시스템 BIOS에서 추가할 수 있습니다.</p>
-      </details>
+          <details>
+            <summary>
+              <span data-lang="en">Which systems need BIOS files?</span>
+              <span data-lang="ko">BIOS 파일이 필요한 기종이 있나요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">Most systems work immediately without BIOS files. Famicom Disk System requires <code>disksys.rom</code>, and PlayStation 1 works best with a retail BIOS such as <code>scph5501.bin</code> (built-in HLE fallback is included). Optional firmware can be placed under <strong>Settings → System BIOS</strong>.</p>
+              <p data-lang="ko">대부분의 기종은 BIOS 없이 바로 실행됩니다. 패미컴 디스크 시스템은 <code>disksys.rom</code>이 필요하며, PS1은 정품 BIOS(예: <code>scph5501.bin</code>)를 추가하면 호환성이 가장 높습니다(내장 HLE로도 실행 가능). 선택적 BIOS는 <strong>앱 설정 → 시스템 BIOS</strong>에서 등록할 수 있습니다.</p>
+            </div>
+          </details>
 
-      <details>
-        <summary>
-          <span data-lang="en">Why does a 3DS game stutter briefly the first time I play it?</span>
-          <span data-lang="ko">3DS 게임을 처음 켤 때 잠깐 끊기는 이유는 무엇인가요?</span>
-        </summary>
-        <p data-lang="en">On the very first run, CartDeck compiles and caches graphics shaders for new scenes and visual effects. Once cached to disk, revisiting those scenes becomes significantly smoother on subsequent sessions.</p>
-        <p data-lang="ko">첫 실행 시 새로운 장면과 이펙트의 그래픽 셰이더를 기기에 맞춰 실시간 컴파일하고 캐시하기 때문입니다. 한 번 캐시된 구간은 다음 플레이부터 훨씬 부드럽게 동작합니다.</p>
-      </details>
+          <details>
+            <summary>
+              <span data-lang="en">Why does a 3DS title stutter briefly on the first play?</span>
+              <span data-lang="ko">3DS 게임을 처음 실행할 때 잠깐 끊기는 이유는 무엇인가요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">When a scene or visual effect renders for the very first time, CartDeck compiles and caches its GPU shader to disk. Subsequent visits to the same areas run smoothly from cache.</p>
+              <p data-lang="ko">새로운 장면이나 이펙트가 처음 그려질 때 기기에 맞춰 그래픽 셰이더를 실시간 컴파일하고 디스크에 저장하기 때문입니다. 한 번 캐시된 구간은 다음부터 훨씬 부드럽게 동작합니다.</p>
+            </div>
+          </details>
 
-      <details>
-        <summary>
-          <span data-lang="en">How do Save States, Instant Rewind, and Offline Translation work?</span>
-          <span data-lang="ko">저장, 즉시 되감기, 화면 번역은 어떻게 사용하나요?</span>
-        </summary>
-        <p data-lang="en">Tap the pause button during gameplay to access manual save slots, auto-saves, fast-forward (up to 5x), cheats, shaders, Instant Rewind (2D, DS, PS1, N64), and One-Tap Offline Screen Translation. All OCR and translation run 100% on-device using Apple's built-in Vision and Translation frameworks.</p>
-        <p data-lang="ko">플레이 중 일시정지 버튼으로 수동 저장, 자동 저장, 배속(최대 5배속), 치트, 셰이더, 즉시 되감기(2D·DS·PS1·N64), 원탭 오프라인 화면 번역을 바로 사용할 수 있습니다. 화면 번역은 Apple 내장 온디바이스 엔진으로 인터넷 없이 기기 안에서만 처리됩니다.</p>
-      </details>
+          <details>
+            <summary>
+              <span data-lang="en">How do Rewind and Offline Screen Translation work?</span>
+              <span data-lang="ko">즉시 되감기와 오프라인 화면 번역은 어떻게 동작하나요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">Both are available from the in-game pause menu, quick bar, or controller shortcuts. Instant Rewind supports 2D consoles, DS, PS1, and N64. Screen Translation runs 100% on-device using Apple Vision OCR and Apple Translation with no internet upload.</p>
+              <p data-lang="ko">플레이 중 일시정지 허브, 퀵바, 컨트롤러 단축키로 바로 쓸 수 있습니다. 즉시 되감기는 2D 기종·DS·PS1·N64를 지원하며, 원탭 화면 번역은 Apple 내장 온디바이스 엔진으로 외부 서버 전송 없이 기기 안에서만 처리됩니다.</p>
+            </div>
+          </details>
 
-      <details>
-        <summary>
-          <span data-lang="en">Can I sync saves across devices or back them up locally?</span>
-          <span data-lang="ko">다른 기기와 세이브를 동기화하거나 백업할 수 있나요?</span>
-        </summary>
-        <p data-lang="en">Yes. Local ZIP save backup (.cartbackup) is available for free in App Settings. With CartDeck Pro, you can enable automatic iCloud Drive or WebDAV sync with visual screenshot conflict resolution so your progress is never overwritten unexpectedly.</p>
-        <p data-lang="ko">네. 로컬 ZIP 세이브 백업(.cartbackup)은 무료로 언제든 사용할 수 있습니다. CartDeck Pro를 이용하면 iCloud Drive 또는 WebDAV 자동 동기화와 스크린샷 비교 충돌 해결 기능으로 여러 기기에서 안전하게 이어 할 수 있습니다.</p>
-      </details>
+          <details>
+            <summary>
+              <span data-lang="en">How do I back up or sync saves across devices?</span>
+              <span data-lang="ko">세이브 백업과 기기 간 동기화는 어떻게 하나요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">Local ZIP backup (<code>.cartbackup</code>) is free in App Settings. With CartDeck Pro, you can enable automatic iCloud Drive or WebDAV sync with visual screenshot conflict resolution.</p>
+              <p data-lang="ko">로컬 ZIP 백업(<code>.cartbackup</code>)은 무료로 언제든 이용할 수 있습니다. CartDeck Pro를 사용하면 iCloud Drive · WebDAV 자동 동기화와 스크린샷 비교 충돌 해결 기능으로 안전하게 이어 할 수 있습니다.</p>
+            </div>
+          </details>
 
-      <details>
-        <summary>
-          <span data-lang="en">How do I restore my CartDeck Pro purchase or manage my subscription?</span>
-          <span data-lang="ko">CartDeck Pro 구매 복원이나 구독 해지는 어디서 하나요?</span>
-        </summary>
-        <p data-lang="en">Open App Settings → CartDeck Pro → Restore Purchases to restore any lifetime or subscription entitlement on the same Apple Account. Subscriptions can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions.</p>
-        <p data-lang="ko">앱 설정 → CartDeck Pro → 구매 복원을 누르면 같은 Apple 계정의 평생 소장·구독 권한이 즉시 복원됩니다. 구독 관리 및 해지는 iOS 설정 → Apple 계정 → 구독에서 언제든 가능합니다.</p>
-      </details>
-    </section>
+          <details>
+            <summary>
+              <span data-lang="en">How do I restore CartDeck Pro or cancel a subscription?</span>
+              <span data-lang="ko">CartDeck Pro 구매 복원 및 구독 관리는 어디서 하나요?</span>
+            </summary>
+            <div class="faq-body">
+              <p data-lang="en">Go to <strong>Settings → CartDeck Pro → Restore Purchases</strong> while signed into the same Apple Account. Subscriptions can be managed or canceled anytime in <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</p>
+              <p data-lang="ko">같은 Apple 계정으로 로그인한 상태에서 <strong>앱 설정 → CartDeck Pro → 구매 복원</strong>을 누르시면 즉시 복원됩니다. 구독 관리 및 해지는 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple 계정 구독 관리</a>에서 언제든 가능합니다.</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span data-lang="en">Contact &amp; Support</span>
-        <span data-lang="ko">문의 및 고객 지원</span>
-      </h2>
-      <p data-lang="en">Found a bug, need help with a controller or TV dock, or have a question about CartDeck Pro? Send an email and we will get back to you as soon as possible.</p>
-      <p data-lang="ko">버그 제보, 컨트롤러·TV 도크 설정 문의, CartDeck Pro 결제 관련 질문이 있으시면 아래 이메일로 편하게 연락해 주세요.</p>
-      <div class="cta-row">
-        <a class="btn" href="mailto:pmjuha@gmail.com?subject=CartDeck%20Support">
-          <span data-lang="en">Email Support (pmjuha@gmail.com)</span>
-          <span data-lang="ko">이메일 문의 (pmjuha@gmail.com)</span>
-        </a>
-        <a class="btn btn-secondary" href="./privacy/">
-          <span data-lang="en">Privacy Policy</span>
-          <span data-lang="ko">개인정보처리방침 보기</span>
-        </a>
-      </div>
-    </section>
+      <section class="section">
+        <p class="section-label">
+          <span data-lang="en">Contact</span>
+          <span data-lang="ko">문의</span>
+        </p>
+        <h2>
+          <span data-lang="en">Get in Touch</span>
+          <span data-lang="ko">고객 지원 문의</span>
+        </h2>
+        <p data-lang="en">For bug reports, controller or TV setup help, or billing questions, send an email directly.</p>
+        <p data-lang="ko">버그 제보, 컨트롤러·TV 연결 문의, 결제 관련 질문은 아래 이메일로 연락해 주세요.</p>
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th><span data-lang="en">Email</span><span data-lang="ko">이메일</span></th>
+              <td><a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a></td>
+            </tr>
+            <tr>
+              <th><span data-lang="en">Developer</span><span data-lang="ko">개발자</span></th>
+              <td><span data-lang="en">Juha Jung</span><span data-lang="ko">정주하 (카트덱)</span></td>
+            </tr>
+            <tr>
+              <th><span data-lang="en">Requirements</span><span data-lang="ko">지원 환경</span></th>
+              <td>iOS 18.0+</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="actions">
+          <a class="btn" href="mailto:pmjuha@gmail.com?subject=CartDeck%20Support">
+            <span data-lang="en">Email Support</span>
+            <span data-lang="ko">이메일 보내기</span>
+          </a>
+          <a class="btn btn-ghost" href="./privacy/">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="ko">개인정보처리방침</span>
+          </a>
+        </div>
+      </section>
+    </main>
 
-    <footer>
-      <span>&copy; 2026 CartDeck (Juha Jung). All rights reserved.</span>
-      <span><a href="./privacy/">Privacy</a> &middot; <a href="./opensource/">Open Source</a> &middot; <a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a></span>
+    <footer class="footer">
+      <span>&copy; 2026 CartDeck</span>
+      <span class="footer-links">
+        <a href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
+        <a href="./opensource/"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
+        <a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a>
+      </span>
     </footer>
   </div>
 
