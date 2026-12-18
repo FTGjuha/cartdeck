@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CartDeck — Support &amp; Guide</title>
+  <meta name="description" content="Official support, FAQ, privacy policy, and open-source notices for CartDeck on iOS.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-badge">CD</span>
+        <span>CART·DECK</span>
+      </a>
+      <nav class="nav-group">
+        <a class="nav-link active" href="./"><span data-lang="en">Support</span><span data-lang="ko">지원 · FAQ</span></a>
+        <a class="nav-link" href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
+        <a class="nav-link" href="./opensource/"><span data-lang="en">Open Source</span><span data-lang="ko">오픈소스</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">한국어</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">
+        <span data-lang="en">iOS Retro Cartridge Deck · Zero Ads · Zero Tracking</span>
+        <span data-lang="ko">iOS 레트로 카트리지 덱 · 광고 0% · 데이터 수집 0%</span>
+      </div>
+      <h1>
+        <span data-lang="en">CartDeck Support &amp; User Guide</span>
+        <span data-lang="ko">CartDeck 지원 및 사용 가이드</span>
+      </h1>
+      <p>
+        <span data-lang="en">A tactile cartridge library for your legally owned classic game backups on iPhone — featuring 17 systems, instant rewind, offline screen translation, Bluetooth controller dock, 60fps TV output, and iCloud/WebDAV save sync.</span>
+        <span data-lang="ko">보유한 합법적 레트로 게임 백업을 카트리지처럼 즐기는 iPhone 멀티 콘솔 에뮬레이터입니다. 17종 기종, 즉시 되감기, 오프라인 화면 번역, 블루투스 컨트롤러·60fps TV 도크, iCloud/WebDAV 세이브 동기화를 지원합니다.</span>
+      </p>
+      <div class="notice-box">
+        <span data-lang="en"><strong>Important Notice:</strong> CartDeck does not include, host, or distribute any games, ROMs, or copyrighted system BIOS files. Please import only your own legally obtained game backups.</span>
+        <span data-lang="ko"><strong>안내:</strong> CartDeck에는 게임 파일(ROM)이나 저작권이 있는 시스템 BIOS가 포함되어 있지 않습니다. 본인이 적법하게 보유한 게임 백업 파일만 직접 추가해 사용해 주세요.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span data-lang="en">Supported Systems (v1.0 — 17 Systems)</span>
+        <span data-lang="ko">지원 기종 (v1.0 — 17종 콘솔)</span>
+      </h2>
+      <div class="pill-grid">
+        <span class="pill">Nintendo 3DS</span>
+        <span class="pill">Nintendo DS</span>
+        <span class="pill">Game Boy Advance</span>
+        <span class="pill">Game Boy Color</span>
+        <span class="pill">Game Boy</span>
+        <span class="pill">SNES</span>
+        <span class="pill">NES</span>
+        <span class="pill">Famicom Disk System</span>
+        <span class="pill">Nintendo 64</span>
+        <span class="pill">PlayStation (PS1)</span>
+        <span class="pill">PSP</span>
+        <span class="pill">Mega Drive / Genesis</span>
+        <span class="pill">Master System</span>
+        <span class="pill">Game Gear</span>
+        <span class="pill">SG-1000</span>
+        <span class="pill">PC Engine</span>
+        <span class="pill">Arcade (MAME)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span data-lang="en">Frequently Asked Questions</span>
+        <span data-lang="ko">자주 묻는 질문 (FAQ)</span>
+      </h2>
+
+      <details open>
+        <summary>
+          <span data-lang="en">How do I import games, and which formats are supported?</span>
+          <span data-lang="ko">게임은 어떻게 추가하나요? 어떤 파일 형식을 지원하나요?</span>
+        </summary>
+        <p data-lang="en">Drag the empty cartridge down into the dock slot (or tap the Add button) to import directly from the Files app or over Wi-Fi from a PC/Mac. ROM files, ZIP, 7Z, RAR archives, and entire folders are supported. For Nintendo 3DS, decrypted (.3ds / .cci) dumps are required.</p>
+        <p data-lang="ko">홈 화면의 빈 카트리지를 아래 슬롯으로 끌어 꽂거나(또는 하단 추가 버튼 탭) 파일 앱·Wi-Fi 전송으로 바로 추가할 수 있습니다. ROM 파일은 물론 ZIP·7Z·RAR 압축 파일과 폴더째 가져오기를 지원합니다. 3DS 게임은 복호화된(Decrypted) .3ds/.cci 파일이 필요합니다.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="en">Which systems require BIOS or firmware files?</span>
+          <span data-lang="ko">BIOS 파일이 필요한 기종이 있나요?</span>
+        </summary>
+        <p data-lang="en">Most systems run out of the box without any BIOS. Famicom Disk System (disksys.rom) requires BIOS, and PlayStation 1 (scph5501.bin, etc.) works best with a retail BIOS (built-in HLE fallback is also available). Optional BIOS/firmware can be added in App Settings → System BIOS.</p>
+        <p data-lang="ko">대부분의 기종은 BIOS 없이 바로 실행됩니다. 패미컴 디스크 시스템(disksys.rom)은 BIOS가 필요하며, PS1(scph5501.bin 등)은 정품 BIOS를 넣으면 호환성이 가장 높습니다(내장 HLE로도 실행 가능). 선택적 BIOS는 앱 설정 → 시스템 BIOS에서 추가할 수 있습니다.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="en">Why does a 3DS game stutter briefly the first time I play it?</span>
+          <span data-lang="ko">3DS 게임을 처음 켤 때 잠깐 끊기는 이유는 무엇인가요?</span>
+        </summary>
+        <p data-lang="en">On the very first run, CartDeck compiles and caches graphics shaders for new scenes and visual effects. Once cached to disk, revisiting those scenes becomes significantly smoother on subsequent sessions.</p>
+        <p data-lang="ko">첫 실행 시 새로운 장면과 이펙트의 그래픽 셰이더를 기기에 맞춰 실시간 컴파일하고 캐시하기 때문입니다. 한 번 캐시된 구간은 다음 플레이부터 훨씬 부드럽게 동작합니다.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="en">How do Save States, Instant Rewind, and Offline Translation work?</span>
+          <span data-lang="ko">저장, 즉시 되감기, 화면 번역은 어떻게 사용하나요?</span>
+        </summary>
+        <p data-lang="en">Tap the pause button during gameplay to access manual save slots, auto-saves, fast-forward (up to 5x), cheats, shaders, Instant Rewind (2D, DS, PS1, N64), and One-Tap Offline Screen Translation. All OCR and translation run 100% on-device using Apple's built-in Vision and Translation frameworks.</p>
+        <p data-lang="ko">플레이 중 일시정지 버튼으로 수동 저장, 자동 저장, 배속(최대 5배속), 치트, 셰이더, 즉시 되감기(2D·DS·PS1·N64), 원탭 오프라인 화면 번역을 바로 사용할 수 있습니다. 화면 번역은 Apple 내장 온디바이스 엔진으로 인터넷 없이 기기 안에서만 처리됩니다.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="en">Can I sync saves across devices or back them up locally?</span>
+          <span data-lang="ko">다른 기기와 세이브를 동기화하거나 백업할 수 있나요?</span>
+        </summary>
+        <p data-lang="en">Yes. Local ZIP save backup (.cartbackup) is available for free in App Settings. With CartDeck Pro, you can enable automatic iCloud Drive or WebDAV sync with visual screenshot conflict resolution so your progress is never overwritten unexpectedly.</p>
+        <p data-lang="ko">네. 로컬 ZIP 세이브 백업(.cartbackup)은 무료로 언제든 사용할 수 있습니다. CartDeck Pro를 이용하면 iCloud Drive 또는 WebDAV 자동 동기화와 스크린샷 비교 충돌 해결 기능으로 여러 기기에서 안전하게 이어 할 수 있습니다.</p>
+      </details>
+
+      <details>
+        <summary>
+          <span data-lang="en">How do I restore my CartDeck Pro purchase or manage my subscription?</span>
+          <span data-lang="ko">CartDeck Pro 구매 복원이나 구독 해지는 어디서 하나요?</span>
+        </summary>
+        <p data-lang="en">Open App Settings → CartDeck Pro → Restore Purchases to restore any lifetime or subscription entitlement on the same Apple Account. Subscriptions can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions.</p>
+        <p data-lang="ko">앱 설정 → CartDeck Pro → 구매 복원을 누르면 같은 Apple 계정의 평생 소장·구독 권한이 즉시 복원됩니다. 구독 관리 및 해지는 iOS 설정 → Apple 계정 → 구독에서 언제든 가능합니다.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span data-lang="en">Contact &amp; Support</span>
+        <span data-lang="ko">문의 및 고객 지원</span>
+      </h2>
+      <p data-lang="en">Found a bug, need help with a controller or TV dock, or have a question about CartDeck Pro? Send an email and we will get back to you as soon as possible.</p>
+      <p data-lang="ko">버그 제보, 컨트롤러·TV 도크 설정 문의, CartDeck Pro 결제 관련 질문이 있으시면 아래 이메일로 편하게 연락해 주세요.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:pmjuha@gmail.com?subject=CartDeck%20Support">
+          <span data-lang="en">Email Support (pmjuha@gmail.com)</span>
+          <span data-lang="ko">이메일 문의 (pmjuha@gmail.com)</span>
+        </a>
+        <a class="btn btn-secondary" href="./privacy/">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="ko">개인정보처리방침 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CartDeck (Juha Jung). All rights reserved.</span>
+      <span><a href="./privacy/">Privacy</a> &middot; <a href="./opensource/">Open Source</a> &middot; <a href="mailto:pmjuha@gmail.com">pmjuha@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+      try { localStorage.setItem('cd_lang', lang); } catch (e) {}
+    }
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('cd_lang'); } catch (e) {}
+      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>
