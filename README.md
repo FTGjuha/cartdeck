@@ -5,6 +5,6 @@ Official support, privacy policy, and open-source notices for **CartDeck** on iO
 - **Support & FAQ**: https://ftgjuha.github.io/cartdeck/
 - **Privacy Policy**: https://ftgjuha.github.io/cartdeck/privacy/
 - **Open Source Notices**: https://ftgjuha.github.io/cartdeck/opensource/
-- **Contact**: pmjuha@gmail.com
+- **Contact**: cartdeckemu@gmail.com
 
 > CartDeck does not include or distribute any games, ROMs, or copyrighted system BIOS files.
