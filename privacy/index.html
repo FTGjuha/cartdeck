@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — CartDeck</title>
-  <meta name="description" content="CartDeck Privacy Policy: zero personal data collection, zero ads, zero tracking.">
+  <meta name="description" content="How CartDeck handles local games, save sync, cover searches, purchases and feedback.">
   <link rel="icon" type="image/png" href="../icon.png">
   <link rel="apple-touch-icon" href="../icon.png">
   <link rel="stylesheet" href="../styles.css">
@@ -31,16 +31,16 @@
     <main>
       <section class="intro">
         <div class="intro-meta">
-          <span data-lang="en">Effective December 18, 2026</span>
-          <span data-lang="ko">시행일 2026년 12월 18일</span>
+          <span data-lang="en">Effective December 24, 2026</span>
+          <span data-lang="ko">시행일 2026년 12월 24일</span>
         </div>
         <h1>
           <span data-lang="en">Privacy Policy</span>
           <span data-lang="ko">개인정보처리방침</span>
         </h1>
         <p class="lead">
-          <span data-lang="en">CartDeck does not collect, track, sell, or transmit your personal data.</span>
-          <span data-lang="ko">CartDeck은 사용자의 개인정보를 수집, 추적, 판매하거나 외부로 전송하지 않습니다.</span>
+          <span data-lang="en">You can play without a CartDeck account. Some features connect to other services, including automatic cover searches.</span>
+          <span data-lang="ko">CartDeck에 가입하지 않아도 게임을 할 수 있습니다. 표지 자동 검색 등 일부 기능은 외부 서비스와 연결됩니다.</span>
         </p>
       </section>
 
@@ -52,8 +52,8 @@
         <table class="kv-table">
           <tbody>
             <tr>
-              <th><span data-lang="en">Data Collected</span><span data-lang="ko">수집하는 정보</span></th>
-              <td><span data-lang="en">None — no accounts, no analytics, no telemetry</span><span data-lang="ko">없음 (회원가입 · 분석 · 원격 수집 없음)</span></td>
+              <th><span data-lang="en">Online requests</span><span data-lang="ko">네트워크 요청</span></th>
+              <td><span data-lang="en">Cover lookup is on by default. Turn it off in Settings.</span><span data-lang="ko">표지 자동 검색은 기본으로 켜져 있습니다. 설정에서 끌 수 있습니다.</span></td>
             </tr>
             <tr>
               <th><span data-lang="en">Ads &amp; Tracking</span><span data-lang="ko">광고 및 추적</span></th>
@@ -61,7 +61,7 @@
             </tr>
             <tr>
               <th><span data-lang="en">Processing</span><span data-lang="ko">데이터 처리</span></th>
-              <td><span data-lang="en">100% on-device (gameplay, saves, OCR &amp; translation)</span><span data-lang="ko">100% 온디바이스 (플레이 · 세이브 · 화면 번역)</span></td>
+              <td><span data-lang="en">Games run locally. Saves stay local by default.</span><span data-lang="ko">게임은 기기에서 실행되며 세이브는 기본적으로 기기에 저장됩니다.</span></td>
             </tr>
             <tr>
               <th><span data-lang="en">Contact</span><span data-lang="ko">문의처</span></th>
@@ -73,74 +73,82 @@
 
       <div data-lang="en">
         <section class="section">
-          <h2>1. Information We Collect</h2>
-          <p>CartDeck does not require registration and does not collect personal information, usage analytics, device identifiers, advertising IDs, or records of your game library.</p>
-          <p>Your ROM files, save states, screenshots, shader settings, and One-Tap Offline Screen Translation (using Apple Vision OCR and Apple Translation) remain strictly on your device.</p>
+          <h2>1. Local data and online requests</h2>
+          <p>CartDeck runs games and processes offline screen translation on your device. iOS may need to download a language pack first. Cover searches send search terms and do not upload your game files.</p>
+          <p>Network services can receive your IP address and request information. Providers may retain connection logs under their own policies. This support site remembers your language in browser storage. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs visitor IP addresses for security.</p>
         </section>
 
         <section class="section">
-          <h2>2. Optional Features &amp; Permissions</h2>
-          <p>The following capabilities are accessed only when you explicitly enable or invoke them:</p>
+          <h2>2. Network features and permissions</h2>
+          <p>Automatic cover lookup is on by default. If you enable save sync, your chosen provider receives game saves, save states, available previews and a list of paths and file hashes to detect changes. Paths can include game names.</p>
           <ul class="clean-list">
-            <li><strong>iCloud Drive Sync:</strong> Stores your saves and configuration files in your private Apple iCloud Drive container under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. The developer has no access to your iCloud data.</li>
-            <li><strong>WebDAV Sync:</strong> Connects directly to the WebDAV server URL you configure. Credentials are stored locally in your device Keychain.</li>
-            <li><strong>Local Network:</strong> Used solely when Wi-Fi Transfer is open or when connecting to a local WebDAV server on your LAN.</li>
+            <li><strong>iCloud Drive.</strong> When enabled, CartDeck can sync saves automatically after you close a game or return to the app. Copies go to your <a href="https://www.apple.com/legal/privacy/">Apple iCloud Drive</a> container.</li>
+            <li><strong>WebDAV Sync:</strong> Setting up WebDAV contacts the server you specify. To transfer saves, close the game and tap Sync Now. The server address and username are saved in local app settings. The password is stored in the iOS Keychain. Use HTTPS to protect credentials and save files in transit.</li>
+            <li><strong>Local network.</strong> Wi-Fi Transfer opens a local page for transferring files to the Games folder. Use a trusted network and close the transfer screen when finished. A local WebDAV server also uses your network.</li>
+            <li><strong>Camera.</strong> Games that support camera input can request camera access. You can change permission in iOS Settings.</li>
             <li><strong>Microphone:</strong> Accessed only when enabled during gameplay for handheld games that use microphone input. Audio is processed live on-device and never recorded or transmitted.</li>
-            <li><strong>Cover Art Lookup:</strong> When automatic artwork lookup is enabled, CartDeck queries public game artwork databases (such as Libretro Thumbnails or user-configured SteamGridDB) using only game titles or cartridge IDs—never personal identifiers.</li>
-            <li><strong>Feedback &amp; Bug Reports (Voluntary):</strong> Only when you explicitly submit feedback through the optional in-app web form or email, the message you enter (and optional app version, iOS version, and device model) is sent to help respond to your inquiry and fix issues.</li>
+            <li><strong>Cover searches.</strong> Libretro thumbnails on GitHub, GameTDB and other artwork providers may receive a title, filename-derived search terms or a game identifier. Disable automatic lookup in Settings to stop automatic requests. If you connect SteamGridDB, requests use your API key, which is stored in the iOS Keychain. Choose Disconnect in the SteamGridDB key settings to remove it from the app.</li>
+            <li><strong>Shaders.</strong> Downloading a shader contacts the Libretro download server.</li>
+            <li><strong>Feedback.</strong> Opening the web form connects to Google Forms. Build 2550.13.1 includes the device model, iOS version and app version and build in the URL before submission. Builds 2551.0.10 and 2551.0.11 open the form without adding these details to the URL. Email drafts include the device model, iOS version, app version and build. You can edit or remove these details before sending. If you choose to copy the details instead, they go to your clipboard. Submitted messages, contact details and attachments are used to answer questions and investigate issues.</li>
           </ul>
         </section>
 
         <section class="section">
           <h2>3. In-App Purchases &amp; Subscriptions</h2>
-          <p>Optional upgrades (<strong>CartDeck Pro</strong>: monthly subscription, yearly subscription, or one-time lifetime unlock) are processed exclusively by Apple through StoreKit. CartDeck never receives or stores payment card or billing information.</p>
+          <p>Optional upgrades (<strong>CartDeck Pro</strong>: monthly subscription, yearly subscription, or one-time lifetime unlock) are processed exclusively by Apple through StoreKit. CartDeck never receives or stores payment card or billing information. Apple provides transaction information so the app can check your access to Pro.</p>
           <p>Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>. Paid upgrades are subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard EULA</a>.</p>
         </section>
 
         <section class="section">
           <h2>4. Children's Privacy</h2>
-          <p>Because CartDeck collects no personal information from any user, we do not knowingly collect personal data from children under 13 (or the applicable age in your jurisdiction).</p>
+          <p>Please do not include personal information about children in feedback. A parent or guardian may contact us to request removal.</p>
         </section>
 
         <section class="section">
-          <h2>5. Updates &amp; Contact</h2>
+          <h2>5. Retention, deletion and contact</h2>
+          <p>Manage local files in the app. Turning off sync stops future syncs but does not remove existing copies. Manage those in iCloud or on your WebDAV server. You can revoke permissions in iOS Settings.</p>
+          <p>We use support emails, form responses and attachments to answer questions and investigate reported issues. We review these records weekly and delete each message, response and attachment within 30 days of receipt. This includes copies we manage in linked spreadsheets, file storage and trash folders. To request access or deletion, email the contact below and identify your request without sending passwords or payment details.</p>
           <p>Any future changes to this policy will be published on this page with an updated effective date. For questions, contact Juha Jung at <a href="mailto:cartdeckemu@gmail.com">cartdeckemu@gmail.com</a>.</p>
         </section>
       </div>
 
       <div data-lang="ko">
         <section class="section">
-          <h2>1. 수집하는 개인정보</h2>
-          <p>CartDeck은 회원가입을 요구하지 않으며, 개인정보·사용 행태 분석·기기 식별자·광고 ID·보유 게임 목록을 일절 수집하거나 외부 서버로 전송하지 않습니다.</p>
-          <p>게임 파일, 세이브 데이터, 스크린샷, 셰이더 설정 및 원탭 오프라인 화면 번역(Apple Vision OCR · Apple Translation)은 모두 사용자의 기기 내부에서만 처리됩니다.</p>
+          <h2>1. 기기 저장과 네트워크 요청</h2>
+          <p>게임 실행과 오프라인 화면 번역은 기기에서 처리합니다. 처음 번역할 때 iOS에서 언어 팩을 내려받아야 할 수 있습니다. 표지 검색에는 검색어를 보내며 게임 파일 내용은 보내지 않습니다.</p>
+          <p>서비스 제공자는 IP 주소와 요청 내용을 받을 수 있으며 각자의 정책에 따라 접속 기록을 보관할 수 있습니다. 이 지원 사이트는 선택한 언어를 브라우저에 저장합니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>는 보안을 위해 방문자의 IP 주소를 기록합니다.</p>
         </section>
 
         <section class="section">
-          <h2>2. 선택적 기능 및 기기 권한</h2>
-          <p>아래 권한과 네트워크 기능은 사용자가 직접 기능을 켜거나 실행할 때에만 사용됩니다.</p>
+          <h2>2. 네트워크 기능과 기기 권한</h2>
+          <p>표지 자동 검색은 기본으로 켜져 있습니다. 동기화를 사용하면 선택한 서비스에 게임 내 저장, 저장 상태, 미리보기 이미지가 전송될 수 있습니다. 변경 확인용 파일 경로와 해시 목록도 전송하며 경로에는 게임 이름이 포함될 수 있습니다.</p>
           <ul class="clean-list">
-            <li><strong>iCloud Drive 동기화:</strong> 사용자가 동기화를 켠 경우 세이브와 설정이 본인의 비공개 Apple iCloud Drive에만 저장되며 <a href="https://www.apple.com/kr/legal/privacy/" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>이 적용됩니다. 개발자는 해당 데이터에 접근할 수 없습니다.</li>
-            <li><strong>WebDAV 동기화:</strong> 사용자가 직접 입력한 WebDAV 서버와 직접 통신하며, 접속 정보는 기기 내 Keychain에만 저장됩니다.</li>
-            <li><strong>로컬 네트워크:</strong> Wi-Fi 게임 전송 화면이 열려 있거나 로컬 네트워크의 WebDAV 서버에 연결할 때만 사용됩니다.</li>
+            <li><strong>iCloud Drive</strong> 동기화를 켜면 게임을 닫거나 앱으로 돌아올 때 세이브가 자동으로 동기화될 수 있습니다. 사본은 사용자 계정의 <a href="https://www.apple.com/kr/legal/privacy/">Apple iCloud Drive</a>에 저장됩니다.</li>
+            <li><strong>WebDAV 동기화:</strong> 설정할 때 입력한 서버에 연결합니다. 세이브를 전송하려면 게임을 닫고 ‘지금 동기화’를 누르세요. 서버 주소와 사용자 이름은 앱의 로컬 설정에, 비밀번호는 iOS 키체인에 저장됩니다. 전송 중인 로그인 정보와 세이브를 보호하려면 HTTPS를 사용하세요.</li>
+            <li><strong>로컬 네트워크</strong> Wi-Fi 전송을 열면 같은 네트워크에서 Games 폴더로 파일을 보낼 수 있는 페이지가 열립니다. 신뢰하는 네트워크에서 사용하고 전송이 끝나면 전송 화면을 닫아 주세요. 로컬 WebDAV 서버에 연결할 때도 네트워크를 사용합니다.</li>
+            <li><strong>카메라</strong> 카메라 입력을 지원하는 게임에서 카메라 접근 권한을 요청할 수 있습니다. 권한은 iOS 설정에서 변경할 수 있습니다.</li>
             <li><strong>마이크:</strong> 마이크 입력을 지원하는 휴대용 게임에서 사용자가 직접 기능을 켠 경우에만 실시간 입력 용도로 사용되며, 음성을 녹음하거나 전송하지 않습니다.</li>
-            <li><strong>표지 이미지 조회:</strong> 표지 자동 불러오기가 켜져 있을 때 게임 제목이나 카트리지 식별 정보만 사용하여 공개 아트워크 데이터베이스(Libretro Thumbnails 등)를 조회하며, 개인 식별 정보는 전송하지 않습니다.</li>
-            <li><strong>피드백 및 버그 제보(선택):</strong> 사용자가 앱 설정에서 직접 피드백 웹 폼 또는 이메일을 제출할 때만 입력한 내용(및 선택적 앱 버전·iOS 버전·기기 모델 정보)이 문의 응대와 오류 수정 목적으로 전송됩니다.</li>
+            <li><strong>표지 검색</strong> GitHub의 Libretro 표지 저장소, GameTDB 등으로 게임 제목, 파일명에서 만든 검색어 또는 게임 식별자가 전송될 수 있습니다. 설정에서 표지 자동 검색을 끄면 자동 요청이 중단됩니다. SteamGridDB를 연결하면 iOS 키체인에 저장된 API 키가 요청에 사용됩니다. SteamGridDB 키 설정에서 연결을 해제하면 앱에 저장된 키가 삭제됩니다.</li>
+            <li><strong>셰이더</strong> 셰이더를 내려받을 때 Libretro 다운로드 서버에 연결됩니다.</li>
+            <li><strong>문의</strong> 웹 문의를 열면 Google Forms에 연결됩니다. 2550.13.1 빌드에서는 제출 전에도 주소에 기기 모델, iOS 버전, 앱 버전과 빌드 번호가 포함됩니다. 2551.0.10과 2551.0.11 빌드는 이 정보를 주소에 넣지 않습니다. 이메일 초안에는 기기 모델, iOS 버전, 앱 버전과 빌드 번호가 들어갑니다. 보내기 전에 내용을 수정하거나 지울 수 있습니다. 기기 정보 복사를 선택하면 해당 내용이 클립보드에 복사됩니다. 제출한 내용과 연락처, 첨부 자료는 문의 응대와 문제 확인에 사용합니다.</li>
           </ul>
         </section>
 
         <section class="section">
           <h2>3. 인앱 결제 및 구독</h2>
-          <p>선택적 업그레이드(<strong>CartDeck Pro</strong>: 월간 구독, 연간 구독, 평생 소장)의 모든 결제는 Apple App Store(StoreKit)를 통해서만 처리됩니다. 개발자는 카드 정보나 결제 수단을 수집·보관하지 않습니다.</p>
+          <p>선택적 업그레이드(<strong>CartDeck Pro</strong>: 월간 구독, 연간 구독, 평생 소장)의 모든 결제는 Apple App Store(StoreKit)를 통해서만 처리됩니다. 개발자는 카드 정보나 결제 수단을 수집·보관하지 않습니다. 앱은 Apple이 제공하는 거래 정보로 Pro 이용 권한을 확인합니다.</p>
           <p>구독은 현재 기간 종료 최소 24시간 전에 해지하지 않으면 자동 갱신되며, <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple 계정 구독 관리</a>에서 언제든 관리·해지할 수 있습니다. 이용약관은 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 표준 EULA</a>를 따릅니다.</p>
         </section>
 
         <section class="section">
           <h2>4. 아동의 개인정보 보호</h2>
-          <p>CartDeck은 모든 사용자로부터 개인정보를 수집하지 않으므로, 만 14세 미만 아동의 개인정보 역시 수집·보관하지 않습니다.</p>
+          <p>문의에 아동의 개인정보를 적지 말아 주세요. 보호자는 아래 연락처로 삭제를 요청할 수 있습니다.</p>
         </section>
 
         <section class="section">
-          <h2>5. 방침 변경 및 문의</h2>
+          <h2>5. 보관과 삭제, 문의</h2>
+          <p>기기의 파일은 앱에서 관리할 수 있습니다. 동기화를 꺼도 이전에 저장한 사본은 남습니다. iCloud 또는 WebDAV 서버에서 따로 관리해 주세요. 기기 권한은 iOS 설정에서 해제할 수 있습니다.</p>
+          <p>문의 메일, 양식 응답 및 첨부파일은 답변과 문제 확인에 사용합니다. 매주 한 번 확인하고 각 자료를 받은 날부터 30일 이내에 삭제합니다. 연결된 스프레드시트, 파일 저장소, 휴지통 등 저희가 관리하는 사본도 같은 기준으로 삭제합니다. 열람이나 삭제를 원하시면 아래 이메일로 문의를 구분할 수 있는 내용을 알려 주세요. 비밀번호나 결제 정보는 보내지 마세요.</p>
           <p>본 방침이 변경되는 경우 시행일과 함께 이 페이지에 게시합니다. 개인정보 관련 문의는 정주하(<a href="mailto:cartdeckemu@gmail.com">cartdeckemu@gmail.com</a>)로 연락해 주세요.</p>
         </section>
       </div>
