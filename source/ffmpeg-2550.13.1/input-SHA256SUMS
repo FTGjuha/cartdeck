@@ -1,0 +1,5 @@
+c5a73a0a56c43e72b47ab5ca901dc654f685c359cf6ba929cad7397f66f15fc0  ios/universal/lib/libavcodec.a
+9c1cd783576c8869b2ef55b8a5c0543955445c12257afcc1f5b77853a87c91b4  ios/universal/lib/libavformat.a
+67055e349e5a799fd8d13c240631e71ba461523de1d9cdc06f248a7692ed691a  ios/universal/lib/libavutil.a
+e7d950fe932a6caed52de03e96fa8b44c73fbdfecedeca3e985f48cb4e057749  ios/universal/lib/libswresample.a
+f1f25e57647450234822e2fdbba2a23b038a623f1d9e317be781b2584360b361  ios/universal/lib/libswscale.a
