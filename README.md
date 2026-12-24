@@ -8,3 +8,12 @@ Official support, privacy policy, and open-source notices for **CartDeck** on iO
 - **Contact**: cartdeckemu@gmail.com
 
 > CartDeck does not include or distribute any games, ROMs, or copyrighted system BIOS files.
+
+
+## iOS source / iOS 소스
+
+[Download CartDeck 2550.13.1 and 2551.0.7 sources](https://github.com/FTGjuha/cartdeck/releases/tag/ios-source-2550.13.1-2551.0.7) · [Licenses](source/LICENSES.md) · [Build](source/BUILD.md) · [Checksums](source/SHA256SUMS)
+
+Choose the named release assets for source, not the automatic repository ZIP. See the build guide for asset substitutions and the earlier FFmpeg limitation.
+
+릴리스에서 해당 빌드의 frontend 파일과 코어별 소스, build-kit.tar.gz를 받으세요. 자동 생성 ZIP은 웹사이트 저장소입니다. 대체 이미지와 기존 FFmpeg 관련 제한 사항은 빌드 문서에 정리했습니다.
