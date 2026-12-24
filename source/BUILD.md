@@ -1,5 +1,7 @@
 # CartDeck iOS source kit · 2026-12-24
 
+[2551.0.8 build mapping and frontend command / 2551.0.8 빌드 안내](2551.0.8/README.md)
+
 Use the **named assets** from [this release](https://github.com/FTGjuha/cartdeck/releases/tag/ios-source-2550.13.1-2551.0.7). GitHub's automatic repository ZIP contains the support site. Put the downloaded archives and SHA256SUMS in one directory. Check them with `shasum -a 256 -c SHA256SUMS` (missing assets are reported if you downloaded only a subset). Extract build-kit.tar.gz there. Keep separate work directories for the two builds.
 
 Use macOS, Xcode 27.3, iPhoneOS SDK, Python 3, CMake, Ninja, Make and standard Apple build tools. The commands below assume a clean work directory without spaces. Read upstream licenses and review scripts before running them. No purchase, Apple account or developer signing key is needed to download sources.
