@@ -1,0 +1,1829 @@
+--- a/pkg/apple/iOS/ca.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ca.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Desbloqueja-ho tot";
+ "pro.sheet.sub" = "Continuaran arribant noves funcions amb les actualitzacions.";
+ "pro.feat.autosave" = "Desats automàtics ampliats";
+-"pro.feat.autosave_sub" = "50 ranures automàtiques · Desat automàtic en sortir";
++"pro.feat.autosave_sub" = "20 ranures automàtiques · Desat automàtic en sortir";
+ "pro.feat.sync" = "Sincronització de partides";
+ "pro.feat.sync_sub" = "Sincronitza entre dispositius amb iCloud i WebDAV";
+ "pro.feat.shaders" = "Tots els shaders i piles";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Funcions futures";
+ "pro.feat.future_sub" = "Incloses sense cost addicional";
+ "pro.feat.cloud_sync" = "Sincronització al núvol (iCloud i WebDAV)";
+-"pro.feat.cloud_sync_sub" = "Continua a qualsevol iPhone o iPad amb protecció segura contra conflictes";
++"pro.feat.cloud_sync_sub" = "iCloud automàtic · WebDAV manual";
+ "pro.feat.translate" = "Traductor en pantalla sense connexió il·limitat";
+ "pro.feat.translate_sub" = "Traducció instantània en un toc per a jocs en japonès, anglès i xinès";
+ "pro.feat.rewind" = "Rebobinat instantani il·limitat (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ara no";
+ "pro.banner.title_free" = "Desbloqueja totes les funcions";
+ "pro.banner.title_member" = "Pro actiu";
+-"pro.banner.sub_free" = "50 desats auto. · Sincronització · Tots els shaders";
+-"pro.banner.sub_member" = "50 desats auto. · Sincronització · Tots els shaders actius";
++"pro.banner.sub_free" = "20 desats auto. · Sincronització · Tots els shaders";
++"pro.banner.sub_member" = "20 desats auto. · Sincronització · Tots els shaders actius";
+ "pro.banner.sub_free_v2" = "Núvol · Velocitat 5× · Traductor i Rebobina";
+ "pro.banner.sub_member_v2" = "Núvol · Velocitat 5× · Traductor i Rebobina il·limitats";
+ "appset.row.autosave_sub_v2" = "Desat automàtic en expulsar (Gratis 1 · Pro 20)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ESTALVIA";
+ "pro.sheet.collector_sub" = "Núvol, velocitat 5×, traductor sense connexió i més — teu per sempre.";
+ "pro.sheet.active_sub" = "Totes les funcions prèmium estan desbloquejades en aquest dispositiu.";
+-"pro.reason.sync" = "Sincronitza partides automàticament entre l'iPhone i l'iPad.";
++"pro.reason.sync" = "iCloud automàtic · WebDAV manual";
+ "pro.reason.speed" = "Passa ràpid les parts lentes amb avanç ràpid fins a 5×.";
+ "pro.reason.translate" = "Has usat les 3 traduccions gratis d'avui · Passa a il·limitat amb Pro.";
+ "pro.reason.rewind" = "Has usat els 3 rebobinats gratis d'avui · Rebobina fins a 30 s sense límits.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gestiona la subscripció al Compte d'Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro desbloquejat";
+ "pro.welcome.title_restored" = "CartDeck Pro restaurat";
+-"pro.welcome.sub_sync" = "Sincronització automàtica amb iCloud i WebDAV";
++"pro.welcome.sub_sync" = "iCloud automàtic · WebDAV manual";
+ "pro.welcome.sub_translate" = "Traducció en partida sense connexió en un toc";
+ "pro.welcome.sub_rewind" = "Rebobinat continu suau fins a 30 s";
+ "pro.welcome.sub_saves" = "Desats manuals il·limitats · 20 ranures auto.";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Comandaments externs i mode base TV";
+ "faq.a.controller" = "Comandaments Bluetooth: enllaça comandaments DualSense, Xbox, Switch Pro, 8BitDo o MFi a Configuració de l'iPhone > Bluetooth. Personalitza els botons a Configuració de l'app > Comandament extern.\nMode base TV: connecta a una TV per AirPlay o USB-C per jugar en pantalla gran fent servir l'iPhone com a comandament tàctil dedicat.";
+ "faq.q.sync" = "Sincronització iCloud / WebDAV i còpies locals";
+-"faq.a.sync" = "Activa iCloud o WebDAV a Configuració de l'app > Sincronització al núvol per sincronitzar automàticament les partides entre iPhone i iPad (Pro).\nTambé pots exportar o restaurar còpies locals completes gratis en qualsevol moment a Configuració de l'app > Arxiu de còpies local.";
++"faq.a.sync" = "Sincronització al núvol (Pro)\niCloud · Sincronitza automàticament les partides entre dispositius amb el mateix Compte d'Apple.\nWebDAV · Tanca el joc i toca Sincronitza ara per sincronitzar les partides.\nTambé pots exportar o restaurar còpies locals completes gratis en qualsevol moment a Configuració de l'app > Arxiu de còpies local.";
+ "faq.q.perf" = "Breus travades al primer inici d'un joc de 3DS";
+ "faq.a.perf" = "Els títols 3D complexos (com 3DS) compilen shaders gràfics el primer cop que apareix una escena nova, cosa que pot provocar breus pauses puntuals.\nEls shaders compilats es desen automàticament al dispositiu perquè les partides següents vagin fluides.";
+ 
+--- a/pkg/apple/iOS/cs.lproj/Localizable.strings
++++ b/pkg/apple/iOS/cs.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Odemkněte vše";
+ "pro.sheet.sub" = "S aktualizacemi přibývají další funkce.";
+ "pro.feat.autosave" = "Rozšířená automatická uložení";
+-"pro.feat.autosave_sub" = "50 slotů auto-uložení · Automatické uložení při ukončení";
++"pro.feat.autosave_sub" = "20 slotů auto-uložení · Automatické uložení při ukončení";
+ "pro.feat.sync" = "Synchronizace uložení";
+ "pro.feat.sync_sub" = "Synchronizace mezi zařízeními přes iCloud a WebDAV";
+ "pro.feat.shaders" = "Všechny shadery a sady";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Budoucí funkce";
+ "pro.feat.future_sub" = "V ceně bez dalších poplatků";
+ "pro.feat.cloud_sync" = "Cloudová synchronizace (iCloud a WebDAV)";
+-"pro.feat.cloud_sync_sub" = "Pokračujte na libovolném iPhonu či iPadu s ochranou konfliktů";
++"pro.feat.cloud_sync_sub" = "iCloud automaticky · WebDAV ručně";
+ "pro.feat.translate" = "Neomezený offline překlad obrazovky";
+ "pro.feat.translate_sub" = "Okamžitý překlad jedním klepnutím pro japonské, anglické a čínské hry";
+ "pro.feat.rewind" = "Neomezené okamžité přetočení zpět (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Teď ne";
+ "pro.banner.title_free" = "Odemknout vše";
+ "pro.banner.title_member" = "Pro aktivní";
+-"pro.banner.sub_free" = "50 auto-uložení · Cloud sync · Všechny shadery";
+-"pro.banner.sub_member" = "50 auto-uložení · Cloud sync · Všechny shadery aktivní";
++"pro.banner.sub_free" = "20 auto-uložení · Cloud sync · Všechny shadery";
++"pro.banner.sub_member" = "20 auto-uložení · Cloud sync · Všechny shadery aktivní";
+ "pro.banner.sub_free_v2" = "Cloud sync · 5× rychlost · Překlad a přetočení";
+ "pro.banner.sub_member_v2" = "Cloud sync · 5× rychlost · Neomezený překlad a přetočení";
+ "appset.row.autosave_sub_v2" = "Auto-uložení při vysunutí (Zdarma 1 slot · Pro 20 slotů)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SLEVA";
+ "pro.sheet.collector_sub" = "Cloud sync, 5× rychlost, offline překlad a další — napořád vaše.";
+ "pro.sheet.active_sub" = "Všechny prémiové funkce jsou na tomto zařízení odemčeny.";
+-"pro.reason.sync" = "Synchronizujte uložení automaticky mezi iPhonem a iPadem.";
++"pro.reason.sync" = "iCloud automaticky · WebDAV ručně";
+ "pro.reason.speed" = "Proleťte zdlouhavé pasáže se zrychlením až 5×.";
+ "pro.reason.translate" = "Dnešní 3 překlady zdarma jsou vyčerpány · S Pro bez omezení.";
+ "pro.reason.rewind" = "Dnešní 3 přetočení zdarma jsou vyčerpána · Přetáčejte až 30 s bez omezení.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Spravovat předplatné v účtu Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro odemčen";
+ "pro.welcome.title_restored" = "CartDeck Pro obnoven";
+-"pro.welcome.sub_sync" = "Automatická synchronizace přes iCloud a WebDAV";
++"pro.welcome.sub_sync" = "iCloud automaticky · WebDAV ručně";
+ "pro.welcome.sub_translate" = "Offline překlad ve hře jedním klepnutím";
+ "pro.welcome.sub_rewind" = "Plynulé přetočení zpět až o 30 s";
+ "pro.welcome.sub_saves" = "Neomezená ruční uložení · 20 auto slotů";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Externí ovladače a režim TV doku";
+ "faq.a.controller" = "Bluetooth ovladače: Spárujte DualSense, Xbox, Switch Pro, 8BitDo nebo MFi ovladač v Nastavení iPhonu > Bluetooth. Mapování tlačítek kdykoliv upravíte v Nastavení > Externí ovladač.\nRežim TV doku: Připojte se k TV přes AirPlay nebo USB-C a hrajte na velké obrazovce, zatímco iPhone slouží jako dotykový ovladač.";
+ "faq.q.sync" = "Synchronizace iCloud / WebDAV a místní zálohy";
+-"faq.a.sync" = "Zapněte iCloud nebo WebDAV v Nastavení > Cloudová synchronizace pro automatickou synchronizaci uložení mezi iPhonem a iPadem (Pro).\nKompletní místní zálohy uložení můžete také kdykoliv zdarma exportovat či obnovit v Nastavení > Místní archiv záloh.";
++"faq.a.sync" = "Cloudová synchronizace (Pro)\niCloud · Automaticky synchronizuje uložení napříč zařízeními přihlášenými ke stejnému účtu Apple.\nWebDAV · Zavřete hru a klepněte na Synchronizovat pro synchronizaci uložení.\nKompletní místní zálohy uložení můžete také kdykoliv zdarma exportovat či obnovit v Nastavení > Místní archiv záloh.";
+ "faq.q.perf" = "Krátké zaškubnutí při prvním spuštění hry pro 3DS";
+ "faq.a.perf" = "Náročné 3D tituly (např. 3DS) při prvním zobrazení nové scény kompilují grafické shadery, což může jednorázově způsobit krátké pauzy.\nZkompilované shadery se automaticky uloží do zařízení, takže další spuštění už běží plynule.";
+ 
+--- a/pkg/apple/iOS/da.lproj/Localizable.strings
++++ b/pkg/apple/iOS/da.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Lås alt op";
+ "pro.sheet.sub" = "Flere funktioner kommer løbende med opdateringer.";
+ "pro.feat.autosave" = "Udvidede autolagringer";
+-"pro.feat.autosave_sub" = "50 autolagringspladser · Autolagring ved afslutning";
++"pro.feat.autosave_sub" = "20 autolagringspladser · Autolagring ved afslutning";
+ "pro.feat.sync" = "Skysynkronisering";
+ "pro.feat.sync_sub" = "Synkroniser på tværs af enheder via iCloud og WebDAV";
+ "pro.feat.shaders" = "Alle shadere og stakke";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Fremtidige funktioner";
+ "pro.feat.future_sub" = "Inkluderet uden ekstra omkostning";
+ "pro.feat.cloud_sync" = "iCloud- og WebDAV-skysynk";
+-"pro.feat.cloud_sync_sub" = "Fortsæt på enhver iPhone eller iPad med sikker konfliktbeskyttelse";
++"pro.feat.cloud_sync_sub" = "iCloud automatisk · WebDAV manuelt";
+ "pro.feat.translate" = "Ubegrænset offline skærmoversættelse";
+ "pro.feat.translate_sub" = "Øjeblikkelig oversættelse med ét tryk for japanske, engelske og kinesiske spil";
+ "pro.feat.rewind" = "Ubegrænset øjeblikkelig tilbagespoling (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ikke nu";
+ "pro.banner.title_free" = "Lås alle funktioner op";
+ "pro.banner.title_member" = "Pro aktiv";
+-"pro.banner.sub_free" = "50 autolagringer · Skysynk · Alle shadere";
+-"pro.banner.sub_member" = "50 autolagringer · Skysynk · Alle shadere aktive";
++"pro.banner.sub_free" = "20 autolagringer · Skysynk · Alle shadere";
++"pro.banner.sub_member" = "20 autolagringer · Skysynk · Alle shadere aktive";
+ "pro.banner.sub_free_v2" = "Skysynk · 5× hastighed · Oversæt og spol";
+ "pro.banner.sub_member_v2" = "Skysynk · 5× hastighed · Ubegrænset oversæt og spol";
+ "appset.row.autosave_sub_v2" = "Autolagret ved udskubning (Gratis 1 plads · Pro 20 pladser)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SPAR";
+ "pro.sheet.collector_sub" = "Skysynk, 5× hastighed, offline oversættelse m.m. — din for livet.";
+ "pro.sheet.active_sub" = "Alle premiumfunktioner er låst op på denne enhed.";
+-"pro.reason.sync" = "Synkroniser lagringer automatisk mellem din iPhone og iPad.";
++"pro.reason.sync" = "iCloud automatisk · WebDAV manuelt";
+ "pro.reason.speed" = "Kom hurtigt igennem lange passager med op til 5× spole frem.";
+ "pro.reason.translate" = "Du har brugt dagens 3 gratis oversættelser · Få ubegrænset med Pro.";
+ "pro.reason.rewind" = "Du har brugt dagens 3 gratis tilbagespolinger · Spol op til 30s tilbage uden grænser.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Administrer abonnement i Apple-konto";
+ "pro.welcome.title_unlocked" = "CartDeck Pro låst op";
+ "pro.welcome.title_restored" = "CartDeck Pro gendannet";
+-"pro.welcome.sub_sync" = "Automatisk iCloud- og WebDAV-synk";
++"pro.welcome.sub_sync" = "iCloud automatisk · WebDAV manuelt";
+ "pro.welcome.sub_translate" = "Offline oversættelse i spillet med ét tryk";
+ "pro.welcome.sub_rewind" = "Blød kontinuerlig tilbagespoling op til 30s";
+ "pro.welcome.sub_saves" = "Ubegrænsede manuelle lagringer · 20 autopladser";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Eksterne controllere og TV Dock-tilstand";
+ "faq.a.controller" = "Bluetooth-controllere: Par DualSense-, Xbox-, Switch Pro-, 8BitDo- eller MFi-controllere i iPhone Indstillinger > Bluetooth. Tilpas knaptildeling når som helst i Appindstillinger > Ekstern controller.\nTV Dock-tilstand: Tilslut til et TV via AirPlay eller USB-C for at spille på den store skærm, mens du bruger din iPhone som dedikeret touchcontroller.";
+ "faq.q.sync" = "iCloud- / WebDAV-synk og lokale sikkerhedskopier";
+-"faq.a.sync" = "Slå iCloud eller WebDAV til i Appindstillinger > Skysynkronisering for automatisk at holde lagringer synkroniseret på tværs af iPhone og iPad (Pro).\nDu kan også eksportere eller gendanne komplette lokale sikkerhedskopier når som helst gratis i Appindstillinger > Lokale sikkerhedskopier.";
++"faq.a.sync" = "Skysynkronisering (Pro)\niCloud · Synkroniserer lagringer automatisk på tværs af enheder logget ind på samme Apple-konto.\nWebDAV · Luk spillet, og tryk på Synkroniser nu for at synkronisere lagringer.\nDu kan også eksportere eller gendanne komplette lokale sikkerhedskopier når som helst gratis i Appindstillinger > Lokale sikkerhedskopier.";
+ "faq.q.perf" = "Kort hakken første gang et 3DS-spil kører";
+ "faq.a.perf" = "Komplekse 3D-titler (som 3DS) kompilerer grafikshadere første gang en ny scene vises, hvilket kan give korte pauser én gang.\nKompilerede shadere gemmes automatisk på din enhed, så efterfølgende kørsler forløber flydende.";
+ 
+--- a/pkg/apple/iOS/de.lproj/Localizable.strings
++++ b/pkg/apple/iOS/de.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Alles freischalten";
+ "pro.sheet.sub" = "Mit Updates kommen laufend weitere Funktionen hinzu.";
+ "pro.feat.autosave" = "Erweiterte Auto-Saves";
+-"pro.feat.autosave_sub" = "50 Auto-Save-Slots · Auto-Save beim Beenden";
++"pro.feat.autosave_sub" = "20 Auto-Save-Slots · Auto-Save beim Beenden";
+ "pro.feat.sync" = "Spielstand-Sync";
+ "pro.feat.sync_sub" = "Geräteübergreifend per iCloud & WebDAV";
+ "pro.feat.shaders" = "Alle Shader & Stacks";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Künftige Funktionen";
+ "pro.feat.future_sub" = "Ohne Aufpreis enthalten";
+ "pro.feat.cloud_sync" = "iCloud- & WebDAV-Spielstand-Sync";
+-"pro.feat.cloud_sync_sub" = "Auf jedem iPhone oder iPad weiterspielen mit sicherem Konfliktschutz";
++"pro.feat.cloud_sync_sub" = "iCloud automatisch · WebDAV manuell";
+ "pro.feat.translate" = "Unbegrenzte Offline-Bildschirm-Übersetzung";
+ "pro.feat.translate_sub" = "Sofortige Übersetzung per Tipp für japanische, englische & chinesische Spiele";
+ "pro.feat.rewind" = "Unbegrenztes Sofort-Zurückspulen (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Später";
+ "pro.banner.title_free" = "Alle Funktionen freischalten";
+ "pro.banner.title_member" = "Pro aktiv";
+-"pro.banner.sub_free" = "50 Auto-Saves · Spielstand-Sync · Alle Shader";
+-"pro.banner.sub_member" = "50 Auto-Saves · Spielstand-Sync · Alle Shader aktiv";
++"pro.banner.sub_free" = "20 Auto-Saves · Spielstand-Sync · Alle Shader";
++"pro.banner.sub_member" = "20 Auto-Saves · Spielstand-Sync · Alle Shader aktiv";
+ "pro.banner.sub_free_v2" = "Cloud-Sync · 5× Tempo · Übersetzen & Zurückspulen";
+ "pro.banner.sub_member_v2" = "Cloud-Sync · 5× Tempo · Übersetzen & Zurückspulen unbegrenzt";
+ "appset.row.autosave_sub_v2" = "Auto-Save beim Auswerfen (Gratis 1 Slot · Pro 20 Slots)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SPAREN";
+ "pro.sheet.collector_sub" = "Cloud-Sync, 5× Tempo, Offline-Übersetzung & mehr — für immer deins.";
+ "pro.sheet.active_sub" = "Alle Premium-Funktionen sind auf diesem Gerät freigeschaltet.";
+-"pro.reason.sync" = "Synchronisiere Spielstände automatisch auf iPhone und iPad.";
++"pro.reason.sync" = "iCloud automatisch · WebDAV manuell";
+ "pro.reason.speed" = "Rase mit bis zu 5× Vorspulen durch langwierige Passagen.";
+ "pro.reason.translate" = "Heutige 3 Gratis-Übersetzungen aufgebraucht · Unbegrenzt mit Pro.";
+ "pro.reason.rewind" = "Heutige 3 Gratis-Rückspulungen aufgebraucht · Bis 30 s ohne Limit.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Abo im Apple Account verwalten";
+ "pro.welcome.title_unlocked" = "CartDeck Pro freigeschaltet";
+ "pro.welcome.title_restored" = "CartDeck Pro wiederhergestellt";
+-"pro.welcome.sub_sync" = "Automatischer iCloud- & WebDAV-Sync";
++"pro.welcome.sub_sync" = "iCloud automatisch · WebDAV manuell";
+ "pro.welcome.sub_translate" = "Offline-Übersetzung im Spiel per Tipp";
+ "pro.welcome.sub_rewind" = "Flüssiges Zurückspulen bis zu 30 s";
+ "pro.welcome.sub_saves" = "Unbegrenzte manuelle Stände · 20 Auto-Slots";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Externe Controller & TV-Dock-Modus";
+ "faq.a.controller" = "Bluetooth-Controller: Kopple DualSense-, Xbox-, Switch Pro-, 8BitDo- oder MFi-Controller unter iPhone-Einstellungen > Bluetooth. Die Tastenbelegung passt du jederzeit unter Einstellungen > Externer Controller an.\nTV-Dock-Modus: Verbinde per AirPlay oder USB-C mit einem TV, um auf dem großen Bildschirm zu spielen und das iPhone als Touch-Controller zu nutzen.";
+ "faq.q.sync" = "iCloud- / WebDAV-Sync & lokale Backups";
+-"faq.a.sync" = "Aktiviere iCloud oder WebDAV unter Einstellungen > Cloud-Sync, um Spielstände automatisch zwischen iPhone und iPad abzugleichen (Pro).\nVollständige lokale Spielstand-Backups kannst du jederzeit kostenlos unter Einstellungen > Lokales Backup-Archiv exportieren oder wiederherstellen.";
++"faq.a.sync" = "Cloud-Sync (Pro)\niCloud · Synchronisiert Spielstände automatisch zwischen Geräten mit demselben Apple Account.\nWebDAV · Spiel schließen und auf Jetzt synchronisieren tippen.\nVollständige lokale Spielstand-Backups kannst du jederzeit kostenlos unter Einstellungen > Lokales Backup-Archiv exportieren oder wiederherstellen.";
+ "faq.q.perf" = "Kurzes Ruckeln beim allerersten Start eines 3DS-Spiels";
+ "faq.a.perf" = "Komplexe 3D-Titel (wie 3DS) kompilieren Grafik-Shader beim ersten Erscheinen einer neuen Szene, was einmalig kurze Pausen verursachen kann.\nKompilierte Shader werden automatisch auf dem Gerät gespeichert, sodass spätere Durchläufe flüssig laufen.";
+ 
+--- a/pkg/apple/iOS/el.lproj/Localizable.strings
++++ b/pkg/apple/iOS/el.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Ξεκλειδώστε τα πάντα";
+ "pro.sheet.sub" = "Νέες δυνατότητες προστίθενται διαρκώς με ενημερώσεις.";
+ "pro.feat.autosave" = "Εκτεταμένες αυτόματες αποθηκεύσεις";
+-"pro.feat.autosave_sub" = "50 θέσεις · Αυτόματη αποθήκευση στην έξοδο";
++"pro.feat.autosave_sub" = "20 θέσεις · Αυτόματη αποθήκευση στην έξοδο";
+ "pro.feat.sync" = "Συγχρονισμός αποθηκεύσεων";
+ "pro.feat.sync_sub" = "Συγχρονισμός συσκευών μέσω iCloud & WebDAV";
+ "pro.feat.shaders" = "Όλα τα Shaders & Στοίβες";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Μελλοντικές λειτουργίες";
+ "pro.feat.future_sub" = "Περιλαμβάνονται χωρίς επιπλέον χρέωση";
+ "pro.feat.cloud_sync" = "Συγχρονισμός iCloud & WebDAV";
+-"pro.feat.cloud_sync_sub" = "Συνεχίστε σε κάθε iPhone ή iPad με ασφαλή προστασία διενέξεων";
++"pro.feat.cloud_sync_sub" = "iCloud αυτόματα · WebDAV χειροκίνητα";
+ "pro.feat.translate" = "Απεριόριστη μετάφραση οθόνης εκτός σύνδεσης";
+ "pro.feat.translate_sub" = "Άμεση μετάφραση με ένα πάτημα για ιαπωνικά, αγγλικά & κινεζικά";
+ "pro.feat.rewind" = "Απεριόριστη άμεση επαναφορά (30δ)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Όχι τώρα";
+ "pro.banner.title_free" = "Ξεκλειδώστε τα πάντα";
+ "pro.banner.title_member" = "Pro ενεργό";
+-"pro.banner.sub_free" = "50 Αυτόματες · Συγχρονισμός · Όλα τα Shaders";
+-"pro.banner.sub_member" = "50 Αυτόματες · Συγχρονισμός · Όλα τα Shaders ενεργά";
++"pro.banner.sub_free" = "20 Αυτόματες · Συγχρονισμός · Όλα τα Shaders";
++"pro.banner.sub_member" = "20 Αυτόματες · Συγχρονισμός · Όλα τα Shaders ενεργά";
+ "pro.banner.sub_free_v2" = "Cloud Sync · 5× Ταχύτητα · Μετάφραση & Επαναφορά";
+ "pro.banner.sub_member_v2" = "Cloud Sync · 5× Ταχύτητα · Απεριόριστη Μετάφραση & Επαναφορά";
+ "appset.row.autosave_sub_v2" = "Αυτόμ. στην εξαγωγή (Δωρεάν 1 θέση · Pro 20 θέσεις)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ΚΕΡΔΟΣ";
+ "pro.sheet.collector_sub" = "Συγχρονισμός cloud, ταχύτητα 5×, μετάφραση εκτός σύνδεσης & άλλα — δικά σας για πάντα.";
+ "pro.sheet.active_sub" = "Όλες οι premium λειτουργίες είναι ξεκλείδωτες στη συσκευή.";
+-"pro.reason.sync" = "Αυτόματος συγχρονισμός αποθηκεύσεων σε iPhone και iPad.";
++"pro.reason.sync" = "iCloud αυτόματα · WebDAV χειροκίνητα";
+ "pro.reason.speed" = "Περάστε γρήγορα αργά σημεία με επιτάχυνση έως 5×.";
+ "pro.reason.translate" = "Χρησιμοποιήσατε τις 3 δωρεάν μεταφράσεις σήμερα · Απεριόριστες με Pro.";
+ "pro.reason.rewind" = "Χρησιμοποιήσατε τις 3 δωρεάν επαναφορές σήμερα · Έως 30δ χωρίς όριο.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Διαχείριση συνδρομής στον Λογαριασμό Apple";
+ "pro.welcome.title_unlocked" = "Το CartDeck Pro ξεκλειδώθηκε";
+ "pro.welcome.title_restored" = "Το CartDeck Pro επαναφέρθηκε";
+-"pro.welcome.sub_sync" = "Αυτόματος συγχρονισμός iCloud & WebDAV";
++"pro.welcome.sub_sync" = "iCloud αυτόματα · WebDAV χειροκίνητα";
+ "pro.welcome.sub_translate" = "Μετάφραση εκτός σύνδεσης με ένα πάτημα";
+ "pro.welcome.sub_rewind" = "Ομαλή συνεχής επαναφορά έως 30δ";
+ "pro.welcome.sub_saves" = "Απεριόριστες χειροκίνητες · 20 αυτόματες";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Εξωτερικά χειριστήρια & λειτουργία TV Dock";
+ "faq.a.controller" = "Χειριστήρια Bluetooth: Συνδέστε DualSense, Xbox, Switch Pro, 8BitDo ή MFi από Ρυθμίσεις iPhone > Bluetooth. Προσαρμόστε κουμπιά από Ρυθμίσεις > Εξωτερικό χειριστήριο.\nΛειτουργία TV Dock: Συνδεθείτε σε TV μέσω AirPlay ή USB-C για παιχνίδι στη μεγάλη οθόνη χρησιμοποιώντας το iPhone ως αποκλειστικό χειριστήριο αφής.";
+ "faq.q.sync" = "Συγχρονισμός iCloud / WebDAV & τοπικά αντίγραφα";
+-"faq.a.sync" = "Ενεργοποιήστε iCloud ή WebDAV στις Ρυθμίσεις > Συγχρονισμός cloud για αυτόματο συγχρονισμό αποθηκεύσεων μεταξύ iPhone και iPad (Pro).\nΜπορείτε επίσης να εξάγετε ή να επαναφέρετε πλήρη τοπικά αντίγραφα δωρεάν στις Ρυθμίσεις > Τοπικό αρχείο αντιγράφων.";
++"faq.a.sync" = "Συγχρονισμός cloud (Pro)\niCloud · Συγχρονίζει αυτόματα τις αποθηκεύσεις σε συσκευές με τον ίδιο Λογαριασμό Apple.\nWebDAV · Κλείστε το παιχνίδι και πατήστε Συγχρονισμός τώρα.\nΜπορείτε επίσης να εξάγετε ή να επαναφέρετε πλήρη τοπικά αντίγραφα δωρεάν στις Ρυθμίσεις > Τοπικό αρχείο αντιγράφων.";
+ "faq.q.perf" = "Σύντομο κόλλημα στην πρώτη εκτέλεση παιχνιδιού 3DS";
+ "faq.a.perf" = "Πολύπλοκοι 3D τίτλοι (όπως 3DS) μεταγλωττίζουν shaders γραφικών την πρώτη φορά που εμφανίζεται μια νέα σκηνή, προκαλώντας σύντομες παύσεις μία φορά.\nΤα μεταγλωττισμένα shaders αποθηκεύονται αυτόματα στη συσκευή, οπότε οι επόμενες εκτελέσεις τρέχουν ομαλά.";
+ 
+--- a/pkg/apple/iOS/en.lproj/Localizable.strings
++++ b/pkg/apple/iOS/en.lproj/Localizable.strings
+@@ -1593,7 +1593,7 @@
+ "pro.sheet.head" = "Unlock Everything";
+ "pro.sheet.sub" = "More features continue to arrive with updates.";
+ "pro.feat.autosave" = "Expanded Auto-Saves";
+-"pro.feat.autosave_sub" = "50 auto-save slots · Auto-save on exit";
++"pro.feat.autosave_sub" = "20 auto-save slots · Auto-save on exit";
+ "pro.feat.sync" = "Save Sync";
+ "pro.feat.sync_sub" = "Sync across devices via iCloud & WebDAV";
+ "pro.feat.shaders" = "All Shaders & Stacks";
+@@ -1601,7 +1601,7 @@
+ "pro.feat.future" = "Future Features";
+ "pro.feat.future_sub" = "Included at no extra cost";
+ "pro.feat.cloud_sync" = "iCloud & WebDAV Save Sync";
+-"pro.feat.cloud_sync_sub" = "Pick up on any iPhone or iPad with safe conflict protection";
++"pro.feat.cloud_sync_sub" = "Automatic iCloud sync · Manual WebDAV";
+ "pro.feat.translate" = "Unlimited Offline Screen Translate";
+ "pro.feat.translate_sub" = "Instant one-tap translation for Japanese, English & Chinese games";
+ "pro.feat.rewind" = "Unlimited Instant Rewind (30s)";
+@@ -1625,8 +1625,8 @@
+ "pro.action.later" = "Not Now";
+ "pro.banner.title_free" = "Unlock All Features";
+ "pro.banner.title_member" = "Pro Active";
+-"pro.banner.sub_free" = "50 Auto-Saves · Save Sync · All Shaders";
+-"pro.banner.sub_member" = "50 Auto-Saves · Save Sync · All Shaders Active";
++"pro.banner.sub_free" = "20 Auto-Saves · Save Sync · All Shaders";
++"pro.banner.sub_member" = "20 Auto-Saves · Save Sync · All Shaders Active";
+ "pro.banner.sub_free_v2" = "Cloud Sync · 5× Speed · Translate & Rewind";
+ "pro.banner.sub_member_v2" = "Cloud Sync · 5× Speed · Unlimited Translate & Rewind";
+ "appset.row.autosave_sub_v2" = "Auto-saved on eject (Free 1 slot · Pro 20 slots)";
+@@ -2755,7 +2755,7 @@
+ "pro.plan.yearly_badge_fallback" = "SAVE";
+ "pro.sheet.collector_sub" = "Cloud sync, 5× speed, offline translate & more — yours for life.";
+ "pro.sheet.active_sub" = "All premium features are unlocked on this device.";
+-"pro.reason.sync" = "Sync saves automatically across your iPhone and iPad.";
++"pro.reason.sync" = "Automatic iCloud sync · Manual WebDAV";
+ "pro.reason.speed" = "Breeze through grinding with up to 5× fast-forward.";
+ "pro.reason.translate" = "You've used today's 3 free translations · Go unlimited with Pro.";
+ "pro.reason.rewind" = "You've used today's 3 free rewinds · Rewind up to 30s without limits.";
+@@ -2824,7 +2824,7 @@
+ "pro.member.manage_sub" = "Manage Subscription in Apple Account";
+ "pro.welcome.title_unlocked" = "CartDeck Pro Unlocked";
+ "pro.welcome.title_restored" = "CartDeck Pro Restored";
+-"pro.welcome.sub_sync" = "Automatic iCloud & WebDAV sync";
++"pro.welcome.sub_sync" = "Automatic iCloud sync · Manual WebDAV";
+ "pro.welcome.sub_translate" = "One-tap offline in-game translation";
+ "pro.welcome.sub_rewind" = "Smooth continuous rewind up to 30s";
+ "pro.welcome.sub_saves" = "Unlimited manual saves · 20 auto slots";
+@@ -2850,7 +2850,7 @@
+ "faq.q.controller" = "External controllers & TV Dock mode";
+ "faq.a.controller" = "Bluetooth Controllers: Pair DualSense, Xbox, Switch Pro, 8BitDo, or MFi controllers in iPhone Settings > Bluetooth. Customize button mapping anytime in App Settings > External Controller.\nTV Dock Mode: Connect to a TV via AirPlay or USB-C to play on the big screen while using your iPhone as a dedicated touch controller.";
+ "faq.q.sync" = "iCloud / WebDAV sync & local backups";
+-"faq.a.sync" = "Enable iCloud or WebDAV in App Settings > Cloud Save Sync to keep saves automatically synced across your iPhone and iPad (Pro).\nYou can also export or restore full local save backups anytime for free in App Settings > Local Backup Archive.";
++"faq.a.sync" = "In Settings, open Cloud Save Sync (Pro). iCloud syncs automatically across devices using the same Apple Account. For WebDAV, close the game and tap Sync Now.\nYou can also export or restore full local save backups anytime for free in App Settings > Local Backup Archive.";
+ "faq.q.perf" = "Brief stutter on a 3DS game's very first run";
+ "faq.a.perf" = "Complex 3D titles (such as 3DS) compile graphics shaders the first time a new scene appears, which may cause brief pauses once.\nCompiled shaders are saved automatically on your device, so subsequent runs play smoothly.";
+ 
+--- a/pkg/apple/iOS/es.lproj/Localizable.strings
++++ b/pkg/apple/iOS/es.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Desbloquea todo";
+ "pro.sheet.sub" = "Seguimos añadiendo nuevas funciones en cada actualización.";
+ "pro.feat.autosave" = "Autoguardados ampliados";
+-"pro.feat.autosave_sub" = "50 ranuras · Autoguardado al salir";
++"pro.feat.autosave_sub" = "20 ranuras · Autoguardado al salir";
+ "pro.feat.sync" = "Sincronización de partidas";
+ "pro.feat.sync_sub" = "Sincroniza entre dispositivos con iCloud y WebDAV";
+ "pro.feat.shaders" = "Todos los shaders y pilas";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Funciones futuras";
+ "pro.feat.future_sub" = "Incluidas sin coste adicional";
+ "pro.feat.cloud_sync" = "Sincronización iCloud y WebDAV";
+-"pro.feat.cloud_sync_sub" = "Sigue en cualquier iPhone o iPad con protección ante conflictos";
++"pro.feat.cloud_sync_sub" = "iCloud automático · WebDAV manual";
+ "pro.feat.translate" = "Traductor en pantalla ilimitado";
+ "pro.feat.translate_sub" = "Traducción sin conexión en un toque para juegos en japonés, inglés y chino";
+ "pro.feat.rewind" = "Rebobinado instantáneo ilimitado (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ahora no";
+ "pro.banner.title_free" = "Desbloquea todo";
+ "pro.banner.title_member" = "Pro activo";
+-"pro.banner.sub_free" = "50 autoguardados · Sincr. · Todos los shaders";
+-"pro.banner.sub_member" = "50 autoguardados · Sincr. · Shaders activos";
++"pro.banner.sub_free" = "20 autoguardados · Sincr. · Todos los shaders";
++"pro.banner.sub_member" = "20 autoguardados · Sincr. · Shaders activos";
+ "pro.banner.sub_free_v2" = "Nube · Velocidad 5× · Traductor y Rebobinar";
+ "pro.banner.sub_member_v2" = "Nube · Velocidad 5× · Traductor y Rebobinar";
+ "appset.row.autosave_sub_v2" = "Automático al expulsar (Gratis 1 · Pro 20)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "AHORRA";
+ "pro.sheet.collector_sub" = "Nube, velocidad 5×, traductor sin conexión y más — tuyo para siempre.";
+ "pro.sheet.active_sub" = "Todas las funciones Pro están desbloqueadas en este dispositivo.";
+-"pro.reason.sync" = "Sincroniza partidas automáticamente entre tu iPhone y iPad.";
++"pro.reason.sync" = "iCloud automático · WebDAV manual";
+ "pro.reason.speed" = "Supera tramos largos con avance rápido de hasta 5×.";
+ "pro.reason.translate" = "Usaste las 3 traducciones gratis de hoy · Hazlas ilimitadas con Pro.";
+ "pro.reason.rewind" = "Usaste los 3 rebobinados gratis de hoy · Rebobina hasta 30 s sin límites.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gestionar suscripción en Cuenta de Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro desbloqueado";
+ "pro.welcome.title_restored" = "CartDeck Pro restaurado";
+-"pro.welcome.sub_sync" = "Sincronización automática con iCloud y WebDAV";
++"pro.welcome.sub_sync" = "iCloud automático · WebDAV manual";
+ "pro.welcome.sub_translate" = "Traducción sin conexión en un toque";
+ "pro.welcome.sub_rewind" = "Rebobinado fluido de hasta 30 s";
+ "pro.welcome.sub_saves" = "Guardados manuales ilimitados · 20 auto";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Mandos externos y modo Dock de TV";
+ "faq.a.controller" = "Mandos Bluetooth: enlaza DualSense, Xbox, Switch Pro, 8BitDo o MFi en Ajustes del iPhone > Bluetooth. Personaliza botones en Ajustes > Mando externo.\nModo Dock de TV: conéctate a una TV por AirPlay o USB-C para jugar en pantalla grande usando tu iPhone como mando táctil.";
+ "faq.q.sync" = "Sincronización iCloud / WebDAV y copias locales";
+-"faq.a.sync" = "Activa iCloud o WebDAV en Ajustes > Sincronización en la nube para sincronizar partidas entre iPhone y iPad (Pro).\nTambién puedes exportar o restaurar copias locales completas gratis en Ajustes > Archivo de copias local.";
++"faq.a.sync" = "Sincronización en la nube (Pro)\niCloud · Sincroniza partidas automáticamente entre dispositivos con la misma cuenta de Apple.\nWebDAV · Cierra el juego y toca Sincronizar ahora para actualizar las partidas.\nTambién puedes exportar o restaurar copias locales completas gratis en Ajustes > Archivo de copias local.";
+ "faq.q.perf" = "Breves pausas la primera vez que abres un juego de 3DS";
+ "faq.a.perf" = "Los juegos 3D complejos (como 3DS) compilan shaders gráficos la primera vez que aparece una escena nueva, lo que puede causar pausas breves una sola vez.\nLos shaders compilados se guardan en tu dispositivo para que las siguientes partidas vayan fluidas.";
+ 
+--- a/pkg/apple/iOS/fi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fi.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Avaa kaikki ominaisuudet";
+ "pro.sheet.sub" = "Lisää ominaisuuksia saapuu päivityksissä.";
+ "pro.feat.autosave" = "Laajennetut automaattitallennukset";
+-"pro.feat.autosave_sub" = "50 automaattitallennuspaikkaa · Automaattitallennus lopettaessa";
++"pro.feat.autosave_sub" = "20 automaattitallennuspaikkaa · Automaattitallennus lopettaessa";
+ "pro.feat.sync" = "Tallennussynkronointi";
+ "pro.feat.sync_sub" = "Synkronoi laitteiden välillä iCloudilla ja WebDAVilla";
+ "pro.feat.shaders" = "Kaikki shaderit ja pinot";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Tulevat ominaisuudet";
+ "pro.feat.future_sub" = "Sisältyvät ilman lisämaksua";
+ "pro.feat.cloud_sync" = "iCloud- ja WebDAV-pilvisynkronointi";
+-"pro.feat.cloud_sync_sub" = "Jatka millä tahansa iPhonella tai iPadilla turvallisesti";
++"pro.feat.cloud_sync_sub" = "iCloud automaattisesti · WebDAV käsin";
+ "pro.feat.translate" = "Rajaton offline-näytön käännös";
+ "pro.feat.translate_sub" = "Välitön yhden napautuksen käännös japanin-, englannin- ja kiinankielisille peleille";
+ "pro.feat.rewind" = "Rajaton välitön kelaus taakse (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ei nyt";
+ "pro.banner.title_free" = "Avaa kaikki ominaisuudet";
+ "pro.banner.title_member" = "Pro käytössä";
+-"pro.banner.sub_free" = "50 automaattitallennusta · Synkronointi · Kaikki shaderit";
+-"pro.banner.sub_member" = "50 automaattitallennusta · Synkronointi · Kaikki shaderit käytössä";
++"pro.banner.sub_free" = "20 automaattitallennusta · Synkronointi · Kaikki shaderit";
++"pro.banner.sub_member" = "20 automaattitallennusta · Synkronointi · Kaikki shaderit käytössä";
+ "pro.banner.sub_free_v2" = "Pilvisynk · 5× nopeus · Käännös ja kelaus";
+ "pro.banner.sub_member_v2" = "Pilvisynk · 5× nopeus · Rajaton käännös ja kelaus";
+ "appset.row.autosave_sub_v2" = "Automaattitallennus poistettaessa (Ilmainen 1 · Pro 20)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SÄÄSTÄ";
+ "pro.sheet.collector_sub" = "Pilvisynkronointi, 5× nopeus, offline-käännös ja muuta — ikuisesti.";
+ "pro.sheet.active_sub" = "Kaikki Pro-ominaisuudet ovat käytössä tällä laitteella.";
+-"pro.reason.sync" = "Synkronoi tallennukset automaattisesti iPhonen ja iPadin välillä.";
++"pro.reason.sync" = "iCloud automaattisesti · WebDAV käsin";
+ "pro.reason.speed" = "Ohita hidas grindaus jopa 5× pikakelauksella.";
+ "pro.reason.translate" = "Päivän 3 ilmaista käännöstä on käytetty · Rajaton käännös Prolla.";
+ "pro.reason.rewind" = "Päivän 3 ilmaista kelausta on käytetty · Kelaa jopa 30 s rajattomasti.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Hallitse tilausta Apple-tilillä";
+ "pro.welcome.title_unlocked" = "CartDeck Pro avattu";
+ "pro.welcome.title_restored" = "CartDeck Pro palautettu";
+-"pro.welcome.sub_sync" = "Automaattinen iCloud- ja WebDAV-synkronointi";
++"pro.welcome.sub_sync" = "iCloud automaattisesti · WebDAV käsin";
+ "pro.welcome.sub_translate" = "Yhden napautuksen offline-pelikäännös";
+ "pro.welcome.sub_rewind" = "Sulava jatkuva kelaus taakse jopa 30 s";
+ "pro.welcome.sub_saves" = "Rajattomat manuaalitallennukset · 20 automaattipaikkaa";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Ulkoiset ohjaimet ja TV-telakkatila";
+ "faq.a.controller" = "Bluetooth-ohjaimet: Yhdistä DualSense-, Xbox-, Switch Pro-, 8BitDo- tai MFi-ohjain kohdasta iPhonen Asetukset > Bluetooth. Mukauta painikemääritykset milloin vain kohdasta Asetukset > Ulkoinen ohjain.\nTV-telakkatila: Yhdistä TV:hen AirPlaylla tai USB-C:llä pelataksesi isolla ruudulla ja käyttääksesi iPhonea omana kosketusohjaimena.";
+ "faq.q.sync" = "iCloud- / WebDAV-synkronointi ja paikalliset varmuuskopiot";
+-"faq.a.sync" = "Ota iCloud tai WebDAV käyttöön kohdasta Asetukset > Pilvisynkronointi pitääksesi tallennukset automaattisesti synkronoituina iPhonen ja iPadin välillä (Pro).\nVoit myös viedä tai palauttaa täydellisiä paikallisia varmuuskopioita milloin vain ilmaiseksi kohdasta Asetukset > Paikalliset varmuuskopiot.";
++"faq.a.sync" = "Pilvisynkronointi (Pro)\niCloud · Synkronoi tallennukset automaattisesti samaan Apple-tiliin kirjautuneiden laitteiden välillä.\nWebDAV · Sulje peli ja synkronoi tallennukset napauttamalla Synkronoi nyt.\nVoit myös viedä tai palauttaa täydellisiä paikallisia varmuuskopioita milloin vain ilmaiseksi kohdasta Asetukset > Paikalliset varmuuskopiot.";
+ "faq.q.perf" = "Lyhyt nykäisy 3DS-pelin ensimmäisellä käynnistyksellä";
+ "faq.a.perf" = "Monimutkaiset 3D-pelit (kuten 3DS) kääntävät grafiikka-shadereita ensimmäisen kerran uuden kohtauksen ilmestyessä, mikä voi aiheuttaa lyhyitä pysähdyksiä kerran.\nKäännetyt shaderit tallennetaan automaattisesti laitteellesi, joten seuraavat pelikerrat toimivat sulavasti.";
+ 
+--- a/pkg/apple/iOS/fr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fr.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Tout débloquer";
+ "pro.sheet.sub" = "De nouvelles fonctionnalités arrivent avec les mises à jour.";
+ "pro.feat.autosave" = "Sauvegardes auto étendues";
+-"pro.feat.autosave_sub" = "50 emplacements · Sauvegarde auto en quittant";
++"pro.feat.autosave_sub" = "20 emplacements · Sauvegarde auto en quittant";
+ "pro.feat.sync" = "Synchro des sauvegardes";
+ "pro.feat.sync_sub" = "Synchronisez vos appareils via iCloud et WebDAV";
+ "pro.feat.shaders" = "Tous les shaders et piles";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Futures fonctionnalités";
+ "pro.feat.future_sub" = "Incluses sans frais supplémentaires";
+ "pro.feat.cloud_sync" = "Synchro iCloud et WebDAV";
+-"pro.feat.cloud_sync_sub" = "Reprenez sur n’importe quel iPhone ou iPad avec protection contre les conflits";
++"pro.feat.cloud_sync_sub" = "iCloud automatique · WebDAV manuel";
+ "pro.feat.translate" = "Traduction d’écran hors ligne illimitée";
+ "pro.feat.translate_sub" = "Traduction instantanée en un geste pour les jeux japonais, anglais et chinois";
+ "pro.feat.rewind" = "Rembobinage instantané illimité (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Plus tard";
+ "pro.banner.title_free" = "Tout débloquer";
+ "pro.banner.title_member" = "Pro actif";
+-"pro.banner.sub_free" = "50 sauv. auto · Synchro · Tous les shaders";
+-"pro.banner.sub_member" = "50 sauv. auto · Synchro · Tous les shaders actifs";
++"pro.banner.sub_free" = "20 sauv. auto · Synchro · Tous les shaders";
++"pro.banner.sub_member" = "20 sauv. auto · Synchro · Tous les shaders actifs";
+ "pro.banner.sub_free_v2" = "Synchro cloud · 5× · Traduction et rembobinage";
+ "pro.banner.sub_member_v2" = "Synchro cloud · 5× · Traduction et rembobinage illimités";
+ "appset.row.autosave_sub_v2" = "Auto à l’éjection (Gratuit 1 · Pro 20 emplacements)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "OFFRE";
+ "pro.sheet.collector_sub" = "Synchro cloud, vitesse 5×, traduction hors ligne et plus — à vie.";
+ "pro.sheet.active_sub" = "Toutes les fonctionnalités premium sont débloquées sur cet appareil.";
+-"pro.reason.sync" = "Synchronisez automatiquement vos sauvegardes entre iPhone et iPad.";
++"pro.reason.sync" = "iCloud automatique · WebDAV manuel";
+ "pro.reason.speed" = "Accélérez vos sessions jusqu’à 5× avec l’avance rapide.";
+ "pro.reason.translate" = "Vous avez utilisé vos 3 traductions gratuites du jour · Passez à l’illimité avec Pro.";
+ "pro.reason.rewind" = "Vous avez utilisé vos 3 rembobinages gratuits du jour · Rembobinez jusqu’à 30 s sans limite.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gérer l’abonnement dans le compte Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro débloqué";
+ "pro.welcome.title_restored" = "CartDeck Pro restauré";
+-"pro.welcome.sub_sync" = "Synchro automatique iCloud et WebDAV";
++"pro.welcome.sub_sync" = "iCloud automatique · WebDAV manuel";
+ "pro.welcome.sub_translate" = "Traduction hors ligne en jeu en un geste";
+ "pro.welcome.sub_rewind" = "Rembobinage fluide continu jusqu’à 30 s";
+ "pro.welcome.sub_saves" = "Sauvegardes manuelles illimitées · 20 auto";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Manettes externes et mode Dock TV";
+ "faq.a.controller" = "Manettes Bluetooth : jumelez une manette DualSense, Xbox, Switch Pro, 8BitDo ou MFi dans Réglages > Bluetooth. Personnalisez les boutons dans Réglages > Manette externe.\nMode Dock TV : connectez un téléviseur via AirPlay ou USB-C pour jouer sur grand écran tout en utilisant votre iPhone comme manette tactile dédiée.";
+ "faq.q.sync" = "Synchro iCloud / WebDAV et archives locales";
+-"faq.a.sync" = "Activez iCloud ou WebDAV dans Réglages > Synchro des sauvegardes pour synchroniser automatiquement entre iPhone et iPad (Pro).\nVous pouvez aussi exporter ou restaurer gratuitement vos archives locales à tout moment dans Réglages > Archive locale.";
++"faq.a.sync" = "Synchro des sauvegardes (Pro)\niCloud · Synchronise automatiquement les sauvegardes entre vos appareils connectés au même compte Apple.\nWebDAV · Fermez le jeu et touchez Synchroniser pour lancer la synchro.\nVous pouvez aussi exporter ou restaurer gratuitement vos archives locales à tout moment dans Réglages > Archive locale.";
+ "faq.q.perf" = "Brève saccade au tout premier lancement d’un jeu 3DS";
+ "faq.a.perf" = "Les jeux 3D complexes (comme la 3DS) compilent leurs shaders graphiques lors de la première apparition d’une scène, ce qui peut causer une courte pause une seule fois.\nLes shaders compilés sont enregistrés automatiquement sur l’appareil pour que les parties suivantes soient fluides.";
+ 
+--- a/pkg/apple/iOS/hi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hi.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "सभी सुविधाएँ अनलॉक करें";
+ "pro.sheet.sub" = "अपडेट के साथ और सुविधाएँ जुड़ती रहती हैं।";
+ "pro.feat.autosave" = "विस्तारित ऑटो-सेव";
+-"pro.feat.autosave_sub" = "50 ऑटो-सेव स्लॉट · बाहर निकलने पर ऑटो-सेव";
++"pro.feat.autosave_sub" = "20 ऑटो-सेव स्लॉट · बाहर निकलने पर ऑटो-सेव";
+ "pro.feat.sync" = "सेव सिंक";
+ "pro.feat.sync_sub" = "iCloud और WebDAV से डिवाइसों में सिंक करें";
+ "pro.feat.shaders" = "सभी शेडर और स्टैक";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "भविष्य की सुविधाएँ";
+ "pro.feat.future_sub" = "बिना अतिरिक्त शुल्क के शामिल";
+ "pro.feat.cloud_sync" = "iCloud और WebDAV सेव सिंक";
+-"pro.feat.cloud_sync_sub" = "सुरक्षित टकराव सुरक्षा के साथ किसी भी iPhone या iPad पर खेलें";
++"pro.feat.cloud_sync_sub" = "iCloud अपने आप · WebDAV मैन्युअल";
+ "pro.feat.translate" = "असीमित ऑफ़लाइन स्क्रीन अनुवाद";
+ "pro.feat.translate_sub" = "जापानी, अंग्रेज़ी और चीनी गेम्स के लिए तुरंत एक-टैप अनुवाद";
+ "pro.feat.rewind" = "बिना सीमा के तुरंत रिवाइंड करें (30 से.)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "अभी नहीं";
+ "pro.banner.title_free" = "सभी सुविधाएँ अनलॉक करें";
+ "pro.banner.title_member" = "Pro सक्रिय";
+-"pro.banner.sub_free" = "50 ऑटो-सेव · सेव सिंक · सभी शेडर";
+-"pro.banner.sub_member" = "50 ऑटो-सेव · सेव सिंक · सभी शेडर सक्रिय";
++"pro.banner.sub_free" = "20 ऑटो-सेव · सेव सिंक · सभी शेडर";
++"pro.banner.sub_member" = "20 ऑटो-सेव · सेव सिंक · सभी शेडर सक्रिय";
+ "pro.banner.sub_free_v2" = "क्लाउड सिंक · 5× गति · अनुवाद और रिवाइंड";
+ "pro.banner.sub_member_v2" = "क्लाउड सिंक · 5× गति · असीमित अनुवाद और रिवाइंड";
+ "appset.row.autosave_sub_v2" = "निकालने पर ऑटो-सेव (निःशुल्क 1 स्लॉट · Pro 20 स्लॉट)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "बचत";
+ "pro.sheet.collector_sub" = "क्लाउड सिंक, 5× गति, ऑफ़लाइन अनुवाद और अधिक — जीवन भर आपका।";
+ "pro.sheet.active_sub" = "इस डिवाइस पर सभी प्रीमियम सुविधाएँ अनलॉक हैं।";
+-"pro.reason.sync" = "अपने iPhone और iPad में सेव अपने आप सिंक करें।";
++"pro.reason.sync" = "iCloud अपने आप · WebDAV मैन्युअल";
+ "pro.reason.speed" = "5× तक फ़ास्ट फ़ॉरवर्ड से ग्राइंडिंग तेज़ी से पार करें।";
+ "pro.reason.translate" = "आज के 3 निःशुल्क अनुवाद समाप्त · Pro से असीमित पाएँ।";
+ "pro.reason.rewind" = "आज के 3 निःशुल्क रिवाइंड समाप्त · बिना सीमा 30 से. तक रिवाइंड करें।";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Apple खाते में सदस्यता प्रबंधित करें";
+ "pro.welcome.title_unlocked" = "CartDeck Pro अनलॉक हुआ";
+ "pro.welcome.title_restored" = "CartDeck Pro रीस्टोर हुआ";
+-"pro.welcome.sub_sync" = "ऑटोमैटिक iCloud और WebDAV सिंक";
++"pro.welcome.sub_sync" = "iCloud अपने आप · WebDAV मैन्युअल";
+ "pro.welcome.sub_translate" = "एक-टैप ऑफ़लाइन इन-गेम अनुवाद";
+ "pro.welcome.sub_rewind" = "30 से. तक सहज निरंतर रिवाइंड";
+ "pro.welcome.sub_saves" = "असीमित मैन्युअल सेव · 20 ऑटो स्लॉट";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "बाहरी कंट्रोलर और TV डॉक मोड";
+ "faq.a.controller" = "Bluetooth कंट्रोलर: iPhone सेटिंग्स > Bluetooth में DualSense, Xbox, Switch Pro, 8BitDo या MFi कंट्रोलर पेयर करें। ऐप सेटिंग्स > बाहरी कंट्रोलर में कभी भी बटन मैपिंग कस्टमाइज़ करें।\nTV डॉक मोड: बड़े पर्दे पर खेलने के लिए AirPlay या USB-C से TV जोड़ें और अपने iPhone को समर्पित टच कंट्रोलर बनाएं।";
+ "faq.q.sync" = "iCloud / WebDAV सिंक और लोकल बैकअप";
+-"faq.a.sync" = "अपने iPhone और iPad में सेव अपने आप सिंक रखने के लिए ऐप सेटिंग्स > क्लाउड सेव सिंक में iCloud या WebDAV सक्षम करें (Pro)।\nआप ऐप सेटिंग्स > लोकल बैकअप आर्काइव में कभी भी निःशुल्क पूर्ण लोकल सेव बैकअप निर्यात या रीस्टोर भी कर सकते हैं।";
++"faq.a.sync" = "क्लाउड सेव सिंक (Pro)\niCloud · एक ही Apple खाते में साइन-इन डिवाइसों के बीच सेव अपने आप सिंक करता है।\nWebDAV · सेव सिंक करने के लिए गेम बंद करें और 'अभी सिंक करें' टैप करें।\nआप ऐप सेटिंग्स > लोकल बैकअप आर्काइव में कभी भी निःशुल्क पूर्ण लोकल सेव बैकअप निर्यात या रीस्टोर भी कर सकते हैं।";
+ "faq.q.perf" = "3DS गेम के पहले रन पर हल्की अटकन";
+ "faq.a.perf" = "जटिल 3D गेम्स (जैसे 3DS) पहली बार कोई नया दृश्य आने पर ग्राफ़िक्स शेडर कंपाइल करते हैं, जिससे एक बार हल्की रुकावट हो सकती है।\nकंपाइल शेडर आपके डिवाइस पर अपने आप सहेजे जाते हैं, इसलिए आगे के रन सहज चलते हैं।";
+ 
+--- a/pkg/apple/iOS/hr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hr.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Otključaj sve";
+ "pro.sheet.sub" = "Nove značajke nastavljaju stizati s ažuriranjima.";
+ "pro.feat.autosave" = "Prošireno auto-spremanje";
+-"pro.feat.autosave_sub" = "50 mjesta auto-spremanja · Auto-spremanje pri izlazu";
++"pro.feat.autosave_sub" = "20 mjesta auto-spremanja · Auto-spremanje pri izlazu";
+ "pro.feat.sync" = "Sinkronizacija spremanja";
+ "pro.feat.sync_sub" = "Sinkronizirajte uređaje putem iClouda i WebDAV-a";
+ "pro.feat.shaders" = "Svi shaderi i slojevi";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Buduće značajke";
+ "pro.feat.future_sub" = "Uključeno bez dodatne naknade";
+ "pro.feat.cloud_sync" = "iCloud i WebDAV sinkronizacija";
+-"pro.feat.cloud_sync_sub" = "Nastavite na bilo kojem iPhoneu ili iPadu uz zaštitu od sukoba";
++"pro.feat.cloud_sync_sub" = "iCloud automatski · WebDAV ručno";
+ "pro.feat.translate" = "Neograničeni offline prijevod zaslona";
+ "pro.feat.translate_sub" = "Trenutačni prijevod jednim dodirom za japanske, engleske i kineske igre";
+ "pro.feat.rewind" = "Neograničeno trenutačno premotavanje (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ne sada";
+ "pro.banner.title_free" = "Otključaj sve značajke";
+ "pro.banner.title_member" = "Pro aktivan";
+-"pro.banner.sub_free" = "50 auto-spremanja · Sinkronizacija · Svi shaderi";
+-"pro.banner.sub_member" = "50 auto-spremanja · Sinkronizacija · Svi shaderi aktivni";
++"pro.banner.sub_free" = "20 auto-spremanja · Sinkronizacija · Svi shaderi";
++"pro.banner.sub_member" = "20 auto-spremanja · Sinkronizacija · Svi shaderi aktivni";
+ "pro.banner.sub_free_v2" = "Sinkronizacija · 5× brzina · Prijevod i premotavanje";
+ "pro.banner.sub_member_v2" = "Sinkronizacija · 5× brzina · Neograničeni prijevod i premotavanje";
+ "appset.row.autosave_sub_v2" = "Auto-spremanje pri izbacivanju (Besplatno 1 · Pro 20 mjesta)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "UŠTEDA";
+ "pro.sheet.collector_sub" = "Sinkronizacija u oblaku, 5× brzina, offline prijevod i više — zauvijek vaše.";
+ "pro.sheet.active_sub" = "Sve Pro značajke otključane su na ovom uređaju.";
+-"pro.reason.sync" = "Automatski sinkronizirajte spremanja na svom iPhoneu i iPadu.";
++"pro.reason.sync" = "iCloud automatski · WebDAV ručno";
+ "pro.reason.speed" = "Prođite spori dio igre uz ubrzanje do 5×.";
+ "pro.reason.translate" = "Iskoristili ste današnja 3 besplatna prijevoda · Otključajte neograničeno uz Pro.";
+ "pro.reason.rewind" = "Iskoristili ste današnja 3 besplatna premotavanja · Premotavajte do 30 s bez ograničenja.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Upravljaj pretplatom u Apple računu";
+ "pro.welcome.title_unlocked" = "CartDeck Pro otključan";
+ "pro.welcome.title_restored" = "CartDeck Pro vraćen";
+-"pro.welcome.sub_sync" = "Automatska iCloud i WebDAV sinkronizacija";
++"pro.welcome.sub_sync" = "iCloud automatski · WebDAV ručno";
+ "pro.welcome.sub_translate" = "Offline prijevod u igri jednim dodirom";
+ "pro.welcome.sub_rewind" = "Glatko neprekidno premotavanje do 30 s";
+ "pro.welcome.sub_saves" = "Neograničena ručna spremanja · 20 auto mjesta";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Vanjski kontroleri i TV Dock način";
+ "faq.a.controller" = "Bluetooth kontroleri: Uparite DualSense, Xbox, Switch Pro, 8BitDo ili MFi kontrolere u Postavke > Bluetooth na iPhoneu. Prilagodite mapiranje tipki bilo kada u Postavke > Vanjski kontroler.\nTV Dock način: Povežite se s TV-om putem AirPlaya ili USB-C-a za igranje na velikom zaslonu dok iPhone služi kao namjenski dodirni kontroler.";
+ "faq.q.sync" = "iCloud / WebDAV sinkronizacija i lokalne kopije";
+-"faq.a.sync" = "Uključite iCloud ili WebDAV u Postavke > Sinkronizacija u oblaku za automatsku sinkronizaciju spremanja između iPhonea i iPada (Pro).\nPotpune lokalne sigurnosne kopije spremanja možete besplatno izvesti ili vratiti bilo kada u Postavke > Lokalna arhiva kopija.";
++"faq.a.sync" = "Sinkronizacija u oblaku (Pro)\niCloud · Automatski sinkronizira spremanja na uređajima prijavljenim na isti Apple račun.\nWebDAV · Zatvorite igru i dodirnite Sinkroniziraj sad za sinkronizaciju spremanja.\nPotpune lokalne sigurnosne kopije spremanja možete besplatno izvesti ili vratiti bilo kada u Postavke > Lokalna arhiva kopija.";
+ "faq.q.perf" = "Kratko zastajkivanje pri prvom pokretanju 3DS igre";
+ "faq.a.perf" = "Složene 3D igre (poput 3DS-a) kompajliraju grafičke shadere kad se nova scena prvi put prikaže, što može uzrokovati kratke zastoje jednom.\nKompajlirani shaderi automatski se spremaju na uređaj pa sljedeća pokretanja rade glatko.";
+ 
+--- a/pkg/apple/iOS/hu.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hu.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Oldj fel mindent";
+ "pro.sheet.sub" = "A frissítésekkel folyamatosan új funkciók érkeznek.";
+ "pro.feat.autosave" = "Bővített auto-mentés";
+-"pro.feat.autosave_sub" = "50 auto-mentési hely · Auto-mentés kilépéskor";
++"pro.feat.autosave_sub" = "20 auto-mentési hely · Auto-mentés kilépéskor";
+ "pro.feat.sync" = "Mentésszinkron";
+ "pro.feat.sync_sub" = "Szinkronizálás eszközök között iCloudon és WebDAV-on";
+ "pro.feat.shaders" = "Összes shader és lánc";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Jövőbeli funkciók";
+ "pro.feat.future_sub" = "Külön díj nélkül mellékelve";
+ "pro.feat.cloud_sync" = "iCloud és WebDAV felhőszinkron";
+-"pro.feat.cloud_sync_sub" = "Folytasd bármely iPhone-on vagy iPaden biztonságos ütközésvédelemmel";
++"pro.feat.cloud_sync_sub" = "iCloud automatikusan · WebDAV kézzel";
+ "pro.feat.translate" = "Korlátlan offline képernyőfordító";
+ "pro.feat.translate_sub" = "Azonnali egykoppintásos fordítás japán, angol és kínai játékokhoz";
+ "pro.feat.rewind" = "Korlátlan azonnali visszatekerés (30 mp)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Most nem";
+ "pro.banner.title_free" = "Oldd fel az összes funkciót";
+ "pro.banner.title_member" = "Pro aktív";
+-"pro.banner.sub_free" = "50 auto-mentés · Szinkron · Összes shader";
+-"pro.banner.sub_member" = "50 auto-mentés · Szinkron · Összes shader aktív";
++"pro.banner.sub_free" = "20 auto-mentés · Szinkron · Összes shader";
++"pro.banner.sub_member" = "20 auto-mentés · Szinkron · Összes shader aktív";
+ "pro.banner.sub_free_v2" = "Felhőszinkron · 5× gyorsítás · Fordító és visszatekerés";
+ "pro.banner.sub_member_v2" = "Felhőszinkron · 5× gyorsítás · Korlátlan fordító és visszatekerés";
+ "appset.row.autosave_sub_v2" = "Auto-mentés kiadáskor (Ingyenes: 1 · Pro: 20 hely)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "AKCIÓ";
+ "pro.sheet.collector_sub" = "Felhőszinkron, 5× gyorsítás, offline fordító és több — örökre a tiéd.";
+ "pro.sheet.active_sub" = "Minden prémium funkció fel van oldva ezen az eszközön.";
+-"pro.reason.sync" = "Szinkronizáld automatikusan a mentéseidet iPhone és iPad között.";
++"pro.reason.sync" = "iCloud automatikusan · WebDAV kézzel";
+ "pro.reason.speed" = "Pörgesd át a hosszú részeket akár 5× gyorsítással.";
+ "pro.reason.translate" = "Elhasználtad a mai 3 ingyenes fordítást · Pro-val korlátlan.";
+ "pro.reason.rewind" = "Elhasználtad a mai 3 ingyenes visszatekerést · Tekerj vissza korlátlanul akár 30 mp-et.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Előfizetés kezelése az Apple-fiókban";
+ "pro.welcome.title_unlocked" = "CartDeck Pro feloldva";
+ "pro.welcome.title_restored" = "CartDeck Pro visszaállítva";
+-"pro.welcome.sub_sync" = "Automatikus iCloud és WebDAV szinkron";
++"pro.welcome.sub_sync" = "iCloud automatikusan · WebDAV kézzel";
+ "pro.welcome.sub_translate" = "Egykoppintásos offline fordítás játék közben";
+ "pro.welcome.sub_rewind" = "Sima folyamatos visszatekerés 30 mp-ig";
+ "pro.welcome.sub_saves" = "Korlátlan kézi mentés · 20 auto hely";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Külső kontrollerek és TV dokkmód";
+ "faq.a.controller" = "Bluetooth-kontrollerek: Párosíts DualSense, Xbox, Switch Pro, 8BitDo vagy MFi kontrollereket az iPhone Beállítások > Bluetooth menüben. A gombkiosztás bármikor testreszabható a Beállítások > Külső kontroller menüben.\nTV dokkmód: Csatlakozz TV-hez AirPlay-jel vagy USB-C-vel, hogy nagy képernyőn játssz, miközben az iPhone dedikált érintőkontrollerként működik.";
+ "faq.q.sync" = "iCloud / WebDAV szinkron és helyi mentések";
+-"faq.a.sync" = "Kapcsold be az iCloudot vagy a WebDAV-ot a Beállítások > Felhőszinkron menüben a mentések automatikus szinkronizálásához iPhone és iPad között (Pro).\nA teljes helyi mentéseket bármikor ingyen exportálhatod vagy visszaállíthatod a Beállítások > Helyi mentési archívum menüben.";
++"faq.a.sync" = "Felhőszinkron (Pro)\niCloud · Automatikusan szinkronizálja a mentéseket az azonos Apple-fiókkal bejelentkezett eszközök között.\nWebDAV · Zárd be a játékot, majd koppints a Szinkron most gombra.\nA teljes helyi mentéseket bármikor ingyen exportálhatod vagy visszaállíthatod a Beállítások > Helyi mentési archívum menüben.";
+ "faq.q.perf" = "Rövid akadás egy 3DS-játék legelső futtatásakor";
+ "faq.a.perf" = "Az összetett 3D-játékok (pl. 3DS) egy új jelenet első megjelenésekor fordítják le a grafikai shadereket, ami egyszeri rövid megakadást okozhat.\nA lefordított shaderek automatikusan elmentődnek az eszközödre, így a későbbi futtatások már simán mennek.";
+ 
+--- a/pkg/apple/iOS/id.lproj/Localizable.strings
++++ b/pkg/apple/iOS/id.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Buka Semua Fitur";
+ "pro.sheet.sub" = "Fitur baru terus hadir melalui pembaruan.";
+ "pro.feat.autosave" = "Simpan Otomatis Diperluas";
+-"pro.feat.autosave_sub" = "50 slot simpan otomatis · Simpan otomatis saat keluar";
++"pro.feat.autosave_sub" = "20 slot simpan otomatis · Simpan otomatis saat keluar";
+ "pro.feat.sync" = "Sinkronisasi Save";
+ "pro.feat.sync_sub" = "Sinkronkan antarperangkat via iCloud & WebDAV";
+ "pro.feat.shaders" = "Semua Shader & Tumpukan";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Fitur Mendatang";
+ "pro.feat.future_sub" = "Termasuk tanpa biaya tambahan";
+ "pro.feat.cloud_sync" = "Sinkronisasi Cloud iCloud & WebDAV";
+-"pro.feat.cloud_sync_sub" = "Lanjutkan di iPhone atau iPad mana saja dengan proteksi konflik aman";
++"pro.feat.cloud_sync_sub" = "iCloud otomatis · WebDAV manual";
+ "pro.feat.translate" = "Terjemah Layar Offline Tanpa Batas";
+ "pro.feat.translate_sub" = "Terjemahan instan satu ketuk untuk game Jepang, Inggris & Tionghoa";
+ "pro.feat.rewind" = "Putar Balik Instan Tanpa Batas (30 dtk)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Nanti Saja";
+ "pro.banner.title_free" = "Buka Semua Fitur";
+ "pro.banner.title_member" = "Pro Aktif";
+-"pro.banner.sub_free" = "50 Simpan Otomatis · Sinkronisasi Save · Semua Shader";
+-"pro.banner.sub_member" = "50 Simpan Otomatis · Sinkronisasi Save · Semua Shader Aktif";
++"pro.banner.sub_free" = "20 Simpan Otomatis · Sinkronisasi Save · Semua Shader";
++"pro.banner.sub_member" = "20 Simpan Otomatis · Sinkronisasi Save · Semua Shader Aktif";
+ "pro.banner.sub_free_v2" = "Sinkronisasi Cloud · 5× Cepat · Terjemah & Putar Balik";
+ "pro.banner.sub_member_v2" = "Sinkronisasi Cloud · 5× Cepat · Terjemah & Putar Balik Tanpa Batas";
+ "appset.row.autosave_sub_v2" = "Simpan otomatis saat keluarkan (Gratis 1 slot · Pro 20 slot)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "HEMAT";
+ "pro.sheet.collector_sub" = "Sinkronisasi cloud, kecepatan 5×, terjemah offline & lainnya — milik Anda selamanya.";
+ "pro.sheet.active_sub" = "Semua fitur premium terbuka di perangkat ini.";
+-"pro.reason.sync" = "Sinkronkan save otomatis di iPhone dan iPad Anda.";
++"pro.reason.sync" = "iCloud otomatis · WebDAV manual";
+ "pro.reason.speed" = "Lewati grinding dengan cepat hingga 5× percepat.";
+ "pro.reason.translate" = "Anda telah menggunakan 3 terjemahan gratis hari ini · Tanpa batas dengan Pro.";
+ "pro.reason.rewind" = "Anda telah menggunakan 3 putar balik gratis hari ini · Putar balik hingga 30 dtk tanpa batas.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Kelola Langganan di Akun Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro Terbuka";
+ "pro.welcome.title_restored" = "CartDeck Pro Dipulihkan";
+-"pro.welcome.sub_sync" = "Sinkronisasi iCloud & WebDAV otomatis";
++"pro.welcome.sub_sync" = "iCloud otomatis · WebDAV manual";
+ "pro.welcome.sub_translate" = "Terjemahan dalam game offline satu ketuk";
+ "pro.welcome.sub_rewind" = "Putar balik mulus berkelanjutan hingga 30 dtk";
+ "pro.welcome.sub_saves" = "Simpan manual tanpa batas · 20 slot otomatis";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Kontroler eksternal & mode Dock TV";
+ "faq.a.controller" = "Kontroler Bluetooth: Pasangkan kontroler DualSense, Xbox, Switch Pro, 8BitDo, atau MFi di Pengaturan iPhone > Bluetooth. Sesuaikan pemetaan tombol kapan saja di Pengaturan Aplikasi > Kontroler Eksternal.\nMode Dock TV: Hubungkan ke TV via AirPlay atau USB-C untuk bermain di layar besar sambil menggunakan iPhone sebagai kontroler sentuh khusus.";
+ "faq.q.sync" = "Sinkronisasi iCloud / WebDAV & cadangan lokal";
+-"faq.a.sync" = "Aktifkan iCloud atau WebDAV di Pengaturan Aplikasi > Sinkronisasi Cloud agar save tetap tersinkronisasi otomatis di iPhone dan iPad Anda (Pro).\nAnda juga dapat mengekspor atau memulihkan cadangan save lokal lengkap kapan saja secara gratis di Pengaturan Aplikasi > Arsip Cadangan Lokal.";
++"faq.a.sync" = "Sinkronisasi Cloud (Pro)\niCloud · Menyinkronkan save otomatis di perangkat yang masuk dengan Akun Apple yang sama.\nWebDAV · Tutup game lalu ketuk Sinkronkan Sekarang untuk menyinkronkan save.\nAnda juga dapat mengekspor atau memulihkan cadangan save lokal lengkap kapan saja secara gratis di Pengaturan Aplikasi > Arsip Cadangan Lokal.";
+ "faq.q.perf" = "Sedikit tersendat saat pertama kali menjalankan game 3DS";
+ "faq.a.perf" = "Judul 3D kompleks (seperti 3DS) mengompilasi shader grafis pertama kali adegan baru muncul, yang dapat menyebabkan jeda singkat sekali.\nShader yang dikompilasi disimpan otomatis di perangkat Anda, sehingga permainan berikutnya berjalan mulus.";
+ 
+--- a/pkg/apple/iOS/it.lproj/Localizable.strings
++++ b/pkg/apple/iOS/it.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Sblocca tutto";
+ "pro.sheet.sub" = "Nuove funzioni continuano ad arrivare con gli aggiornamenti.";
+ "pro.feat.autosave" = "Salvataggi automatici estesi";
+-"pro.feat.autosave_sub" = "50 slot automatici · Salvataggio all'uscita";
++"pro.feat.autosave_sub" = "20 slot automatici · Salvataggio all'uscita";
+ "pro.feat.sync" = "Sync salvataggi";
+ "pro.feat.sync_sub" = "Sincronizza tra dispositivi via iCloud e WebDAV";
+ "pro.feat.shaders" = "Tutti gli shader e stack";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Funzioni future";
+ "pro.feat.future_sub" = "Incluse senza costi aggiuntivi";
+ "pro.feat.cloud_sync" = "Sincronizzazione cloud iCloud e WebDAV";
+-"pro.feat.cloud_sync_sub" = "Continua su qualsiasi iPhone o iPad con protezione dai conflitti";
++"pro.feat.cloud_sync_sub" = "iCloud automatico · WebDAV manuale";
+ "pro.feat.translate" = "Traduttore schermo offline illimitato";
+ "pro.feat.translate_sub" = "Traduzione istantanea per giochi giapponesi, inglesi e cinesi";
+ "pro.feat.rewind" = "Riavvolgi istantaneo illimitato (30s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Non ora";
+ "pro.banner.title_free" = "Sblocca tutte le funzioni";
+ "pro.banner.title_member" = "Pro attivo";
+-"pro.banner.sub_free" = "50 salvataggi auto · Sync · Tutti gli shader";
+-"pro.banner.sub_member" = "50 salvataggi auto · Sync · Tutti gli shader attivi";
++"pro.banner.sub_free" = "20 salvataggi auto · Sync · Tutti gli shader";
++"pro.banner.sub_member" = "20 salvataggi auto · Sync · Tutti gli shader attivi";
+ "pro.banner.sub_free_v2" = "Sync cloud · 5× · Traduci e Riavvolgi";
+ "pro.banner.sub_member_v2" = "Sync cloud · 5× · Traduci e Riavvolgi illimitati";
+ "appset.row.autosave_sub_v2" = "Salvato all'espulsione (Gratis 1 slot · Pro 20 slot)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "OFFERTA";
+ "pro.sheet.collector_sub" = "Sync cloud, velocità 5×, traduzione offline e altro — tuo per sempre.";
+ "pro.sheet.active_sub" = "Tutte le funzioni premium sono sbloccate su questo dispositivo.";
+-"pro.reason.sync" = "Sincronizza automaticamente i salvataggi su iPhone e iPad.";
++"pro.reason.sync" = "iCloud automatico · WebDAV manuale";
+ "pro.reason.speed" = "Supera le fasi ripetitive con Avanti veloce fino a 5×.";
+ "pro.reason.translate" = "Hai usato le 3 traduzioni gratis di oggi · Passa a Pro per l'uso illimitato.";
+ "pro.reason.rewind" = "Hai usato i 3 riavvolgimenti gratis di oggi · Riavvolgi fino a 30s senza limiti.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gestisci abbonamento in Apple Account";
+ "pro.welcome.title_unlocked" = "CartDeck Pro sbloccato";
+ "pro.welcome.title_restored" = "CartDeck Pro ripristinato";
+-"pro.welcome.sub_sync" = "Sync automatica iCloud e WebDAV";
++"pro.welcome.sub_sync" = "iCloud automatico · WebDAV manuale";
+ "pro.welcome.sub_translate" = "Traduzione offline in gioco con un tocco";
+ "pro.welcome.sub_rewind" = "Riavvolgimento continuo fino a 30s";
+ "pro.welcome.sub_saves" = "Salvataggi manuali illimitati · 20 slot auto";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Controller esterni e modalità Dock TV";
+ "faq.a.controller" = "Controller Bluetooth: abbina controller DualSense, Xbox, Switch Pro, 8BitDo o MFi in Impostazioni iPhone > Bluetooth. Personalizza la mappatura tasti in Impostazioni app > Controller esterno.\nModalità Dock TV: collegati a una TV via AirPlay o USB-C per giocare sul grande schermo usando iPhone come controller touch dedicato.";
+ "faq.q.sync" = "Sync iCloud / WebDAV e backup locali";
+-"faq.a.sync" = "Attiva iCloud o WebDAV in Impostazioni app > Sincronizzazione cloud per mantenere i salvataggi sincronizzati automaticamente su iPhone e iPad (Pro).\nPuoi anche esportare o ripristinare backup locali completi gratuitamente in qualsiasi momento in Impostazioni app > Archivio backup locale.";
++"faq.a.sync" = "Sincronizzazione cloud (Pro)\niCloud · Sincronizza automaticamente i salvataggi sui dispositivi con lo stesso Apple Account.\nWebDAV · Chiudi il gioco e tocca Sincronizza ora per sincronizzare i salvataggi.\nPuoi anche esportare o ripristinare backup locali completi gratuitamente in qualsiasi momento in Impostazioni app > Archivio backup locale.";
+ "faq.q.perf" = "Brevi scatti al primissimo avvio di un gioco 3DS";
+ "faq.a.perf" = "I titoli 3D complessi (come 3DS) compilano gli shader grafici la prima volta che appare una nuova scena, causando brevi pause una sola volta.\nGli shader compilati vengono salvati automaticamente sul dispositivo, quindi gli avvii successivi scorrono fluidi.";
+ 
+--- a/pkg/apple/iOS/ja.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ja.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "すべての機能を解放";
+ "pro.sheet.sub" = "今後のアップデートでも新機能が続々追加されます。";
+ "pro.feat.autosave" = "拡張オートセーブ";
+-"pro.feat.autosave_sub" = "50スロットのオートセーブ · 終了時自動保存";
++"pro.feat.autosave_sub" = "20スロットのオートセーブ · 終了時自動保存";
+ "pro.feat.sync" = "セーブ同期";
+ "pro.feat.sync_sub" = "iCloud・WebDAVでデバイス間同期";
+ "pro.feat.shaders" = "全シェーダーとスタック";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "今後の新機能";
+ "pro.feat.future_sub" = "追加料金なしで含まれます";
+ "pro.feat.cloud_sync" = "iCloud・WebDAV クラウドセーブ同期";
+-"pro.feat.cloud_sync_sub" = "安全な競合保護付きでどのiPhone・iPadでも続きからプレイ";
++"pro.feat.cloud_sync_sub" = "iCloudは自動同期・WebDAVは手動同期";
+ "pro.feat.translate" = "無制限のオフライン画面翻訳";
+ "pro.feat.translate_sub" = "日本語・英語・中国語のゲームをワンタップで即座に翻訳";
+ "pro.feat.rewind" = "無制限の即時巻き戻し（30秒）";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "あとで";
+ "pro.banner.title_free" = "すべての機能を解放";
+ "pro.banner.title_member" = "Pro有効";
+-"pro.banner.sub_free" = "オートセーブ50件 · セーブ同期 · 全シェーダー";
+-"pro.banner.sub_member" = "オートセーブ50件 · セーブ同期 · 全シェーダー有効";
++"pro.banner.sub_free" = "オートセーブ20件 · セーブ同期 · 全シェーダー";
++"pro.banner.sub_member" = "オートセーブ20件 · セーブ同期 · 全シェーダー有効";
+ "pro.banner.sub_free_v2" = "クラウド同期 · 5倍速 · 翻訳と巻き戻し";
+ "pro.banner.sub_member_v2" = "クラウド同期 · 5倍速 · 翻訳と巻き戻し無制限";
+ "appset.row.autosave_sub_v2" = "取り出し時に自動保存（無料1件 · Pro 20件）";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "お得";
+ "pro.sheet.collector_sub" = "クラウド同期・5倍速・オフライン翻訳など、すべてをずっと手元に。";
+ "pro.sheet.active_sub" = "このデバイスですべてのプレミアム機能が解放されています。";
+-"pro.reason.sync" = "iPhoneとiPadの間でセーブを自動同期。";
++"pro.reason.sync" = "iCloudは自動同期・WebDAVは手動同期";
+ "pro.reason.speed" = "最大5倍速の早送りでレベル上げも快適。";
+ "pro.reason.translate" = "本日の無料翻訳3回を使い切りました · Proで無制限に。";
+ "pro.reason.rewind" = "本日の無料巻き戻し3回を使い切りました · Proで最大30秒を無制限に。";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Apple Accountでサブスクリプションを管理";
+ "pro.welcome.title_unlocked" = "CartDeck Pro 解放完了";
+ "pro.welcome.title_restored" = "CartDeck Pro 復元完了";
+-"pro.welcome.sub_sync" = "iCloud・WebDAV自動同期";
++"pro.welcome.sub_sync" = "iCloudは自動同期・WebDAVは手動同期";
+ "pro.welcome.sub_translate" = "ワンタップのオフラインゲーム内翻訳";
+ "pro.welcome.sub_rewind" = "最大30秒のなめらかな連続巻き戻し";
+ "pro.welcome.sub_saves" = "手動セーブ無制限 · オート20枠";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "外部コントローラーとTVドックモード";
+ "faq.a.controller" = "Bluetoothコントローラー：iPhoneの「設定」＞「Bluetooth」でDualSense・Xbox・Switch Pro・8BitDo・MFiコントローラーをペアリングできます。ボタン割り当てはアプリ設定＞「外部コントローラー」からいつでも変更できます。\nTVドックモード：AirPlayまたはUSB-Cでテレビに接続すると、大画面でプレイしながらiPhoneを専用のタッチコントローラーとして使えます。";
+ "faq.q.sync" = "iCloud / WebDAV同期とローカルバックアップ";
+-"faq.a.sync" = "アプリ設定＞「クラウドセーブ同期」でiCloudまたはWebDAVを有効にすると、iPhoneとiPad間でセーブを自動同期できます（Pro）。\nまた、アプリ設定＞「ローカルバックアップアーカイブ」から、いつでも無料でローカルのセーブバックアップを書き出し・復元できます。";
++"faq.a.sync" = "アプリ設定の「クラウドセーブ同期」（Pro）を開きます。iCloudは同じApple Accountのデバイス間で自動的に同期します。WebDAVではゲームを終了してから「今すぐ同期」をタップしてください。\nまた、アプリ設定＞「ローカルバックアップアーカイブ」から、いつでも無料でローカルのセーブバックアップを書き出し・復元できます。";
+ "faq.q.perf" = "3DSゲームの初回起動時に一瞬カクつく";
+ "faq.a.perf" = "3DSなどの高度な3Dタイトルでは、新しいシーンが初めて表示される際にグラフィックシェーダーをコンパイルするため、初回のみわずかに停止することがあります。\nコンパイル済みシェーダーはデバイスに自動保存されるため、2回目以降は滑らかに動作します。";
+ 
+--- a/pkg/apple/iOS/ko.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ko.lproj/Localizable.strings
+@@ -1593,7 +1593,7 @@
+ "pro.sheet.head" = "모든 기능 잠금 해제";
+ "pro.sheet.sub" = "세부 혜택은 업데이트와 함께 계속 추가됩니다.";
+ "pro.feat.autosave" = "자동 저장 확장";
+-"pro.feat.autosave_sub" = "자동 저장 50칸 · 게임 종료 시 자동 저장";
++"pro.feat.autosave_sub" = "자동 저장 20칸 · 게임 종료 시 자동 저장";
+ "pro.feat.sync" = "세이브 동기화";
+ "pro.feat.sync_sub" = "iCloud · WebDAV로 기기 간 이어하기";
+ "pro.feat.shaders" = "전체 셰이더 · 겹치기";
+@@ -1601,7 +1601,7 @@
+ "pro.feat.future" = "향후 추가 기능";
+ "pro.feat.future_sub" = "추가 결제 없이 계속 포함";
+ "pro.feat.cloud_sync" = "iCloud · WebDAV 세이브 동기화";
+-"pro.feat.cloud_sync_sub" = "iPhone·iPad 어디서든 이어하고 기기 충돌도 안전하게 보호";
++"pro.feat.cloud_sync_sub" = "iCloud 자동 동기화 · WebDAV 수동 동기화";
+ "pro.feat.translate" = "원탭 오프라인 화면 번역 무제한";
+ "pro.feat.translate_sub" = "일본어·영어·중국어 게임 대사를 인터넷 없이 즉시 번역";
+ "pro.feat.rewind" = "즉시 되감기 무제한 (최대 30초)";
+@@ -1625,8 +1625,8 @@
+ "pro.action.later" = "나중에";
+ "pro.banner.title_free" = "모든 기능 열기";
+ "pro.banner.title_member" = "멤버십 이용 중";
+-"pro.banner.sub_free" = "자동 저장 50칸 · 세이브 동기화 · 전체 셰이더";
+-"pro.banner.sub_member" = "자동 저장 50칸 · 동기화 · 전체 셰이더 활성";
++"pro.banner.sub_free" = "자동 저장 20칸 · 세이브 동기화 · 전체 셰이더";
++"pro.banner.sub_member" = "자동 저장 20칸 · 동기화 · 전체 셰이더 활성";
+ "pro.banner.sub_free_v2" = "클라우드 동기화 · 5× 배속 · 번역 & 되감기";
+ "pro.banner.sub_member_v2" = "클라우드 동기화 · 5× 배속 · 번역·되감기 무제한";
+ "appset.row.autosave_sub_v2" = "카트 뽑을 때 자동 보관 (무료 1칸 · Pro 20칸)";
+@@ -2755,7 +2755,7 @@
+ "pro.plan.yearly_badge_fallback" = "할인";
+ "pro.sheet.collector_sub" = "클라우드 동기화부터 5× 배속·화면 번역까지 — 한 번 결제로 평생 소장";
+ "pro.sheet.active_sub" = "이 기기에서 모든 프리미엄 기능이 활성화되어 있습니다.";
+-"pro.reason.sync" = "iPhone과 iPad 간 세이브 자동 동기화";
++"pro.reason.sync" = "iCloud 자동 동기화 · WebDAV 수동 동기화";
+ "pro.reason.speed" = "최대 5× 초고속 배속으로 쾌적한 플레이";
+ "pro.reason.translate" = "오늘 무료 번역 3회를 모두 사용했습니다 · Pro로 무제한 번역";
+ "pro.reason.rewind" = "오늘 무료 되감기 3회를 모두 사용했습니다 · 최대 30초 무제한 되감기";
+@@ -2824,7 +2824,7 @@
+ "pro.member.manage_sub" = "Apple 계정에서 구독 관리";
+ "pro.welcome.title_unlocked" = "CartDeck Pro가 열렸습니다";
+ "pro.welcome.title_restored" = "CartDeck Pro를 복원했습니다";
+-"pro.welcome.sub_sync" = "iCloud · WebDAV 자동 연동";
++"pro.welcome.sub_sync" = "iCloud 자동 동기화 · WebDAV 수동 동기화";
+ "pro.welcome.sub_translate" = "게임 중 원탭 오프라인 번역";
+ "pro.welcome.sub_rewind" = "최대 30초 연속 되감기";
+ "pro.welcome.sub_saves" = "무제한 수동 저장 · 자동 20칸";
+@@ -2850,7 +2850,7 @@
+ "faq.q.controller" = "외부 컨트롤러 연결 & TV 도크 모드";
+ "faq.a.controller" = "블루투스 패드: iPhone 설정 > Bluetooth에서 DualSense·Xbox·Switch Pro·8BitDo·MFi 패드를 연결하면 자동 인식되며, 앱 설정 > 외부 컨트롤러에서 버튼 매핑을 바꿀 수 있습니다.\nTV 도크 모드: AirPlay 또는 USB-C 케이블로 TV에 연결하면 게임 화면은 TV에 크게 띄우고, iPhone은 전용 터치 컨트롤러로 사용할 수 있습니다.";
+ "faq.q.sync" = "iCloud · WebDAV 동기화 및 로컬 백업";
+-"faq.a.sync" = "앱 설정 > 클라우드 세이브 동기화에서 iCloud 또는 WebDAV를 켜면 같은 Apple 계정의 iPhone·iPad 간 세이브가 자동으로 이어집니다 (Pro).\n기기 내 전체 백업과 내보내기는 앱 설정 > 로컬 백업 보관함에서 무료로 언제든 이용할 수 있습니다.";
++"faq.a.sync" = "앱 설정에서 ‘클라우드 세이브 동기화’(Pro)를 열어 주세요. iCloud는 같은 Apple 계정의 기기끼리 자동으로 동기화해요. WebDAV는 게임을 닫고 ‘지금 동기화’를 눌러 주세요.\n기기 내 전체 백업과 내보내기는 앱 설정 > 로컬 백업 보관함에서 무료로 언제든 이용할 수 있습니다.";
+ "faq.q.perf" = "3DS 게임 첫 실행 시 일시적 끊김 현상";
+ "faq.a.perf" = "3DS처럼 그래픽이 복잡한 게임은 최초 1회 새로운 장면을 만날 때 기기용 셰이더 캐시를 생성하면서 짧은 멈춤이 생길 수 있습니다.\n생성된 캐시는 기기에 자동 저장되므로 2회차부터는 훨씬 매끄럽게 실행됩니다.";
+ 
+--- a/pkg/apple/iOS/ms.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ms.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Buka Semua Ciri";
+ "pro.sheet.sub" = "Lebih banyak ciri terus tiba dengan kemas kini.";
+ "pro.feat.autosave" = "Auto-Simpan Diperluas";
+-"pro.feat.autosave_sub" = "50 slot auto-simpan · Auto-simpan semasa keluar";
++"pro.feat.autosave_sub" = "20 slot auto-simpan · Auto-simpan semasa keluar";
+ "pro.feat.sync" = "Penyelarasan Simpanan";
+ "pro.feat.sync_sub" = "Selaras merentas peranti melalui iCloud & WebDAV";
+ "pro.feat.shaders" = "Semua Shader & Tindanan";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Ciri Masa Hadapan";
+ "pro.feat.future_sub" = "Disertakan tanpa kos tambahan";
+ "pro.feat.cloud_sync" = "Penyelarasan Simpanan iCloud & WebDAV";
+-"pro.feat.cloud_sync_sub" = "Sambung di mana-mana iPhone atau iPad dengan perlindungan konflik selamat";
++"pro.feat.cloud_sync_sub" = "iCloud automatik · WebDAV manual";
+ "pro.feat.translate" = "Terjemahan Skrin Luar Talian Tanpa Had";
+ "pro.feat.translate_sub" = "Terjemahan segera satu ketik untuk permainan Jepun, Inggeris & Cina";
+ "pro.feat.rewind" = "Undur Segera Tanpa Had (30s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Nanti Dahulu";
+ "pro.banner.title_free" = "Buka Semua Ciri";
+ "pro.banner.title_member" = "Pro Aktif";
+-"pro.banner.sub_free" = "50 Auto-Simpan · Penyelarasan · Semua Shader";
+-"pro.banner.sub_member" = "50 Auto-Simpan · Penyelarasan · Semua Shader Aktif";
++"pro.banner.sub_free" = "20 Auto-Simpan · Penyelarasan · Semua Shader";
++"pro.banner.sub_member" = "20 Auto-Simpan · Penyelarasan · Semua Shader Aktif";
+ "pro.banner.sub_free_v2" = "Penyelarasan Awan · 5× Laju · Terjemah & Undur";
+ "pro.banner.sub_member_v2" = "Penyelarasan Awan · 5× Laju · Terjemah & Undur Tanpa Had";
+ "appset.row.autosave_sub_v2" = "Auto-simpan semasa keluar (Percuma 1 slot · Pro 20 slot)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "JIMAT";
+ "pro.sheet.collector_sub" = "Penyelarasan awan, kelajuan 5×, terjemah luar talian & lagi — milik anda selamanya.";
+ "pro.sheet.active_sub" = "Semua ciri premium telah dibuka pada peranti ini.";
+-"pro.reason.sync" = "Selaraskan simpanan secara automatik merentas iPhone dan iPad anda.";
++"pro.reason.sync" = "iCloud automatik · WebDAV manual";
+ "pro.reason.speed" = "Lepasi bahagian berulang dengan laju ke hadapan hingga 5×.";
+ "pro.reason.translate" = "Anda telah menggunakan 3 terjemahan percuma hari ini · Tanpa had dengan Pro.";
+ "pro.reason.rewind" = "Anda telah menggunakan 3 undur percuma hari ini · Undur hingga 30s tanpa had.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Urus Langganan dalam Akaun Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro Dibuka";
+ "pro.welcome.title_restored" = "CartDeck Pro Dipulihkan";
+-"pro.welcome.sub_sync" = "Penyelarasan iCloud & WebDAV automatik";
++"pro.welcome.sub_sync" = "iCloud automatik · WebDAV manual";
+ "pro.welcome.sub_translate" = "Terjemahan luar talian dalam permainan satu ketik";
+ "pro.welcome.sub_rewind" = "Undur berterusan lancar hingga 30s";
+ "pro.welcome.sub_saves" = "Simpanan manual tanpa had · 20 slot auto";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Pengawal luaran & mod Dok TV";
+ "faq.a.controller" = "Pengawal Bluetooth: Pasangkan pengawal DualSense, Xbox, Switch Pro, 8BitDo atau MFi dalam Seting iPhone > Bluetooth. Sesuaikan pemetaan butang bila-bila masa dalam Seting App > Pengawal Luaran.\nMod Dok TV: Sambung ke TV melalui AirPlay atau USB-C untuk bermain di skrin besar sambil menggunakan iPhone anda sebagai pengawal sentuh khusus.";
+ "faq.q.sync" = "Penyelarasan iCloud / WebDAV & sandaran tempatan";
+-"faq.a.sync" = "Dayakan iCloud atau WebDAV dalam Seting App > Penyelarasan Awan untuk memastikan simpanan diselaraskan secara automatik merentas iPhone dan iPad anda (Pro).\nAnda juga boleh mengeksport atau memulihkan sandaran simpanan tempatan penuh bila-bila masa secara percuma dalam Seting App > Arkib Sandaran Tempatan.";
++"faq.a.sync" = "Penyelarasan Awan (Pro)\niCloud · Menyelaraskan simpanan secara automatik merentas peranti dengan Akaun Apple yang sama.\nWebDAV · Tutup permainan dan ketik Selaras Sekarang untuk menyelaraskan simpanan.\nAnda juga boleh mengeksport atau memulihkan sandaran simpanan tempatan penuh bila-bila masa secara percuma dalam Seting App > Arkib Sandaran Tempatan.";
+ "faq.q.perf" = "Tersangkut seketika pada kali pertama permainan 3DS dijalankan";
+ "faq.a.perf" = "Tajuk 3D kompleks (seperti 3DS) mengkompilasi shader grafik pada kali pertama babak baharu muncul, yang mungkin menyebabkan jeda singkat sekali.\nShader yang dikompilasi disimpan secara automatik pada peranti anda, jadi larian seterusnya berjalan lancar.";
+ 
+--- a/pkg/apple/iOS/nb.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nb.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Lås opp alt";
+ "pro.sheet.sub" = "Flere funksjoner kommer fortløpende med oppdateringer.";
+ "pro.feat.autosave" = "Utvidet autolagring";
+-"pro.feat.autosave_sub" = "50 autolagringsplasser · Autolagre ved avslutning";
++"pro.feat.autosave_sub" = "20 autolagringsplasser · Autolagre ved avslutning";
+ "pro.feat.sync" = "Lagringssynk";
+ "pro.feat.sync_sub" = "Synkroniser på tvers av enheter via iCloud og WebDAV";
+ "pro.feat.shaders" = "Alle shadere og stabler";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Fremtidige funksjoner";
+ "pro.feat.future_sub" = "Inkludert uten ekstra kostnad";
+ "pro.feat.cloud_sync" = "Skysynk via iCloud og WebDAV";
+-"pro.feat.cloud_sync_sub" = "Fortsett på hvilken som helst iPhone eller iPad med trygg konfliktbeskyttelse";
++"pro.feat.cloud_sync_sub" = "iCloud automatisk · WebDAV manuelt";
+ "pro.feat.translate" = "Ubegrenset skjermoversettelse uten nett";
+ "pro.feat.translate_sub" = "Øyeblikkelig oversettelse med ett trykk for japanske, engelske og kinesiske spill";
+ "pro.feat.rewind" = "Ubegrenset tilbakespoling (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Ikke nå";
+ "pro.banner.title_free" = "Lås opp alle funksjoner";
+ "pro.banner.title_member" = "Pro aktiv";
+-"pro.banner.sub_free" = "50 autolagringer · Skysynk · Alle shadere";
+-"pro.banner.sub_member" = "50 autolagringer · Skysynk · Alle shadere aktive";
++"pro.banner.sub_free" = "20 autolagringer · Skysynk · Alle shadere";
++"pro.banner.sub_member" = "20 autolagringer · Skysynk · Alle shadere aktive";
+ "pro.banner.sub_free_v2" = "Skysynk · 5× fart · Oversettelse og spol tilbake";
+ "pro.banner.sub_member_v2" = "Skysynk · 5× fart · Ubegrenset oversettelse og spol tilbake";
+ "appset.row.autosave_sub_v2" = "Autolagres ved utløsing (Gratis 1 plass · Pro 20 plasser)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SPAR";
+ "pro.sheet.collector_sub" = "Skysynk, 5× hastighet, oversettelse uten nett og mer — ditt for alltid.";
+ "pro.sheet.active_sub" = "Alle premiumfunksjoner er låst opp på denne enheten.";
+-"pro.reason.sync" = "Synkroniser lagringer automatisk på iPhone og iPad.";
++"pro.reason.sync" = "iCloud automatisk · WebDAV manuelt";
+ "pro.reason.speed" = "Spol forbi trege partier med opptil 5× hurtigspoling.";
+ "pro.reason.translate" = "Du har brukt dagens 3 gratis oversettelser · Få ubegrenset med Pro.";
+ "pro.reason.rewind" = "Du har brukt dagens 3 gratis tilbakespolinger · Spol opptil 30 s uten grense.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Administrer abonnement i Apple-konto";
+ "pro.welcome.title_unlocked" = "CartDeck Pro låst opp";
+ "pro.welcome.title_restored" = "CartDeck Pro gjenopprettet";
+-"pro.welcome.sub_sync" = "Automatisk iCloud- og WebDAV-synk";
++"pro.welcome.sub_sync" = "iCloud automatisk · WebDAV manuelt";
+ "pro.welcome.sub_translate" = "Spilloversettelse uten nett med ett trykk";
+ "pro.welcome.sub_rewind" = "Myk kontinuerlig tilbakespoling opptil 30 s";
+ "pro.welcome.sub_saves" = "Ubegrensede manuelle lagringer · 20 autoplasser";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Eksterne kontrollere og TV-dokkmodus";
+ "faq.a.controller" = "Bluetooth-kontrollere: Koble til DualSense, Xbox, Switch Pro, 8BitDo eller MFi-kontrollere i Innstillinger > Bluetooth på iPhone. Tilpass knappetilordning når som helst i Innstillinger > Ekstern kontroller.\nTV-dokkmodus: Koble til en TV via AirPlay eller USB-C for å spille på storskjerm mens iPhone fungerer som en dedikert berøringskontroller.";
+ "faq.q.sync" = "iCloud-/WebDAV-synk og lokale sikkerhetskopier";
+-"faq.a.sync" = "Aktiver iCloud eller WebDAV i Innstillinger > Skysynk for å holde lagringer automatisk synkronisert mellom iPhone og iPad (Pro).\nDu kan også eksportere eller gjenopprette fullstendige lokale sikkerhetskopier når som helst helt gratis i Innstillinger > Lokale sikkerhetskopier.";
++"faq.a.sync" = "Skysynk (Pro)\niCloud · Synkroniserer lagringer automatisk på tvers av enheter logget på samme Apple-konto.\nWebDAV · Lukk spillet og trykk Synk nå for å synkronisere lagringer.\nDu kan også eksportere eller gjenopprette fullstendige lokale sikkerhetskopier når som helst helt gratis i Innstillinger > Lokale sikkerhetskopier.";
+ "faq.q.perf" = "Kort hakking første gang et 3DS-spill spilles";
+ "faq.a.perf" = "Komplekse 3D-titler (som 3DS) kompilerer grafikkshadere første gang en ny scene vises, noe som kan gi korte pauser én gang.\nKompilerte shadere lagres automatisk på enheten din, slik at spillet går jevnt etterpå.";
+ 
+--- a/pkg/apple/iOS/nl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nl.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Ontgrendel alles";
+ "pro.sheet.sub" = "Nieuwe functies blijven komen met updates.";
+ "pro.feat.autosave" = "Uitgebreide auto-saves";
+-"pro.feat.autosave_sub" = "50 auto-save-slots · Auto-save bij afsluiten";
++"pro.feat.autosave_sub" = "20 auto-save-slots · Auto-save bij afsluiten";
+ "pro.feat.sync" = "Savesync";
+ "pro.feat.sync_sub" = "Synchroniseer tussen apparaten via iCloud & WebDAV";
+ "pro.feat.shaders" = "Alle shaders & stacks";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Toekomstige functies";
+ "pro.feat.future_sub" = "Inbegrepen zonder extra kosten";
+ "pro.feat.cloud_sync" = "iCloud & WebDAV savesync";
+-"pro.feat.cloud_sync_sub" = "Speel verder op elke iPhone of iPad met veilige conflictbescherming";
++"pro.feat.cloud_sync_sub" = "iCloud automatisch · WebDAV handmatig";
+ "pro.feat.translate" = "Onbeperkte offline schermvertaling";
+ "pro.feat.translate_sub" = "Directe vertaling met één tik voor Japanse, Engelse en Chinese games";
+ "pro.feat.rewind" = "Onbeperkt direct terugspoelen (30s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Nu niet";
+ "pro.banner.title_free" = "Ontgrendel alle functies";
+ "pro.banner.title_member" = "Pro actief";
+-"pro.banner.sub_free" = "50 auto-saves · Savesync · Alle shaders";
+-"pro.banner.sub_member" = "50 auto-saves · Savesync · Alle shaders actief";
++"pro.banner.sub_free" = "20 auto-saves · Savesync · Alle shaders";
++"pro.banner.sub_member" = "20 auto-saves · Savesync · Alle shaders actief";
+ "pro.banner.sub_free_v2" = "Cloudsync · 5× snelheid · Vertalen & terugspoelen";
+ "pro.banner.sub_member_v2" = "Cloudsync · 5× snelheid · Onbeperkt vertalen & terugspoelen";
+ "appset.row.autosave_sub_v2" = "Auto-save bij uitwerpen (Gratis 1 slot · Pro 20 slots)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "BESPAAR";
+ "pro.sheet.collector_sub" = "Cloudsync, 5× snelheid, offline vertaling en meer — voor altijd van jou.";
+ "pro.sheet.active_sub" = "Alle premiumfuncties zijn ontgrendeld op dit apparaat.";
+-"pro.reason.sync" = "Synchroniseer saves automatisch tussen je iPhone en iPad.";
++"pro.reason.sync" = "iCloud automatisch · WebDAV handmatig";
+ "pro.reason.speed" = "Ga razendsnel door lange stukken met tot 5× vooruitspoelen.";
+ "pro.reason.translate" = "Je hebt de 3 gratis vertalingen van vandaag gebruikt · Ga onbeperkt met Pro.";
+ "pro.reason.rewind" = "Je hebt de 3 gratis terugspoelbeurten van vandaag gebruikt · Spoel tot 30s onbeperkt terug.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Beheer abonnement in Apple Account";
+ "pro.welcome.title_unlocked" = "CartDeck Pro ontgrendeld";
+ "pro.welcome.title_restored" = "CartDeck Pro hersteld";
+-"pro.welcome.sub_sync" = "Automatische iCloud- & WebDAV-sync";
++"pro.welcome.sub_sync" = "iCloud automatisch · WebDAV handmatig";
+ "pro.welcome.sub_translate" = "Offline in-game vertaling met één tik";
+ "pro.welcome.sub_rewind" = "Soepel terugspoelen tot 30s";
+ "pro.welcome.sub_saves" = "Onbeperkte handmatige saves · 20 auto-slots";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Externe controllers & tv Dock-modus";
+ "faq.a.controller" = "Bluetooth-controllers: Koppel DualSense-, Xbox-, Switch Pro-, 8BitDo- of MFi-controllers via iPhone Instellingen > Bluetooth. Pas knoptoewijzing altijd aan via App-instellingen > Externe controller.\nTv Dock-modus: Verbind met een tv via AirPlay of USB-C om op het grote scherm te spelen terwijl je iPhone als aanraakcontroller dient.";
+ "faq.q.sync" = "iCloud / WebDAV-sync & lokale back-ups";
+-"faq.a.sync" = "Schakel iCloud of WebDAV in via App-instellingen > Cloudsync om saves automatisch te synchroniseren tussen je iPhone en iPad (Pro).\nJe kunt ook altijd gratis volledige lokale saveback-ups exporteren of herstellen via App-instellingen > Lokaal back-uparchief.";
++"faq.a.sync" = "Cloudsync (Pro)\niCloud · Synchroniseert saves automatisch tussen apparaten met dezelfde Apple Account.\nWebDAV · Sluit de game en tik op Synchroniseer nu om saves te synchroniseren.\nJe kunt ook altijd gratis volledige lokale saveback-ups exporteren of herstellen via App-instellingen > Lokaal back-uparchief.";
+ "faq.q.perf" = "Korte hapering bij de eerste start van een 3DS-game";
+ "faq.a.perf" = "Complexe 3D-titels (zoals 3DS) compileren grafische shaders zodra een nieuwe scène voor het eerst verschijnt, wat eenmalig een korte pauze kan geven.\nGecompileerde shaders worden automatisch op je apparaat bewaard, zodat latere sessies soepel draaien.";
+ 
+--- a/pkg/apple/iOS/pl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pl.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Odblokuj wszystko";
+ "pro.sheet.sub" = "W kolejnych aktualizacjach przybywa nowych funkcji.";
+ "pro.feat.autosave" = "Rozszerzone autozapisy";
+-"pro.feat.autosave_sub" = "50 slotów autozapisu · Autozapis przy wyjściu";
++"pro.feat.autosave_sub" = "20 slotów autozapisu · Autozapis przy wyjściu";
+ "pro.feat.sync" = "Synchronizacja zapisów";
+ "pro.feat.sync_sub" = "Synchronizacja między urządzeniami przez iCloud i WebDAV";
+ "pro.feat.shaders" = "Wszystkie shadery i stosy";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Przyszłe funkcje";
+ "pro.feat.future_sub" = "W cenie bez dodatkowych opłat";
+ "pro.feat.cloud_sync" = "Synchronizacja iCloud i WebDAV";
+-"pro.feat.cloud_sync_sub" = "Graj dalej na dowolnym iPhonie lub iPadzie z bezpieczną ochroną konfliktów";
++"pro.feat.cloud_sync_sub" = "iCloud automatycznie · WebDAV ręcznie";
+ "pro.feat.translate" = "Nielimitowany tłumacz ekranu offline";
+ "pro.feat.translate_sub" = "Błyskawiczne tłumaczenie jednym stuknięciem gier po japońsku, angielsku i chińsku";
+ "pro.feat.rewind" = "Nielimitowane cofanie na żywo (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Nie teraz";
+ "pro.banner.title_free" = "Odblokuj wszystkie funkcje";
+ "pro.banner.title_member" = "Pro aktywne";
+-"pro.banner.sub_free" = "50 autozapisów · Synchronizacja · Wszystkie shadery";
+-"pro.banner.sub_member" = "50 autozapisów · Synchronizacja · Wszystkie shadery";
++"pro.banner.sub_free" = "20 autozapisów · Synchronizacja · Wszystkie shadery";
++"pro.banner.sub_member" = "20 autozapisów · Synchronizacja · Wszystkie shadery";
+ "pro.banner.sub_free_v2" = "Chmura · 5× prędkość · Tłumacz i Cofanie";
+ "pro.banner.sub_member_v2" = "Chmura · 5× prędkość · Nielimitowany tłumacz i Cofanie";
+ "appset.row.autosave_sub_v2" = "Autozapis przy wysunięciu (Free: 1 slot · Pro: 20 slotów)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "TANIEJ";
+ "pro.sheet.collector_sub" = "Chmura, prędkość 5×, tłumacz offline i więcej — na zawsze.";
+ "pro.sheet.active_sub" = "Wszystkie funkcje premium są odblokowane na tym urządzeniu.";
+-"pro.reason.sync" = "Synchronizuj zapisy automatycznie między iPhonem i iPadem.";
++"pro.reason.sync" = "iCloud automatycznie · WebDAV ręcznie";
+ "pro.reason.speed" = "Przyspiesz grind nawet do 5×.";
+ "pro.reason.translate" = "Wykorzystano dzisiejsze 3 darmowe tłumaczenia · Graj bez limitu z Pro.";
+ "pro.reason.rewind" = "Wykorzystano dzisiejsze 3 darmowe cofania · Cofaj do 30 s bez limitu.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Zarządzaj subskrypcją na koncie Apple";
+ "pro.welcome.title_unlocked" = "Odblokowano CartDeck Pro";
+ "pro.welcome.title_restored" = "Przywrócono CartDeck Pro";
+-"pro.welcome.sub_sync" = "Automatyczna synchronizacja iCloud i WebDAV";
++"pro.welcome.sub_sync" = "iCloud automatycznie · WebDAV ręcznie";
+ "pro.welcome.sub_translate" = "Tłumaczenie w grze offline jednym stuknięciem";
+ "pro.welcome.sub_rewind" = "Płynne ciągłe cofanie do 30 s";
+ "pro.welcome.sub_saves" = "Nielimitowane zapisy ręczne · 20 autozapisów";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Kontrolery zewnętrzne i tryb stacji TV";
+ "faq.a.controller" = "Kontrolery Bluetooth: sparuj DualSense, Xbox, Switch Pro, 8BitDo lub MFi w Ustawienia iPhone'a > Bluetooth. Mapowanie przycisków zmienisz w Ustawienia aplikacji > Kontroler zewnętrzny.\nTryb stacji TV: połącz z telewizorem przez AirPlay lub USB-C, aby grać na dużym ekranie, używając iPhone'a jako dedykowanego kontrolera dotykowego.";
+ "faq.q.sync" = "Synchronizacja iCloud / WebDAV i lokalne kopie";
+-"faq.a.sync" = "Włącz iCloud lub WebDAV w Ustawienia aplikacji > Synchronizacja w chmurze, aby automatycznie synchronizować zapisy między iPhonem i iPadem (Pro).\nMożesz też w każdej chwili za darmo eksportować lub przywracać pełne lokalne kopie w Ustawienia aplikacji > Lokalne archiwum kopii.";
++"faq.a.sync" = "Synchronizacja w chmurze (Pro)\niCloud · Automatycznie synchronizuje zapisy między urządzeniami z tym samym kontem Apple.\nWebDAV · Zamknij grę i stuknij Synchronizuj teraz, aby zsynchronizować zapisy.\nMożesz też w każdej chwili za darmo eksportować lub przywracać pełne lokalne kopie w Ustawienia aplikacji > Lokalne archiwum kopii.";
+ "faq.q.perf" = "Krótkie przycięcia przy pierwszym uruchomieniu gry 3DS";
+ "faq.a.perf" = "Złożone gry 3D (np. 3DS) kompilują shadery graficzne przy pierwszym pojawieniu się nowej sceny, co może powodować jednorazowe krótkie pauzy.\nSkompilowane shadery zapisują się automatycznie na urządzeniu, więc kolejne uruchomienia działają płynnie.";
+ 
+--- a/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Desbloqueie tudo";
+ "pro.sheet.sub" = "Novos recursos continuam chegando em atualizações.";
+ "pro.feat.autosave" = "Salvamentos auto expandidos";
+-"pro.feat.autosave_sub" = "50 slots de auto-save · Salvar ao sair";
++"pro.feat.autosave_sub" = "20 slots de auto-save · Salvar ao sair";
+ "pro.feat.sync" = "Sincronização de saves";
+ "pro.feat.sync_sub" = "Sincronize entre dispositivos via iCloud e WebDAV";
+ "pro.feat.shaders" = "Todos os shaders e pilhas";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Recursos futuros";
+ "pro.feat.future_sub" = "Incluídos sem custo adicional";
+ "pro.feat.cloud_sync" = "Sincronização iCloud e WebDAV";
+-"pro.feat.cloud_sync_sub" = "Continue em qualquer iPhone ou iPad com proteção contra conflitos";
++"pro.feat.cloud_sync_sub" = "iCloud automático · WebDAV manual";
+ "pro.feat.translate" = "Tradutor de tela offline ilimitado";
+ "pro.feat.translate_sub" = "Tradução instantânea com um toque para jogos em japonês, inglês e chinês";
+ "pro.feat.rewind" = "Retroceder instantâneo ilimitado (30s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Agora não";
+ "pro.banner.title_free" = "Desbloqueie tudo";
+ "pro.banner.title_member" = "Pro ativo";
+-"pro.banner.sub_free" = "50 auto-saves · Sincronização · Todos os shaders";
+-"pro.banner.sub_member" = "50 auto-saves · Sincronização · Shaders ativos";
++"pro.banner.sub_free" = "20 auto-saves · Sincronização · Todos os shaders";
++"pro.banner.sub_member" = "20 auto-saves · Sincronização · Shaders ativos";
+ "pro.banner.sub_free_v2" = "Nuvem · Vel. 5× · Tradutor e Retroceder";
+ "pro.banner.sub_member_v2" = "Nuvem · Vel. 5× · Tradutor e Retroceder ilimitados";
+ "appset.row.autosave_sub_v2" = "Salvo ao ejetar (Grátis 1 slot · Pro 20 slots)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "OFERTA";
+ "pro.sheet.collector_sub" = "Nuvem, velocidade 5×, tradução offline e mais — seu para sempre.";
+ "pro.sheet.active_sub" = "Todos os recursos premium estão liberados neste dispositivo.";
+-"pro.reason.sync" = "Sincronize saves automaticamente entre seu iPhone e iPad.";
++"pro.reason.sync" = "iCloud automático · WebDAV manual";
+ "pro.reason.speed" = "Acelere trechos repetitivos com avanço rápido de até 5×.";
+ "pro.reason.translate" = "Você usou as 3 traduções grátis de hoje · Libere uso ilimitado com Pro.";
+ "pro.reason.rewind" = "Você usou os 3 retrocessos grátis de hoje · Volte até 30s sem limites.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gerenciar assinatura na Conta Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro desbloqueado";
+ "pro.welcome.title_restored" = "CartDeck Pro restaurado";
+-"pro.welcome.sub_sync" = "Sincronização automática iCloud e WebDAV";
++"pro.welcome.sub_sync" = "iCloud automático · WebDAV manual";
+ "pro.welcome.sub_translate" = "Tradução offline no jogo em um toque";
+ "pro.welcome.sub_rewind" = "Retrocesso contínuo suave de até 30s";
+ "pro.welcome.sub_saves" = "Manuais ilimitados · 20 slots automáticos";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Controles externos e modo TV Dock";
+ "faq.a.controller" = "Controles Bluetooth: emparelhe controles DualSense, Xbox, Switch Pro, 8BitDo ou MFi em Ajustes do iPhone > Bluetooth. Personalize os botões quando quiser em Ajustes do app > Controle externo.\nModo TV Dock: conecte à TV via AirPlay ou USB-C para jogar na tela grande usando o iPhone como controle tátil dedicado.";
+ "faq.q.sync" = "Sincronização iCloud / WebDAV e backups locais";
+-"faq.a.sync" = "Ative o iCloud ou WebDAV em Ajustes do app > Sincronização na nuvem para manter seus saves sincronizados automaticamente entre iPhone e iPad (Pro).\nVocê também pode exportar ou restaurar backups locais completos grátis quando quiser em Ajustes do app > Arquivo de backups local.";
++"faq.a.sync" = "Sincronização na nuvem (Pro)\niCloud · Sincroniza saves automaticamente entre dispositivos com a mesma Conta Apple.\nWebDAV · Feche o jogo e toque em Sincronizar agora para sincronizar saves.\nVocê também pode exportar ou restaurar backups locais completos grátis quando quiser em Ajustes do app > Arquivo de backups local.";
+ "faq.q.perf" = "Pequenas travadas na primeira execução de um jogo de 3DS";
+ "faq.a.perf" = "Títulos 3D complexos (como 3DS) compilam shaders gráficos na primeira vez que uma cena nova aparece, o que pode causar breves pausas uma única vez.\nOs shaders compilados são salvos automaticamente no aparelho, deixando as próximas execuções fluidas.";
+ 
+--- a/pkg/apple/iOS/ro.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ro.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Deblochează tot";
+ "pro.sheet.sub" = "Funcții noi continuă să apară prin actualizări.";
+ "pro.feat.autosave" = "Salvări automate extinse";
+-"pro.feat.autosave_sub" = "50 sloturi auto · Salvare automată la ieșire";
++"pro.feat.autosave_sub" = "20 sloturi auto · Salvare automată la ieșire";
+ "pro.feat.sync" = "Sincronizare salvări";
+ "pro.feat.sync_sub" = "Sincronizare pe dispozitive prin iCloud și WebDAV";
+ "pro.feat.shaders" = "Toate shaderele și stivele";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Funcții viitoare";
+ "pro.feat.future_sub" = "Incluse fără costuri suplimentare";
+ "pro.feat.cloud_sync" = "Sincronizare cloud iCloud și WebDAV";
+-"pro.feat.cloud_sync_sub" = "Continuă pe orice iPhone sau iPad cu protecție la conflicte";
++"pro.feat.cloud_sync_sub" = "iCloud automat · WebDAV manual";
+ "pro.feat.translate" = "Traducere ecran offline nelimitată";
+ "pro.feat.translate_sub" = "Traducere instant la o atingere pt. jocuri în japoneză, engleză și chineză";
+ "pro.feat.rewind" = "Derulare înapoi nelimitată (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Nu acum";
+ "pro.banner.title_free" = "Deblochează toate funcțiile";
+ "pro.banner.title_member" = "Pro activ";
+-"pro.banner.sub_free" = "50 salvări auto · Sincronizare · Toate shaderele";
+-"pro.banner.sub_member" = "50 salvări auto · Sincronizare · Toate shaderele active";
++"pro.banner.sub_free" = "20 salvări auto · Sincronizare · Toate shaderele";
++"pro.banner.sub_member" = "20 salvări auto · Sincronizare · Toate shaderele active";
+ "pro.banner.sub_free_v2" = "Cloud · Viteză 5× · Traducere și Înapoi";
+ "pro.banner.sub_member_v2" = "Cloud · Viteză 5× · Traducere și Înapoi nelimitat";
+ "appset.row.autosave_sub_v2" = "Salvat auto la scoatere (Gratuit 1 · Pro 20 sloturi)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "OFERTĂ";
+ "pro.sheet.collector_sub" = "Sincronizare cloud, viteză 5×, traducere offline și altele — pe viață.";
+ "pro.sheet.active_sub" = "Toate funcțiile premium sunt deblocate pe acest dispozitiv.";
+-"pro.reason.sync" = "Sincronizează automat salvările pe iPhone și iPad.";
++"pro.reason.sync" = "iCloud automat · WebDAV manual";
+ "pro.reason.speed" = "Treci rapid peste secțiunile lente cu viteză până la 5×.";
+ "pro.reason.translate" = "Ai folosit cele 3 traduceri gratuite de azi · Treci la nelimitat cu Pro.";
+ "pro.reason.rewind" = "Ai folosit cele 3 derulări gratuite de azi · Derulează până la 30 s fără limite.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Gestionează abonamentul în Cont Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro deblocat";
+ "pro.welcome.title_restored" = "CartDeck Pro restaurat";
+-"pro.welcome.sub_sync" = "Sincronizare automată iCloud și WebDAV";
++"pro.welcome.sub_sync" = "iCloud automat · WebDAV manual";
+ "pro.welcome.sub_translate" = "Traducere offline în joc la o atingere";
+ "pro.welcome.sub_rewind" = "Derulare înapoi lină până la 30 s";
+ "pro.welcome.sub_saves" = "Salvări manuale nelimitate · 20 sloturi auto";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Controllere externe și modul Dock TV";
+ "faq.a.controller" = "Controllere Bluetooth: Asociază controllere DualSense, Xbox, Switch Pro, 8BitDo sau MFi în Configurări iPhone > Bluetooth. Personalizează maparea oricând în Configurări > Controller extern.\nMod Dock TV: Conectează-te la TV prin AirPlay sau USB-C pentru a juca pe ecranul mare folosind iPhone-ul drept controller tactil dedicat.";
+ "faq.q.sync" = "Sincronizare iCloud / WebDAV și backup-uri locale";
+-"faq.a.sync" = "Activează iCloud sau WebDAV în Configurări > Sincronizare cloud pentru a sincroniza automat salvările între iPhone și iPad (Pro).\nPoți exporta sau restaura oricând backup-uri locale complete gratuit din Configurări > Arhivă backup locală.";
++"faq.a.sync" = "Sincronizare cloud (Pro)\niCloud · Sincronizează automat salvările pe dispozitivele conectate la același Cont Apple.\nWebDAV · Închide jocul și atinge Sincronizează acum pentru a sincroniza salvările.\nPoți exporta sau restaura oricând backup-uri locale complete gratuit din Configurări > Arhivă backup locală.";
+ "faq.q.perf" = "Scurte sacadări la prima rulare a unui joc 3DS";
+ "faq.a.perf" = "Titlurile 3D complexe (precum 3DS) compilează shaderele grafice la prima apariție a unei scene noi, ceea ce poate cauza scurte pauze o singură dată.\nShaderele compilate se salvează automat pe dispozitiv, astfel că rulările următoare vor fi fluide.";
+ 
+--- a/pkg/apple/iOS/ru.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ru.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Откройте все функции";
+ "pro.sheet.sub" = "Новые возможности продолжают выходить в обновлениях.";
+ "pro.feat.autosave" = "Расширенные автосохранения";
+-"pro.feat.autosave_sub" = "50 слотов автосохранения · Автосохранение при выходе";
++"pro.feat.autosave_sub" = "20 слотов автосохранения · Автосохранение при выходе";
+ "pro.feat.sync" = "Синхронизация сохранений";
+ "pro.feat.sync_sub" = "Синхронизация между устройствами через iCloud и WebDAV";
+ "pro.feat.shaders" = "Все шейдеры и стеки";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Будущие функции";
+ "pro.feat.future_sub" = "Включены без доплат";
+ "pro.feat.cloud_sync" = "Синхронизация iCloud и WebDAV";
+-"pro.feat.cloud_sync_sub" = "Продолжайте на любом iPhone или iPad с защитой от конфликтов";
++"pro.feat.cloud_sync_sub" = "iCloud автоматически · WebDAV вручную";
+ "pro.feat.translate" = "Безлимитный офлайн-перевод экрана";
+ "pro.feat.translate_sub" = "Мгновенный перевод в одно касание для игр на японском, английском и китайском";
+ "pro.feat.rewind" = "Безлимитная перемотка (30 с)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Не сейчас";
+ "pro.banner.title_free" = "Открыть все функции";
+ "pro.banner.title_member" = "Pro активен";
+-"pro.banner.sub_free" = "50 автосохранений · Облако · Все шейдеры";
+-"pro.banner.sub_member" = "50 автосохранений · Облако · Все шейдеры активны";
++"pro.banner.sub_free" = "20 автосохранений · Облако · Все шейдеры";
++"pro.banner.sub_member" = "20 автосохранений · Облако · Все шейдеры активны";
+ "pro.banner.sub_free_v2" = "Облако · 5× скорость · Перевод и перемотка";
+ "pro.banner.sub_member_v2" = "Облако · 5× скорость · Безлимитный перевод и перемотка";
+ "appset.row.autosave_sub_v2" = "При извлечении (Бесплатно 1 слот · Pro 20 слотов)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ВЫГОДА";
+ "pro.sheet.collector_sub" = "Облако, скорость 5×, офлайн-перевод и другое — навсегда ваши.";
+ "pro.sheet.active_sub" = "Все премиум-функции открыты на этом устройстве.";
+-"pro.reason.sync" = "Автоматически синхронизируйте сохранения между iPhone и iPad.";
++"pro.reason.sync" = "iCloud автоматически · WebDAV вручную";
+ "pro.reason.speed" = "Проходите фарм быстрее с ускорением до 5×.";
+ "pro.reason.translate" = "Лимит из 3 бесплатных переводов на сегодня исчерпан · Безлимит с Pro.";
+ "pro.reason.rewind" = "Лимит из 3 бесплатных перемоток на сегодня исчерпан · До 30 с без ограничений с Pro.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Управление подпиской в Аккаунте Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro открыт";
+ "pro.welcome.title_restored" = "CartDeck Pro восстановлен";
+-"pro.welcome.sub_sync" = "Автосинхронизация iCloud и WebDAV";
++"pro.welcome.sub_sync" = "iCloud автоматически · WebDAV вручную";
+ "pro.welcome.sub_translate" = "Офлайн-перевод в игре одним касанием";
+ "pro.welcome.sub_rewind" = "Плавная перемотка назад до 30 с";
+ "pro.welcome.sub_saves" = "Безлимит ручных · 20 слотов авто";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Внешние геймпады и режим ТВ-дока";
+ "faq.a.controller" = "Bluetooth-геймпады: подключите DualSense, Xbox, Switch Pro, 8BitDo или MFi в Настройках iPhone > Bluetooth. Переназначить кнопки можно в Настройки > Внешний геймпад.\nРежим ТВ-дока: подключите ТВ через AirPlay или USB-C, чтобы играть на большом экране, используя iPhone как сенсорный контроллер.";
+ "faq.q.sync" = "Синхронизация iCloud / WebDAV и локальные копии";
+-"faq.a.sync" = "Включите iCloud или WebDAV в Настройки > Облачная синхронизация, чтобы автоматически синхронизировать сохранения между iPhone и iPad (Pro).\nЭкспорт и восстановление полных локальных копий всегда бесплатны в Настройки > Локальный архив копий.";
++"faq.a.sync" = "Облачная синхронизация (Pro)\niCloud · Автоматически синхронизирует сохранения между устройствами с одним Аккаунтом Apple.\nWebDAV · Закройте игру и нажмите «Синхронизировать».\nЭкспорт и восстановление полных локальных копий всегда бесплатны в Настройки > Локальный архив копий.";
+ "faq.q.perf" = "Краткие рывки при самом первом запуске игры 3DS";
+ "faq.a.perf" = "Сложные 3D-игры (например 3DS) компилируют графические шейдеры при первом появлении новой сцены, из-за чего возможны краткие паузы.\nСкомпилированные шейдеры автоматически сохраняются на устройстве, поэтому повторные запуски идут плавно.";
+ 
+--- a/pkg/apple/iOS/sk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sk.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Odomknite všetko";
+ "pro.sheet.sub" = "Ďalšie funkcie priebežne pribúdajú v aktualizáciách.";
+ "pro.feat.autosave" = "Rozšírené auto-uloženia";
+-"pro.feat.autosave_sub" = "50 slotov automatického uloženia · Auto-uloženie pri ukončení";
++"pro.feat.autosave_sub" = "20 slotov automatického uloženia · Auto-uloženie pri ukončení";
+ "pro.feat.sync" = "Synchronizácia uložení";
+ "pro.feat.sync_sub" = "Synchronizácia medzi zariadeniami cez iCloud a WebDAV";
+ "pro.feat.shaders" = "Všetky shadery a sady";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Budúce funkcie";
+ "pro.feat.future_sub" = "V cene bez ďalších poplatkov";
+ "pro.feat.cloud_sync" = "iCloud a WebDAV synchronizácia";
+-"pro.feat.cloud_sync_sub" = "Pokračujte na ľubovoľnom iPhone alebo iPade s ochranou proti konfliktom";
++"pro.feat.cloud_sync_sub" = "iCloud automaticky · WebDAV ručne";
+ "pro.feat.translate" = "Neobmedzený offline preklad obrazovky";
+ "pro.feat.translate_sub" = "Okamžitý preklad japonských, anglických a čínskych hier jedným klepnutím";
+ "pro.feat.rewind" = "Neobmedzené okamžité pretočenie (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Teraz nie";
+ "pro.banner.title_free" = "Odomknúť všetky funkcie";
+ "pro.banner.title_member" = "Pro aktívne";
+-"pro.banner.sub_free" = "50 auto-uložení · Cloud sync · Všetky shadery";
+-"pro.banner.sub_member" = "50 auto-uložení · Cloud sync · Všetky shadery aktívne";
++"pro.banner.sub_free" = "20 auto-uložení · Cloud sync · Všetky shadery";
++"pro.banner.sub_member" = "20 auto-uložení · Cloud sync · Všetky shadery aktívne";
+ "pro.banner.sub_free_v2" = "Cloud sync · 5× rýchlosť · Preklad a pretočenie";
+ "pro.banner.sub_member_v2" = "Cloud sync · 5× rýchlosť · Neobmedzený preklad a pretočenie";
+ "appset.row.autosave_sub_v2" = "Auto-uloženie pri vysunutí (Free 1 slot · Pro 20 slotov)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ZĽAVA";
+ "pro.sheet.collector_sub" = "Cloud sync, 5× rýchlosť, offline preklad a viac — navždy vaše.";
+ "pro.sheet.active_sub" = "Všetky prémiové funkcie sú na tomto zariadení odomknuté.";
+-"pro.reason.sync" = "Automaticky synchronizujte uloženia medzi iPhonom a iPadom.";
++"pro.reason.sync" = "iCloud automaticky · WebDAV ručne";
+ "pro.reason.speed" = "Preleťte zdĺhavé pasáže so zrýchlením až 5×.";
+ "pro.reason.translate" = "Dnešné 3 bezplatné preklady sú vyčerpané · S Pro bez limitu.";
+ "pro.reason.rewind" = "Dnešné 3 bezplatné pretočenia sú vyčerpané · Pretočte až 30 s bez limitu.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Spravovať predplatné v Apple účte";
+ "pro.welcome.title_unlocked" = "CartDeck Pro odomknuté";
+ "pro.welcome.title_restored" = "CartDeck Pro obnovené";
+-"pro.welcome.sub_sync" = "Automatická synchronizácia iCloud a WebDAV";
++"pro.welcome.sub_sync" = "iCloud automaticky · WebDAV ručne";
+ "pro.welcome.sub_translate" = "Offline preklad v hre jedným klepnutím";
+ "pro.welcome.sub_rewind" = "Plynulé pretočenie späť až o 30 s";
+ "pro.welcome.sub_saves" = "Neobmedzené ručné uloženia · 20 auto slotov";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Externé ovládače a režim TV Dock";
+ "faq.a.controller" = "Bluetooth ovládače: Spárujte ovládače DualSense, Xbox, Switch Pro, 8BitDo alebo MFi v iPhone Nastavenia > Bluetooth. Mapovanie tlačidiel upravíte kedykoľvek v Nastavenia aplikácie > Externý ovládač.\nRežim TV Dock: Pripojte sa k TV cez AirPlay alebo USB-C a hrajte na veľkej obrazovke, pričom iPhone poslúži ako vyhradený dotykový ovládač.";
+ "faq.q.sync" = "iCloud / WebDAV synchronizácia a lokálne zálohy";
+-"faq.a.sync" = "Zapnite iCloud alebo WebDAV v Nastavenia aplikácie > Cloudová synchronizácia pre automatickú synchronizáciu uložení medzi iPhonom a iPadom (Pro).\nPlné lokálne zálohy uložení môžete tiež kedykoľvek zdarma exportovať alebo obnoviť v Nastavenia aplikácie > Lokálny Archív záloh.";
++"faq.a.sync" = "Cloudová synchronizácia (Pro)\niCloud · Automaticky synchronizuje uloženia medzi zariadeniami s rovnakým Apple účtom.\nWebDAV · Zavrite hru a klepnite na Synchronizovať teraz.\nPlné lokálne zálohy uložení môžete tiež kedykoľvek zdarma exportovať alebo obnoviť v Nastavenia aplikácie > Lokálny Archív záloh.";
+ "faq.q.perf" = "Krátke zaseknutie pri prvom spustení 3DS hry";
+ "faq.a.perf" = "Náročné 3D tituly (napríklad 3DS) pri prvom zobrazení novej scény kompilujú grafické shadery, čo môže raz spôsobiť krátke zaseknutie.\nSkompilované shadery sa automaticky uložia v zariadení, takže ďalšie spustenia už bežia plynulo.";
+ 
+--- a/pkg/apple/iOS/sv.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sv.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Lås upp allt";
+ "pro.sheet.sub" = "Fler funktioner fortsätter komma med uppdateringar.";
+ "pro.feat.autosave" = "Utökade autosparningar";
+-"pro.feat.autosave_sub" = "50 autosparningsplatser · Autospara vid avslut";
++"pro.feat.autosave_sub" = "20 autosparningsplatser · Autospara vid avslut";
+ "pro.feat.sync" = "Sparningssynk";
+ "pro.feat.sync_sub" = "Synka mellan enheter via iCloud & WebDAV";
+ "pro.feat.shaders" = "Alla shaders & stackar";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Framtida funktioner";
+ "pro.feat.future_sub" = "Ingår utan extra kostnad";
+ "pro.feat.cloud_sync" = "iCloud- & WebDAV-sparningssynk";
+-"pro.feat.cloud_sync_sub" = "Fortsätt på valfri iPhone eller iPad med säkert konfliktskydd";
++"pro.feat.cloud_sync_sub" = "iCloud automatiskt · WebDAV manuellt";
+ "pro.feat.translate" = "Obegränsad offline-skärmöversättning";
+ "pro.feat.translate_sub" = "Direkt översättning med ett tryck för japanska, engelska och kinesiska spel";
+ "pro.feat.rewind" = "Obegränsad direkt tillbakaspolning (30 s)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Inte nu";
+ "pro.banner.title_free" = "Lås upp alla funktioner";
+ "pro.banner.title_member" = "Pro aktivt";
+-"pro.banner.sub_free" = "50 autosparningar · Synk · Alla shaders";
+-"pro.banner.sub_member" = "50 autosparningar · Synk · Alla shaders aktiva";
++"pro.banner.sub_free" = "20 autosparningar · Synk · Alla shaders";
++"pro.banner.sub_member" = "20 autosparningar · Synk · Alla shaders aktiva";
+ "pro.banner.sub_free_v2" = "Molnsynk · 5× fart · Översätt & Spola tillbaka";
+ "pro.banner.sub_member_v2" = "Molnsynk · 5× fart · Obegränsad översättning & spola tillbaka";
+ "appset.row.autosave_sub_v2" = "Autosparas vid utmatning (Gratis 1 plats · Pro 20 platser)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "SPARA";
+ "pro.sheet.collector_sub" = "Molnsynk, 5× hastighet, offlineöversättning & mer — ditt för livet.";
+ "pro.sheet.active_sub" = "Alla premiumfunktioner är upplåsta på denna enhet.";
+-"pro.reason.sync" = "Synka sparningar automatiskt mellan din iPhone och iPad.";
++"pro.reason.sync" = "iCloud automatiskt · WebDAV manuellt";
+ "pro.reason.speed" = "Susa förbi sega partier med upp till 5× snabbspolning.";
+ "pro.reason.translate" = "Du har använt dagens 3 gratis översättningar · Gå obegränsat med Pro.";
+ "pro.reason.rewind" = "Du har använt dagens 3 gratis tillbakaspolningar · Spola upp till 30 s utan gräns.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Hantera prenumeration i Apple-konto";
+ "pro.welcome.title_unlocked" = "CartDeck Pro upplåst";
+ "pro.welcome.title_restored" = "CartDeck Pro återställt";
+-"pro.welcome.sub_sync" = "Automatisk iCloud- & WebDAV-synk";
++"pro.welcome.sub_sync" = "iCloud automatiskt · WebDAV manuellt";
+ "pro.welcome.sub_translate" = "Offline-översättning i spelet med ett tryck";
+ "pro.welcome.sub_rewind" = "Smidig kontinuerlig tillbakaspolning upp till 30 s";
+ "pro.welcome.sub_saves" = "Obegränsade manuella sparningar · 20 autoplatser";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Externa handkontroller & TV-dockläge";
+ "faq.a.controller" = "Bluetooth-handkontroller: Parkoppla DualSense, Xbox, Switch Pro, 8BitDo eller MFi-handkontroller i iPhone Inställningar > Bluetooth. Anpassa knapptilldelning när som helst i Appinställningar > Extern handkontroll.\nTV-dockläge: Anslut till en TV via AirPlay eller USB-C för att spela på stor skärm medan du använder din iPhone som en dedikerad pekkontroll.";
+ "faq.q.sync" = "iCloud / WebDAV-synk & lokala säkerhetskopior";
+-"faq.a.sync" = "Aktivera iCloud eller WebDAV i Appinställningar > Molnsynk för att hålla sparningar automatiskt synkade mellan din iPhone och iPad (Pro).\nDu kan också exportera eller återställa fullständiga lokala säkerhetskopior när som helst gratis i Appinställningar > Lokala säkerhetskopior.";
++"faq.a.sync" = "Molnsynk (Pro)\niCloud · Synkar sparningar automatiskt mellan enheter inloggade på samma Apple-konto.\nWebDAV · Stäng spelet och tryck på Synka nu för att synka sparningar.\nDu kan också exportera eller återställa fullständiga lokala säkerhetskopior när som helst gratis i Appinställningar > Lokala säkerhetskopior.";
+ "faq.q.perf" = "Kort hack första gången ett 3DS-spel körs";
+ "faq.a.perf" = "Komplexa 3D-titlar (som 3DS) kompilerar grafik-shaders första gången en ny scen visas, vilket kan ge korta pauser en gång.\nKompilerade shaders sparas automatiskt på enheten så att efterföljande körningar flyter på smidigt.";
+ 
+--- a/pkg/apple/iOS/th.lproj/Localizable.strings
++++ b/pkg/apple/iOS/th.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "ปลดล็อกทุกฟีเจอร์";
+ "pro.sheet.sub" = "ฟีเจอร์ใหม่ๆ จะทยอยเพิ่มเข้ามาพร้อมอัปเดต";
+ "pro.feat.autosave" = "ขยายช่องบันทึกอัตโนมัติ";
+-"pro.feat.autosave_sub" = "50 ช่องบันทึกอัตโนมัติ · บันทึกอัตโนมัติเมื่อออก";
++"pro.feat.autosave_sub" = "20 ช่องบันทึกอัตโนมัติ · บันทึกอัตโนมัติเมื่อออก";
+ "pro.feat.sync" = "ซิงก์เซฟ";
+ "pro.feat.sync_sub" = "ซิงก์ข้ามอุปกรณ์ผ่าน iCloud และ WebDAV";
+ "pro.feat.shaders" = "เชดเดอร์และสแต็กทั้งหมด";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "ฟีเจอร์ในอนาคต";
+ "pro.feat.future_sub" = "รวมอยู่ด้วยโดยไม่มีค่าใช้จ่ายเพิ่ม";
+ "pro.feat.cloud_sync" = "ซิงก์เซฟผ่าน iCloud และ WebDAV";
+-"pro.feat.cloud_sync_sub" = "เล่นต่อได้บนทุก iPhone หรือ iPad พร้อมระบบป้องกันข้อมูลขัดแย้ง";
++"pro.feat.cloud_sync_sub" = "iCloud อัตโนมัติ · WebDAV ด้วยตนเอง";
+ "pro.feat.translate" = "แปลหน้าจอแบบออฟไลน์ไม่จำกัด";
+ "pro.feat.translate_sub" = "แตะครั้งเดียวเพื่อแปลเกมภาษาญี่ปุ่น อังกฤษ และจีนได้ทันที";
+ "pro.feat.rewind" = "ย้อนเวลาทันทีแบบไม่จำกัด (30 วิ)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "ไว้ทีหลัง";
+ "pro.banner.title_free" = "ปลดล็อกทุกฟีเจอร์";
+ "pro.banner.title_member" = "ใช้งาน Pro อยู่";
+-"pro.banner.sub_free" = "อัตโนมัติ 50 ช่อง · ซิงก์เซฟ · เชดเดอร์ครบชุด";
+-"pro.banner.sub_member" = "อัตโนมัติ 50 ช่อง · ซิงก์เซฟ · เชดเดอร์ครบชุดพร้อมใช้";
++"pro.banner.sub_free" = "อัตโนมัติ 20 ช่อง · ซิงก์เซฟ · เชดเดอร์ครบชุด";
++"pro.banner.sub_member" = "อัตโนมัติ 20 ช่อง · ซิงก์เซฟ · เชดเดอร์ครบชุดพร้อมใช้";
+ "pro.banner.sub_free_v2" = "ซิงก์คลาวด์ · เร่ง 5× · แปลหน้าจอและย้อนเวลา";
+ "pro.banner.sub_member_v2" = "ซิงก์คลาวด์ · เร่ง 5× · แปลหน้าจอและย้อนเวลาไม่จำกัด";
+ "appset.row.autosave_sub_v2" = "บันทึกอัตโนมัติเมื่อถอดตลับ (ฟรี 1 ช่อง · Pro 20 ช่อง)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ประหยัด";
+ "pro.sheet.collector_sub" = "ซิงก์คลาวด์ เร่ง 5× แปลออฟไลน์ และอีกมากมาย — เป็นของคุณตลอดไป";
+ "pro.sheet.active_sub" = "ปลดล็อกฟีเจอร์พรีเมียมทั้งหมดบนอุปกรณ์นี้แล้ว";
+-"pro.reason.sync" = "ซิงก์เซฟอัตโนมัติระหว่าง iPhone และ iPad ของคุณ";
++"pro.reason.sync" = "iCloud อัตโนมัติ · WebDAV ด้วยตนเอง";
+ "pro.reason.speed" = "ผ่านช่วงเก็บเลเวลได้ไวด้วยเร่งความเร็วสูงสุด 5×";
+ "pro.reason.translate" = "ใช้สิทธิ์แปลฟรี 3 ครั้งของวันนี้ครบแล้ว · ใช้งานไม่จำกัดด้วย Pro";
+ "pro.reason.rewind" = "ใช้สิทธิ์ย้อนเวลาฟรี 3 ครั้งของวันนี้ครบแล้ว · ย้อนได้สูงสุด 30 วิ ไม่จำกัด";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "จัดการการสมัครสมาชิกในบัญชี Apple";
+ "pro.welcome.title_unlocked" = "ปลดล็อก CartDeck Pro แล้ว";
+ "pro.welcome.title_restored" = "กู้คืน CartDeck Pro แล้ว";
+-"pro.welcome.sub_sync" = "ซิงก์ผ่าน iCloud และ WebDAV อัตโนมัติ";
++"pro.welcome.sub_sync" = "iCloud อัตโนมัติ · WebDAV ด้วยตนเอง";
+ "pro.welcome.sub_translate" = "แปลในเกมแบบออฟไลน์ในแตะเดียว";
+ "pro.welcome.sub_rewind" = "ย้อนเวลาต่อเนื่องลื่นไหลสูงสุด 30 วิ";
+ "pro.welcome.sub_saves" = "บันทึกเองไม่จำกัด · อัตโนมัติ 20 ช่อง";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "คอนโทรลเลอร์ภายนอกและโหมดด็อกทีวี";
+ "faq.a.controller" = "คอนโทรลเลอร์ Bluetooth: จับคู่ DualSense, Xbox, Switch Pro, 8BitDo หรือจอย MFi ใน การตั้งค่า iPhone > Bluetooth ปรับแต่งผังปุ่มได้ทุกเมื่อใน การตั้งค่าแอป > คอนโทรลเลอร์ภายนอก\nโหมดด็อกทีวี: เชื่อมต่อทีวีผ่าน AirPlay หรือ USB-C เพื่อเล่นบนจอใหญ่พร้อมใช้ iPhone เป็นคอนโทรลเลอร์สัมผัสเฉพาะทาง";
+ "faq.q.sync" = "ซิงก์ iCloud / WebDAV และการสำรองในเครื่อง";
+-"faq.a.sync" = "เปิดใช้งาน iCloud หรือ WebDAV ใน การตั้งค่าแอป > ซิงก์เซฟบนคลาวด์ เพื่อให้เซฟซิงก์อัตโนมัติระหว่าง iPhone และ iPad ของคุณ (Pro)\nคุณยังสามารถส่งออกหรือกู้คืนข้อมูลสำรองเซฟในเครื่องทั้งหมดได้ฟรีทุกเมื่อใน การตั้งค่าแอป > คลังสำรองข้อมูลในเครื่อง";
++"faq.a.sync" = "ซิงก์เซฟบนคลาวด์ (Pro)\niCloud · ซิงก์เซฟอัตโนมัติระหว่างอุปกรณ์ที่ลงชื่อเข้าใช้บัญชี Apple เดียวกัน\nWebDAV · ปิดเกมแล้วแตะ ซิงก์ตอนนี้ เพื่อซิงก์เซฟ\nคุณยังสามารถส่งออกหรือกู้คืนข้อมูลสำรองเซฟในเครื่องทั้งหมดได้ฟรีทุกเมื่อใน การตั้งค่าแอป > คลังสำรองข้อมูลในเครื่อง";
+ "faq.q.perf" = "อาการกระตุกสั้นๆ เมื่อเปิดเกม 3DS ครั้งแรก";
+ "faq.a.perf" = "เกม 3D ที่ซับซ้อน (เช่น 3DS) จะคอมไพล์เชดเดอร์กราฟิกครั้งแรกเมื่อฉากใหม่ปรากฏขึ้น ซึ่งอาจทำให้สะดุดเล็กน้อยหนึ่งครั้ง\nเชดเดอร์ที่คอมไพล์แล้วจะถูกบันทึกบนอุปกรณ์โดยอัตโนมัติ ทำให้การเล่นครั้งต่อๆ ไปลื่นไหล";
+ 
+--- a/pkg/apple/iOS/tr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/tr.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Tüm Özellikleri Aç";
+ "pro.sheet.sub" = "Güncellemelerle yeni özellikler gelmeye devam ediyor.";
+ "pro.feat.autosave" = "Genişletilmiş Otomatik Kayıt";
+-"pro.feat.autosave_sub" = "50 otomatik kayıt yuvası · Çıkışta otomatik kayıt";
++"pro.feat.autosave_sub" = "20 otomatik kayıt yuvası · Çıkışta otomatik kayıt";
+ "pro.feat.sync" = "Kayıt Eşitleme";
+ "pro.feat.sync_sub" = "iCloud ve WebDAV ile aygıtlar arası eşitleme";
+ "pro.feat.shaders" = "Tüm Shader'lar ve Yığınlar";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Gelecek Özellikler";
+ "pro.feat.future_sub" = "Ek ücret olmadan dahil";
+ "pro.feat.cloud_sync" = "iCloud ve WebDAV Kayıt Eşitleme";
+-"pro.feat.cloud_sync_sub" = "Güvenli çakışma korumasıyla herhangi bir iPhone veya iPad'den devam edin";
++"pro.feat.cloud_sync_sub" = "iCloud otomatik · WebDAV elle";
+ "pro.feat.translate" = "Sınırsız Çevrimdışı Ekran Çevirisi";
+ "pro.feat.translate_sub" = "Japonca, İngilizce ve Çince oyunlar için tek dokunuşla anında çeviri";
+ "pro.feat.rewind" = "Sınırsız Anında Geri Sarma (30 sn)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Şimdi Değil";
+ "pro.banner.title_free" = "Tüm Özellikleri Aç";
+ "pro.banner.title_member" = "Pro Etkin";
+-"pro.banner.sub_free" = "50 Oto Kayıt · Kayıt Eşitleme · Tüm Shader'lar";
+-"pro.banner.sub_member" = "50 Oto Kayıt · Kayıt Eşitleme · Tüm Shader'lar Etkin";
++"pro.banner.sub_free" = "20 Oto Kayıt · Kayıt Eşitleme · Tüm Shader'lar";
++"pro.banner.sub_member" = "20 Oto Kayıt · Kayıt Eşitleme · Tüm Shader'lar Etkin";
+ "pro.banner.sub_free_v2" = "Bulut Eşitleme · 5× Hız · Çeviri ve Geri Sar";
+ "pro.banner.sub_member_v2" = "Bulut Eşitleme · 5× Hız · Sınırsız Çeviri ve Geri Sar";
+ "appset.row.autosave_sub_v2" = "Çıkarırken oto kayıt (Ücretsiz 1 yuva · Pro 20 yuva)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "TASARRUF";
+ "pro.sheet.collector_sub" = "Bulut eşitleme, 5× hız, çevrimdışı çeviri ve daha fazlası — ömür boyu sizin.";
+ "pro.sheet.active_sub" = "Bu aygıtta tüm premium özellikler açık.";
+-"pro.reason.sync" = "Kayıtları iPhone ve iPad'iniz arasında otomatik eşitleyin.";
++"pro.reason.sync" = "iCloud otomatik · WebDAV elle";
+ "pro.reason.speed" = "5×'e kadar ileri sarma ile uzun bölümleri hızla geçin.";
+ "pro.reason.translate" = "Bugünkü 3 ücretsiz çeviriyi kullandınız · Pro ile sınırsız kullanın.";
+ "pro.reason.rewind" = "Bugünkü 3 ücretsiz geri sarmayı kullandınız · 30 sn'ye kadar sınırsız geri sarın.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Aboneliği Apple Hesabı'nda Yönet";
+ "pro.welcome.title_unlocked" = "CartDeck Pro Açıldı";
+ "pro.welcome.title_restored" = "CartDeck Pro Geri Yüklendi";
+-"pro.welcome.sub_sync" = "Otomatik iCloud ve WebDAV eşitlemesi";
++"pro.welcome.sub_sync" = "iCloud otomatik · WebDAV elle";
+ "pro.welcome.sub_translate" = "Oyun içi tek dokunuşla çevrimdışı çeviri";
+ "pro.welcome.sub_rewind" = "30 sn'ye kadar akıcı kesintisiz geri sarma";
+ "pro.welcome.sub_saves" = "Sınırsız manuel kayıt · 20 otomatik yuva";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Harici oyun kumandaları ve TV Dock modu";
+ "faq.a.controller" = "Bluetooth Kumandalar: DualSense, Xbox, Switch Pro, 8BitDo veya MFi kumandaları iPhone Ayarlar > Bluetooth bölümünden eşleştirin. Düğme eşlemesini istediğiniz zaman Uygulama Ayarları > Harici Oyun Kumandası'ndan özelleştirin.\nTV Dock Modu: iPhone'unuzu özel bir dokunmatik kumanda olarak kullanırken büyük ekranda oynamak için AirPlay veya USB-C ile TV'ye bağlanın.";
+ "faq.q.sync" = "iCloud / WebDAV eşitleme ve yerel yedekler";
+-"faq.a.sync" = "Kayıtları iPhone ve iPad'iniz arasında otomatik eşitlemek için Uygulama Ayarları > Bulut Eşitleme'den iCloud veya WebDAV'ı açın (Pro).\nAyrıca Uygulama Ayarları > Yerel Yedek Arşivi'nden istediğiniz zaman ücretsiz olarak tam yerel kayıt yedeklerini dışa aktarabilir veya geri yükleyebilirsiniz.";
++"faq.a.sync" = "Bulut Eşitleme (Pro)\niCloud · Aynı Apple Hesabı'na bağlı aygıtlarda kayıtları otomatik eşitler.\nWebDAV · Kayıtları eşitlemek için oyunu kapatıp Şimdi Eşitle'ye dokunun.\nAyrıca Uygulama Ayarları > Yerel Yedek Arşivi'nden istediğiniz zaman ücretsiz olarak tam yerel kayıt yedeklerini dışa aktarabilir veya geri yükleyebilirsiniz.";
+ "faq.q.perf" = "Bir 3DS oyununun ilk açılışında kısa takılma";
+ "faq.a.perf" = "Karmaşık 3D oyunlar (3DS gibi) yeni bir sahne ilk kez göründüğünde grafik shader'larını derler; bu da bir kerelik kısa duraksamalara yol açabilir.\nDerlenen shader'lar aygıtınızda otomatik saklandığından sonraki açılışlar akıcı oynanır.";
+ 
+--- a/pkg/apple/iOS/uk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/uk.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Відкрийте всі можливості";
+ "pro.sheet.sub" = "Нові функції продовжують з’являтися з оновленнями.";
+ "pro.feat.autosave" = "Розширене автозбереження";
+-"pro.feat.autosave_sub" = "50 слотів автозбереження · Автозбереження при виході";
++"pro.feat.autosave_sub" = "20 слотів автозбереження · Автозбереження при виході";
+ "pro.feat.sync" = "Синхронізація збережень";
+ "pro.feat.sync_sub" = "Синхронізація між пристроями через iCloud і WebDAV";
+ "pro.feat.shaders" = "Усі шейдери й стеки";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Майбутні функції";
+ "pro.feat.future_sub" = "Включено без доплат";
+ "pro.feat.cloud_sync" = "Хмарна синхронізація iCloud і WebDAV";
+-"pro.feat.cloud_sync_sub" = "Продовжуйте на будь-якому iPhone чи iPad із захистом від конфліктів";
++"pro.feat.cloud_sync_sub" = "iCloud автоматично · WebDAV вручну";
+ "pro.feat.translate" = "Безлімітний офлайн-переклад екрана";
+ "pro.feat.translate_sub" = "Миттєвий переклад в один дотик для японських, англійських і китайських ігор";
+ "pro.feat.rewind" = "Безлімітне перемотування (30 с)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Не зараз";
+ "pro.banner.title_free" = "Відкрити всі функції";
+ "pro.banner.title_member" = "Pro активний";
+-"pro.banner.sub_free" = "50 автозбережень · Синхронізація · Усі шейдери";
+-"pro.banner.sub_member" = "50 автозбережень · Синхронізація · Усі шейдери активні";
++"pro.banner.sub_free" = "20 автозбережень · Синхронізація · Усі шейдери";
++"pro.banner.sub_member" = "20 автозбережень · Синхронізація · Усі шейдери активні";
+ "pro.banner.sub_free_v2" = "Хмарна синхронізація · 5× · Переклад і перемотування";
+ "pro.banner.sub_member_v2" = "Хмарна синхронізація · 5× · Безліміт перекладу й перемотування";
+ "appset.row.autosave_sub_v2" = "Автозбереження при витяганні (Базова: 1 · Pro: 20)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ВИГІДНО";
+ "pro.sheet.collector_sub" = "Хмарна синхронізація, швидкість 5×, офлайн-переклад і більше — назавжди.";
+ "pro.sheet.active_sub" = "Усі преміум-функції відкрито на цьому пристрої.";
+-"pro.reason.sync" = "Автоматично синхронізуйте збереження між iPhone та iPad.";
++"pro.reason.sync" = "iCloud автоматично · WebDAV вручну";
+ "pro.reason.speed" = "Проходьте грінд швидше з прискоренням до 5×.";
+ "pro.reason.translate" = "Ви використали 3 сьогоднішні переклади · Безліміт із Pro.";
+ "pro.reason.rewind" = "Ви використали 3 сьогоднішні перемотування · До 30 с безлімітно з Pro.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Керувати підпискою в Обліковому записі Apple";
+ "pro.welcome.title_unlocked" = "CartDeck Pro відкрито";
+ "pro.welcome.title_restored" = "CartDeck Pro відновлено";
+-"pro.welcome.sub_sync" = "Автосинхронізація через iCloud і WebDAV";
++"pro.welcome.sub_sync" = "iCloud автоматично · WebDAV вручну";
+ "pro.welcome.sub_translate" = "Офлайн-переклад у грі в один дотик";
+ "pro.welcome.sub_rewind" = "Плавне перемотування до 30 с";
+ "pro.welcome.sub_saves" = "Безліміт ручних збережень · 20 автослотів";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Зовнішні геймпади й режим ТВ-док-станції";
+ "faq.a.controller" = "Bluetooth-геймпади: підключіть DualSense, Xbox, Switch Pro, 8BitDo або MFi у Параметри iPhone > Bluetooth. Налаштовуйте кнопки будь-коли в Параметри > Зовнішній геймпад.\nРежим ТВ-док-станції: підключіться до ТВ через AirPlay або USB-C, щоб грати на великому екрані, використовуючи iPhone як сенсорний контролер.";
+ "faq.q.sync" = "Синхронізація iCloud / WebDAV і локальні копії";
+-"faq.a.sync" = "Увімкніть iCloud або WebDAV у Параметри > Хмарна синхронізація, щоб автоматично синхронізувати збереження між iPhone та iPad (Pro).\nВи також можете будь-коли безкоштовно експортувати чи відновлювати повні локальні копії збережень у Параметри > Локальний архів копій.";
++"faq.a.sync" = "Хмарна синхронізація (Pro)\niCloud · Автоматично синхронізує збереження між пристроями з одним Обліковим записом Apple.\nWebDAV · Закрийте гру й натисніть «Синхронізувати» для оновлення збережень.\nВи також можете будь-коли безкоштовно експортувати чи відновлювати повні локальні копії збережень у Параметри > Локальний архів копій.";
+ "faq.q.perf" = "Коротке підгальмовування при першому запуску гри 3DS";
+ "faq.a.perf" = "Складні 3D-ігри (як-от 3DS) компілюють графічні шейдери під час першої появи нової сцени, що може спричинити разову коротку затримку.\nСкомпільовані шейдери автоматично зберігаються на пристрої, тож наступні запуски працюють плавно.";
+ 
+--- a/pkg/apple/iOS/vi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/vi.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "Mở khóa mọi tính năng";
+ "pro.sheet.sub" = "Nhiều tính năng mới sẽ tiếp tục ra mắt qua các bản cập nhật.";
+ "pro.feat.autosave" = "Mở rộng tự động lưu";
+-"pro.feat.autosave_sub" = "50 ô tự động lưu · Tự động lưu khi thoát";
++"pro.feat.autosave_sub" = "20 ô tự động lưu · Tự động lưu khi thoát";
+ "pro.feat.sync" = "Đồng bộ dữ liệu lưu";
+ "pro.feat.sync_sub" = "Đồng bộ giữa các thiết bị qua iCloud & WebDAV";
+ "pro.feat.shaders" = "Tất cả Shader & Chuỗi shader";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "Tính năng tương lai";
+ "pro.feat.future_sub" = "Đã bao gồm, không tốn thêm phí";
+ "pro.feat.cloud_sync" = "Đồng bộ iCloud & WebDAV";
+-"pro.feat.cloud_sync_sub" = "Chơi tiếp trên mọi iPhone hoặc iPad với bảo vệ xung đột an toàn";
++"pro.feat.cloud_sync_sub" = "iCloud tự động · WebDAV thủ công";
+ "pro.feat.translate" = "Dịch màn hình ngoại tuyến không giới hạn";
+ "pro.feat.translate_sub" = "Dịch nhanh một chạm cho game tiếng Nhật, tiếng Anh & tiếng Trung";
+ "pro.feat.rewind" = "Tua lại tức thì không giới hạn (30 giây)";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "Để sau";
+ "pro.banner.title_free" = "Mở khóa mọi tính năng";
+ "pro.banner.title_member" = "Đang dùng Pro";
+-"pro.banner.sub_free" = "50 tự động lưu · Đồng bộ · Tất cả Shader";
+-"pro.banner.sub_member" = "Đang bật 50 tự động lưu · Đồng bộ · Tất cả Shader";
++"pro.banner.sub_free" = "20 tự động lưu · Đồng bộ · Tất cả Shader";
++"pro.banner.sub_member" = "Đang bật 20 tự động lưu · Đồng bộ · Tất cả Shader";
+ "pro.banner.sub_free_v2" = "Đồng bộ đám mây · Tốc độ 5× · Dịch & Tua lại";
+ "pro.banner.sub_member_v2" = "Đồng bộ đám mây · Tốc độ 5× · Dịch & Tua lại không giới hạn";
+ "appset.row.autosave_sub_v2" = "Tự động lưu khi tháo băng (Miễn phí 1 ô · Pro 20 ô)";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "ƯU ĐÃI";
+ "pro.sheet.collector_sub" = "Đồng bộ đám mây, tốc độ 5×, dịch ngoại tuyến & nhiều hơn nữa — sở hữu trọn đời.";
+ "pro.sheet.active_sub" = "Tất cả tính năng cao cấp đã được mở khóa trên thiết bị này.";
+-"pro.reason.sync" = "Tự động đồng bộ dữ liệu lưu trên iPhone và iPad của bạn.";
++"pro.reason.sync" = "iCloud tự động · WebDAV thủ công";
+ "pro.reason.speed" = "Lướt qua đoạn cày cuốc nhanh hơn với tua nhanh đến 5×.";
+ "pro.reason.translate" = "Bạn đã dùng hết 3 lượt dịch miễn phí hôm nay · Không giới hạn với Pro.";
+ "pro.reason.rewind" = "Bạn đã dùng hết 3 lượt tua lại miễn phí hôm nay · Tua lại đến 30s không giới hạn.";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "Quản lý gói đăng ký trong Tài khoản Apple";
+ "pro.welcome.title_unlocked" = "Đã mở khóa CartDeck Pro";
+ "pro.welcome.title_restored" = "Đã khôi phục CartDeck Pro";
+-"pro.welcome.sub_sync" = "Tự động đồng bộ iCloud & WebDAV";
++"pro.welcome.sub_sync" = "iCloud tự động · WebDAV thủ công";
+ "pro.welcome.sub_translate" = "Dịch ngoại tuyến một chạm trong game";
+ "pro.welcome.sub_rewind" = "Tua lại liên tục mượt mà đến 30 giây";
+ "pro.welcome.sub_saves" = "Lưu thủ công không giới hạn · 20 ô tự động";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "Tay cầm ngoài & Chế độ Dock TV";
+ "faq.a.controller" = "Tay cầm Bluetooth: Ghép đôi tay cầm DualSense, Xbox, Switch Pro, 8BitDo hoặc MFi trong Cài đặt iPhone > Bluetooth. Tùy chỉnh ánh xạ nút bất cứ lúc nào trong Cài đặt ứng dụng > Tay cầm ngoài.\nChế độ Dock TV: Kết nối TV qua AirPlay hoặc USB-C để chơi trên màn hình lớn đồng thời dùng iPhone làm tay cầm cảm ứng chuyên dụng.";
+ "faq.q.sync" = "Đồng bộ iCloud / WebDAV & sao lưu cục bộ";
+-"faq.a.sync" = "Bật iCloud hoặc WebDAV trong Cài đặt ứng dụng > Đồng bộ đám mây để tự động giữ dữ liệu lưu đồng bộ giữa iPhone và iPad (Pro).\nBạn cũng có thể xuất hoặc khôi phục toàn bộ bản sao lưu cục bộ miễn phí bất cứ lúc nào trong Cài đặt ứng dụng > Kho sao lưu cục bộ.";
++"faq.a.sync" = "Đồng bộ đám mây (Pro)\niCloud · Tự động đồng bộ dữ liệu lưu trên các thiết bị cùng Tài khoản Apple.\nWebDAV · Đóng game và chạm Đồng bộ ngay để đồng bộ dữ liệu lưu.\nBạn cũng có thể xuất hoặc khôi phục toàn bộ bản sao lưu cục bộ miễn phí bất cứ lúc nào trong Cài đặt ứng dụng > Kho sao lưu cục bộ.";
+ "faq.q.perf" = "Khựng nhẹ trong lần chạy đầu tiên của game 3DS";
+ "faq.a.perf" = "Các game 3D phức tạp (như 3DS) cần biên dịch shader đồ họa trong lần đầu tiên cảnh mới xuất hiện, gây khựng nhẹ một lần.\nShader sau khi biên dịch được lưu tự động trên thiết bị nên những lần chơi sau sẽ mượt mà.";
+ 
+--- a/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "解锁全部功能";
+ "pro.sheet.sub" = "更多精彩功能将随更新持续推出。";
+ "pro.feat.autosave" = "扩展自动存档";
+-"pro.feat.autosave_sub" = "50 个自动存档槽位 · 退出时自动存档";
++"pro.feat.autosave_sub" = "20 个自动存档槽位 · 退出时自动存档";
+ "pro.feat.sync" = "云存档同步";
+ "pro.feat.sync_sub" = "通过 iCloud 与 WebDAV 跨设备同步";
+ "pro.feat.shaders" = "全部着色器与组合";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "未来新功能";
+ "pro.feat.future_sub" = "免费包含，无需额外付费";
+ "pro.feat.cloud_sync" = "iCloud 与 WebDAV 云存档同步";
+-"pro.feat.cloud_sync_sub" = "在任意 iPhone 或 iPad 上续玩，提供安全冲突保护";
++"pro.feat.cloud_sync_sub" = "iCloud 自动同步 · WebDAV 手动同步";
+ "pro.feat.translate" = "无限离线屏幕翻译";
+ "pro.feat.translate_sub" = "一键即时翻译日文、英文与中文游戏画面";
+ "pro.feat.rewind" = "无限即时倒带（30 秒）";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "以后再说";
+ "pro.banner.title_free" = "解锁全部功能";
+ "pro.banner.title_member" = "Pro 已激活";
+-"pro.banner.sub_free" = "50 个自动存档 · 云同步 · 全部着色器";
+-"pro.banner.sub_member" = "50 个自动存档 · 云同步 · 全部着色器已开启";
++"pro.banner.sub_free" = "20 个自动存档 · 云同步 · 全部着色器";
++"pro.banner.sub_member" = "20 个自动存档 · 云同步 · 全部着色器已开启";
+ "pro.banner.sub_free_v2" = "云同步 · 5× 速度 · 翻译与倒带";
+ "pro.banner.sub_member_v2" = "云同步 · 5× 速度 · 无限翻译与倒带";
+ "appset.row.autosave_sub_v2" = "弹出时自动存档（免费 1 个槽位 · Pro 20 个槽位）";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "特惠";
+ "pro.sheet.collector_sub" = "云同步、5× 快进、离线翻译与更多功能 — 一次买断，终身拥有。";
+ "pro.sheet.active_sub" = "此设备已解锁全部高级功能。";
+-"pro.reason.sync" = "在你的 iPhone 与 iPad 之间自动同步存档。";
++"pro.reason.sync" = "iCloud 自动同步 · WebDAV 手动同步";
+ "pro.reason.speed" = "最高 5× 快进，轻松跳过重复刷级片段。";
+ "pro.reason.translate" = "今日 3 次免费翻译已用完 · 升级 Pro 畅享无限翻译。";
+ "pro.reason.rewind" = "今日 3 次免费倒带已用完 · 升级 Pro 畅享最长 30 秒无限倒带。";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "在 Apple 账户中管理订阅";
+ "pro.welcome.title_unlocked" = "CartDeck Pro 已解锁";
+ "pro.welcome.title_restored" = "CartDeck Pro 已恢复";
+-"pro.welcome.sub_sync" = "iCloud 与 WebDAV 自动同步";
++"pro.welcome.sub_sync" = "iCloud 自动同步 · WebDAV 手动同步";
+ "pro.welcome.sub_translate" = "游戏内一键离线翻译";
+ "pro.welcome.sub_rewind" = "最长 30 秒平滑连续倒带";
+ "pro.welcome.sub_saves" = "无限手动存档 · 20 个自动槽位";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "外接手柄与电视底座模式";
+ "faq.a.controller" = "蓝牙手柄：请在 iPhone“设置”>“蓝牙”中配对 DualSense、Xbox、Switch Pro、8BitDo 或 MFi 手柄。随时可在应用“设置”>“外接手柄”中自定义按键映射。\n电视底座模式：通过 AirPlay 或 USB-C 连接电视，在大屏畅玩的同时将 iPhone 用作专用触控手柄。";
+ "faq.q.sync" = "iCloud / WebDAV 同步与本地备份";
+-"faq.a.sync" = "在应用“设置”>“云存档同步”中启用 iCloud 或 WebDAV，即可在 iPhone 与 iPad 之间自动同步存档（Pro）。\n你也可以随时在应用“设置”>“本地备份归档”中免费导出或恢复完整的本地存档备份。";
++"faq.a.sync" = "云存档同步 (Pro)\niCloud · 在登录同一 Apple 账户的设备间自动同步存档。\nWebDAV · 关闭游戏后轻点“立即同步”以同步存档。\n你也可以随时在应用“设置”>“本地备份归档”中免费导出或恢复完整的本地存档备份。";
+ "faq.q.perf" = "3DS 游戏首次运行时的短暂卡顿";
+ "faq.a.perf" = "复杂的 3D 游戏（如 3DS）在首次加载新场景时需要编译图形着色器，可能会引起一次短暂卡顿。\n编译后的着色器会自动保存在设备上，之后再次游玩即可流畅运行。";
+ 
+--- a/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
+@@ -1565,7 +1565,7 @@
+ "pro.sheet.head" = "解鎖全部功能";
+ "pro.sheet.sub" = "後續更新也將持續帶來更多功能。";
+ "pro.feat.autosave" = "擴充自動存檔";
+-"pro.feat.autosave_sub" = "50 個自動存檔欄位 · 離開時自動存檔";
++"pro.feat.autosave_sub" = "20 個自動存檔欄位 · 離開時自動存檔";
+ "pro.feat.sync" = "存檔同步";
+ "pro.feat.sync_sub" = "透過 iCloud 與 WebDAV 跨裝置同步";
+ "pro.feat.shaders" = "所有著色器與疊層";
+@@ -1573,7 +1573,7 @@
+ "pro.feat.future" = "未來新功能";
+ "pro.feat.future_sub" = "包含在內，不另收費";
+ "pro.feat.cloud_sync" = "iCloud 與 WebDAV 雲端存檔同步";
+-"pro.feat.cloud_sync_sub" = "在任何 iPhone 或 iPad 無縫接續，並附安全衝突保護";
++"pro.feat.cloud_sync_sub" = "iCloud 自動同步 · WebDAV 手動同步";
+ "pro.feat.translate" = "無限次離線螢幕翻譯";
+ "pro.feat.translate_sub" = "一鍵即時翻譯日文、英文與中文遊戲畫面";
+ "pro.feat.rewind" = "無限次即時倒轉（30 秒）";
+@@ -1597,8 +1597,8 @@
+ "pro.action.later" = "稍後再說";
+ "pro.banner.title_free" = "解鎖全部功能";
+ "pro.banner.title_member" = "Pro 生效中";
+-"pro.banner.sub_free" = "50 筆自動存檔 · 存檔同步 · 全部著色器";
+-"pro.banner.sub_member" = "50 筆自動存檔 · 存檔同步 · 全部著色器已啟用";
++"pro.banner.sub_free" = "20 筆自動存檔 · 存檔同步 · 全部著色器";
++"pro.banner.sub_member" = "20 筆自動存檔 · 存檔同步 · 全部著色器已啟用";
+ "pro.banner.sub_free_v2" = "雲端同步 · 5× 倍速 · 翻譯與倒轉";
+ "pro.banner.sub_member_v2" = "雲端同步 · 5× 倍速 · 無限翻譯與倒轉";
+ "appset.row.autosave_sub_v2" = "退出時自動存檔（免費版 1 欄 · Pro 20 欄）";
+@@ -2725,7 +2725,7 @@
+ "pro.plan.yearly_badge_fallback" = "省更多";
+ "pro.sheet.collector_sub" = "雲端同步、5× 倍速、離線翻譯等所有功能 — 一次擁有。";
+ "pro.sheet.active_sub" = "此裝置已解鎖所有進階功能。";
+-"pro.reason.sync" = "在 iPhone 與 iPad 之間自動同步存檔。";
++"pro.reason.sync" = "iCloud 自動同步 · WebDAV 手動同步";
+ "pro.reason.speed" = "使用最高 5× 快轉輕鬆跳過練功與慢節奏段落。";
+ "pro.reason.translate" = "今日 3 次免費翻譯已用完 · 升級 Pro 享無限翻譯。";
+ "pro.reason.rewind" = "今日 3 次免費倒轉已用完 · 升級 Pro 無限倒轉最長 30 秒。";
+@@ -2794,7 +2794,7 @@
+ "pro.member.manage_sub" = "在 Apple 帳號中管理訂閱";
+ "pro.welcome.title_unlocked" = "已解鎖 CartDeck Pro";
+ "pro.welcome.title_restored" = "已回復 CartDeck Pro";
+-"pro.welcome.sub_sync" = "自動 iCloud 與 WebDAV 同步";
++"pro.welcome.sub_sync" = "iCloud 自動同步 · WebDAV 手動同步";
+ "pro.welcome.sub_translate" = "一鍵離線遊戲內翻譯";
+ "pro.welcome.sub_rewind" = "最長 30 秒流暢連續倒轉";
+ "pro.welcome.sub_saves" = "無限手動存檔 · 20 筆自動存檔";
+@@ -2820,7 +2820,7 @@
+ "faq.q.controller" = "外接控制器與 TV 底座模式";
+ "faq.a.controller" = "藍牙控制器：在 iPhone「設定」>「藍牙」配對 DualSense、Xbox、Switch Pro、8BitDo 或 MFi 控制器，並隨時在「App 設定」>「外接控制器」自訂按鈕對應。\nTV 底座模式：透過 AirPlay 或 USB-C 連接電視，即可在大螢幕上遊玩，同時將 iPhone 作為專屬觸控控制器。";
+ "faq.q.sync" = "iCloud / WebDAV 同步與本機備份";
+-"faq.a.sync" = "在「App 設定」>「雲端存檔同步」中啟用 iCloud 或 WebDAV，即可在 iPhone 與 iPad 間自動同步存檔（Pro）。\n你也可以隨時在「App 設定」>「本機備份封存」免費匯出或回復完整的本機存檔備份。";
++"faq.a.sync" = "雲端存檔同步 (Pro)\niCloud · 在登入相同 Apple 帳號的裝置間自動同步存檔。\nWebDAV · 請關閉遊戲後點一下「立即同步」以同步存檔。\n你也可以隨時在「App 設定」>「本機備份封存」免費匯出或回復完整的本機存檔備份。";
+ "faq.q.perf" = "3DS 遊戲首次執行時出現短暫卡頓";
+ "faq.a.perf" = "較複雜的 3D 遊戲（如 3DS）在首次出現新場景時會編譯圖形著色器，可能會造成一次性的短暫停頓。\n編譯完成的著色器會自動儲存在裝置上，之後再次遊玩就會相當流暢。";
+ 
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -17361,7 +17361,7 @@
+ 
+    /* 3. 5 Unlocked Benefits List (with sequential emerald ✓ reveal) */
+    NSArray *items = @[
+-      @[@"icloud",      CDLoc(@"pro.feat.am_sync", @"Cloud Sync"),                CDLoc(@"pro.welcome.sub_sync", @"Automatic iCloud & WebDAV sync")],
++      @[@"icloud",      CDLoc(@"pro.feat.am_sync", @"Cloud Sync"),                CDLoc(@"pro.welcome.sub_sync", @"Automatic iCloud sync · Manual WebDAV")],
+       @[@"translate",   CDLoc(@"pro.feat.am_translate", @"Unlimited Offline Translate"), CDLoc(@"pro.welcome.sub_translate", @"One-tap offline in-game translation")],
+       @[@"gobackward",  CDLoc(@"pro.feat.am_rewind", @"Unlimited Instant Rewind"),        CDLoc(@"pro.welcome.sub_rewind", @"Smooth continuous rewind up to 30s")],
+       @[@"square.stack",CDLoc(@"pro.feat.am_saves", @"Unlimited Save Slots"),    CDLoc(@"pro.welcome.sub_saves", @"Unlimited manual saves · 20 auto slots")],
+@@ -17813,7 +17813,7 @@
+ static NSString *rd_pro_reason_subtitle(NSString *reason)
+ {
+    if ([reason isEqualToString:@"sync"])
+-      return CDLoc(@"pro.reason.sync", @"Sync saves automatically across your iPhone and iPad.");
++      return CDLoc(@"pro.reason.sync", @"Automatic iCloud sync · Manual WebDAV");
+    if ([reason isEqualToString:@"speed"])
+       return CDLoc(@"pro.reason.speed", @"Breeze through grinding with up to 5× fast-forward.");
+    if ([reason isEqualToString:@"translate"])
+--- a/ui/drivers/cocoa/three_ds_faq_page.m
++++ b/ui/drivers/cocoa/three_ds_faq_page.m
+@@ -195,7 +195,7 @@
+                @"key": @"sync",
+                @"icon": @"icloud.fill",
+                @"q": CDLoc(@"faq.q.sync", @"iCloud / WebDAV sync & local backups"),
+-               @"a": CDLoc(@"faq.a.sync", @"Enable iCloud or WebDAV in App Settings > Cloud Save Sync to keep saves automatically synced across your iPhone and iPad (Pro).\nYou can also export or restore full local save backups anytime for free in App Settings > Local Backup Archive.")
++               @"a": CDLoc(@"faq.a.sync", @"In Settings, open Cloud Save Sync (Pro). iCloud syncs automatically across devices using the same Apple Account. For WebDAV, close the game and tap Sync Now.\nYou can also export or restore full local save backups anytime for free in App Settings > Local Backup Archive.")
+             },
+             @{
+                @"key": @"perf",
