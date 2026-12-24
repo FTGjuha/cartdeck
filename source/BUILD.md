@@ -1,5 +1,7 @@
 # CartDeck iOS source kit · 2026-12-24
 
+[2551.0.10 internal test build / 2551.0.10 내부 테스트 빌드](2551.0.10/README.md)
+
 [2551.0.9 build instructions and source changes / 2551.0.9 소스 변경과 빌드 안내](2551.0.9/README.md)
 
 [2551.0.8 build mapping and frontend command / 2551.0.8 빌드 안내](2551.0.8/README.md)

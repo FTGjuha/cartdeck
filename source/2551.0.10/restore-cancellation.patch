@@ -1,0 +1,34 @@
+--- a/pkg/apple/AppIntents/CartDeckEntitlements.swift
++++ b/pkg/apple/AppIntents/CartDeckEntitlements.swift
+@@ -68,6 +68,9 @@
+             shared.refresh { active in
+                completion(active, nil)
+             }
++         } catch StoreKitError.userCancelled {
++            // Empty message means the user dismissed authentication. nil means success.
++            completion(Self.member(), "")
+          } catch {
+             completion(Self.member(), error.localizedDescription)
+          }
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -16579,7 +16579,7 @@
+  * Only present on the screen that requested this restore. */
+ static void rd_restore_result(UIViewController *owner, NSString *message, NSUInteger attempts)
+ {
+-   if (!owner || !attempts || owner.isBeingDismissed || owner.isMovingFromParentViewController) return;
++   if (!message.length || !owner || !attempts || owner.isBeingDismissed || owner.isMovingFromParentViewController) return;
+    if (UIApplication.sharedApplication.applicationState != UIApplicationStateActive ||
+        !owner.viewIfLoaded.window || owner.presentedViewController || owner.transitionCoordinator)
+    {
+@@ -16691,7 +16691,9 @@
+       dispatch_async(dispatch_get_main_queue(), ^{
+          self.restoring = NO;
+          NSString *message;
+-         if (errorMessage.length)
++         if (errorMessage && !errorMessage.length)
++            message = @"";
++         else if (errorMessage.length)
+             message = CDLoc(@"pro.err.restore_failed", @"Could not restore purchases. Check your connection.");
+          else if (!member)
+             message = CDLoc(@"pro.msg.none_to_restore", @"No active membership found to restore.");
