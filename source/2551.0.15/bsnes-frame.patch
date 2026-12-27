@@ -1,0 +1,64 @@
+--- a/bsnes/target-libretro/libretro.cpp
++++ b/bsnes/target-libretro/libretro.cpp
+@@ -22,7 +22,6 @@
+ #define AUDIOBUFSIZE (SAMPLERATE/50) * 2
+ static int16_t audio_buffer[AUDIOBUFSIZE];
+ static uint16_t audio_buffer_index = 0;
+-static uint16_t audio_buffer_max = AUDIOBUFSIZE;
+ 
+ static int run_ahead_frames = 0;
+ 
+@@ -31,9 +30,9 @@
+ 	audio_buffer[audio_buffer_index++] = left;
+ 	audio_buffer[audio_buffer_index++] = right;
+ 
+-	if (audio_buffer_index == audio_buffer_max)
++	if (audio_buffer_index == AUDIOBUFSIZE)
+ 	{
+-		audio_batch_cb(audio_buffer, audio_buffer_max/2);
++		audio_batch_cb(audio_buffer, AUDIOBUFSIZE/2);
+ 		audio_buffer_index = 0;
+ 	}
+ }
+@@ -781,7 +780,6 @@
+ 
+ 	if (retro_get_region() == RETRO_REGION_NTSC) {
+ 		info->timing.fps = 21477272.0 / 357366.0;
+-		audio_buffer_max = (SAMPLERATE/60) * 2;
+ 	}
+ 	else
+ 	{
+@@ -796,6 +794,7 @@
+ 
+ void retro_reset()
+ {
++	audio_buffer_index = 0;
+ 	emulator->reset();
+ }
+ 
+@@ -833,6 +832,13 @@
+ 		emulator->run();
+ 	else
+ 		run_with_runahead(run_ahead_frames);
++
++	// The frontend can replace the timeline between any two frames.
++	// Finish this frame now instead of mixing its tail into the next one.
++	if (audio_buffer_index) {
++		audio_batch_cb(audio_buffer, audio_buffer_index / 2);
++		audio_buffer_index = 0;
++	}
+ }
+ 
+ size_t retro_serialize_size()
+@@ -849,7 +855,10 @@
+ bool retro_unserialize(const void *data, size_t size)
+ {
+ 	serializer s(static_cast<const uint8_t *>(data), size);
+-	return emulator->unserialize(s);
++	if (!emulator->unserialize(s))
++		return false;
++	audio_buffer_index = 0;
++	return true;
+ }
+ 
+ void retro_cheat_reset()

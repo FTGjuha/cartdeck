@@ -1,0 +1,2550 @@
+--- a/audio/audio_driver.c
++++ b/audio/audio_driver.c
+@@ -5824,7 +5824,13 @@
+       v |= AUDIO_SNAP_FASTMOTION;
+    if (settings->bools.audio_sync)
+       v |= AUDIO_SNAP_SYNC;
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   /* Keep the whole waveform at the actual emulation speed. Without
++    * this the full device ring discards chunks of every accelerated frame. */
++   if (!settings->bools.audio_time_stretch || settings->bools.audio_fastforward_speedup)
++#else
+    if (settings->bools.audio_fastforward_speedup)
++#endif
+       v |= AUDIO_SNAP_FF_SPEEDUP;
+    if (settings->bools.audio_sink_rate_estimation)
+       v |= AUDIO_SNAP_SINK_EST;
+@@ -7653,6 +7659,9 @@
+             && (   !audio_driver_st.callback.callback
+                 || settings->bools.audio_fastforward_callback)
+             && audio_driver_ff_follows(&audio_driver_st,
++#ifdef HAVE_THREE_DS_NATIVE_UI
++               !settings->bools.audio_time_stretch ||
++#endif
+                settings->bools.audio_fastforward_speedup))
+          duration *= retro_atomic_load_acquire_int(
+                &audio_driver_st.pipe_ff_mult_q16) / 65536.0;
+--- a/content.h
++++ b/content.h
+@@ -114,6 +114,10 @@
+ 
+ /* Undoes the last load state operation that was done */
+ bool content_undo_load_state(void);
++/* Core thread only. A ticket names one successful disk load, never an older snapshot. */
++uint64_t content_load_undo_ticket(void);
++bool content_undo_load_once(uint64_t ticket);
++void content_forget_load_undo(void);
+ 
+ /* Restores the last savestate file which was overwritten */
+ bool content_undo_save_state(void);
+--- a/input/input_overlay_alpha.c
++++ b/input/input_overlay_alpha.c
+@@ -153,6 +153,9 @@
+    size_t i;
+    size_t n;
+    float *want;
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   uint32_t dim = cocoa_threeds_trial_dim_mask();
++#endif
+ 
+    if (!ol || !ol->active || !ol->iface->set_alpha)
+       return;
+@@ -197,6 +200,20 @@
+                ol->iface->set_alpha(ol->iface_data, desc->image_index, 0.0f);
+             continue;
+          }
++#ifdef HAVE_THREE_DS_NATIVE_UI
++         if (   ((dim & RA_UTIL_HIDE_REWIND) && BIT256_GET(desc->button_mask, RARCH_REWIND))
++             || ((dim & RA_UTIL_HIDE_TRANSLATE) && BIT256_GET(desc->button_mask, RARCH_AI_SERVICE)))
++         {
++            float a = mod * 0.65f;
++            if (led_map && input_overlay_image_hidden(ol, desc->image_index, lit, led_map))
++               continue;
++            if (want)
++               want[desc->image_index] = a;
++            else
++               ol->iface->set_alpha(ol->iface_data, desc->image_index, a);
++            continue;
++         }
++#endif
+          if (     (p <= 0.001f && (!show_input || !desc->touch_mask))
+                || (led_map && input_overlay_image_hidden(ol,
+                      desc->image_index, lit, led_map)))
+--- a/pkg/apple/RetroArch_iOS13.xcodeproj/project.pbxproj
++++ b/pkg/apple/RetroArch_iOS13.xcodeproj/project.pbxproj
+@@ -1896,7 +1896,7 @@
+ 				);
+ 				HEADER_SEARCH_PATHS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar");
+ 				OTHER_CFLAGS = ("$(inherited)", "-DCARTDECK_RAR_IMPORT=1", "-DHAVE_ICLOUD_DRIVE", "-DCARTDECK_ICLOUD_DRIVE=1");
+-				OTHER_LDFLAGS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar/libcartdeck_rar.a");
++				OTHER_LDFLAGS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar/libcartdeck_rar.a", "-lbz2");
+ 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/iOS/modules";
+ 				MOLTENVK_XCFRAMEWORK = "$(SRCROOT)/Frameworks/MoltenVK.xcframework";
+ 				PRODUCT_BUNDLE_IDENTIFIER = "$(IOS_BUNDLE_IDENTIFIER)";
+@@ -1924,7 +1924,7 @@
+ 				);
+ 				HEADER_SEARCH_PATHS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar");
+ 				OTHER_CFLAGS = ("$(inherited)", "-DCARTDECK_RAR_IMPORT=1", "-DHAVE_ICLOUD_DRIVE", "-DCARTDECK_ICLOUD_DRIVE=1");
+-				OTHER_LDFLAGS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar/libcartdeck_rar.a");
++				OTHER_LDFLAGS = ("$(inherited)", "$(DERIVED_FILE_DIR)/cartdeck-rar/libcartdeck_rar.a", "-lbz2");
+ 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/iOS/modules";
+ 				MOLTENVK_XCFRAMEWORK = "$(SRCROOT)/Frameworks/MoltenVK.xcframework";
+ 				PRODUCT_BUNDLE_IDENTIFIER = "$(IOS_BUNDLE_IDENTIFIER)";
+--- a/pkg/apple/build-rar-library.sh
++++ b/pkg/apple/build-rar-library.sh
+@@ -70,6 +70,151 @@
+ CARTDECK_RAR
+ fi
+ 
++# CartDeck RAR4 PPMd + standard filter descriptors, libarchive 3.8.11.
++if ! grep -q 'CartDeck PPMd:' "$source/libarchive/archive_read_support_format_rar.c"; then
++   sed 's/^$/ /' <<'CARTDECK_PPMD' | patch -s -d "$source" -p1
++--- a/libarchive/archive_read_support_format_rar.c
+++++ b/libarchive/archive_read_support_format_rar.c
++@@ -2144,7 +2144,22 @@
++       continue;
++     }
++
++-    if (rar->filters.lastend == rar->filters.filterstart)
+++    /* PPMd produces one symbol at a time. Keep a pending filter block
+++     * in the dictionary until all its source bytes are available. */
+++    if (rar->is_ppmd_block && rar->filters.stack &&
+++        rar->offset == rar->filters.filterstart) {
+++      int64_t len = rar->filters.stack->blocklength;
+++      if (len <= 0 || len > rar->unp_size - rar->offset ||
+++          rar->bytes_uncopied > lzss_size(&rar->lzss))
+++        return (ARCHIVE_FAILED);
+++      if (rar->bytes_uncopied >= len) {
+++        if (!run_filters(a))
+++          return (ARCHIVE_FAILED);
+++        rar->bytes_uncopied -= len;
+++        continue;
+++      }
+++    }
+++    else if (rar->filters.lastend == rar->filters.filterstart)
++     {
++       if (!run_filters(a))
++         return (ARCHIVE_FAILED);
++@@ -2192,9 +2207,12 @@
++             continue;
++
++           case 3:
++-            archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
++-                              "Parsing filters is unsupported");
++-            return (ARCHIVE_FAILED);
+++            /* CartDeck PPMd: the descriptor is encoded in the current
+++             * model. Reuse the standard filter parser, never run VM code. */
+++            end = INT64_MAX;
+++            if (!read_filter(a, &end) || end < rar->offset)
+++              return (ARCHIVE_FAILED);
+++            continue;
++
++           case 4:
++             lzss_offset = 0;
++@@ -2264,6 +2282,9 @@
++         return (ret);
++
++       rar->bytes_uncopied = end - start;
+++      /* An LZ table switch can land exactly at a PPMd boundary. */
+++      if (rar->is_ppmd_block && end == start)
+++        continue;
++       rar->filters.lastend = end;
++       if (rar->filters.lastend != rar->filters.filterstart && rar->bytes_uncopied == 0) {
++           /* Broken RAR files cause this case.
++@@ -2275,10 +2296,20 @@
++           return (ARCHIVE_FAILED);
++       }
++     }
++-    if (rar->bytes_uncopied > (rar->unp_buffer_size - rar->unp_offset))
++-      bs = rar->unp_buffer_size - rar->unp_offset;
++-    else
+++    bs = rar->unp_buffer_size - rar->unp_offset;
+++    if (rar->bytes_uncopied < 0)
+++      return (ARCHIVE_FAILED);
+++    if ((uint64_t)rar->bytes_uncopied < bs)
++       bs = (size_t)rar->bytes_uncopied;
+++    if (rar->is_ppmd_block && rar->filters.stack) {
+++      int64_t left = rar->filters.filterstart - rar->offset;
+++      if (left < 0 || rar->bytes_uncopied > lzss_size(&rar->lzss))
+++        return (ARCHIVE_FAILED);
+++      if (left == 0)
+++        continue;
+++      if ((uint64_t)left < bs)
+++        bs = (size_t)left;
+++    }
++     ret = copy_from_lzss_window_to_unp(a, buff, rar->offset, bs);
++     if (ret != ARCHIVE_OK)
++       return (ret);
++@@ -2320,6 +2351,8 @@
++     goto truncated_data;
++   if ((rar->is_ppmd_block = rar_br_bits(br, 1)) != 0)
++   {
+++    /* PPMd model memory is independent of the live LZ window. */
+++    unsigned ppmd_memory = 0;
++     rar_br_consume(br, 1);
++     if (!rar_br_read_ahead(a, br, 7))
++       goto truncated_data;
++@@ -2331,7 +2364,7 @@
++     {
++       if (!rar_br_read_ahead(a, br, 8))
++         goto truncated_data;
++-      rar->dictionary_size = (rar_br_bits(br, 8) + 1) << 20;
+++      ppmd_memory = (rar_br_bits(br, 8) + 1) << 20;
++       rar_br_consume(br, 8);
++     }
++
++@@ -2339,10 +2372,10 @@
++     {
++       if (!rar_br_read_ahead(a, br, 8))
++         goto truncated_data;
++-      rar->ppmd_escape = rar->ppmd7_context.InitEsc = rar_br_bits(br, 8);
+++      rar->ppmd_escape = rar_br_bits(br, 8);
++       rar_br_consume(br, 8);
++     }
++-    else
+++    else if (!rar->ppmd_valid)
++       rar->ppmd_escape = 2;
++
++     if (ppmd_flags & 0x20)
++@@ -2368,14 +2401,14 @@
++       rar->range_dec.Stream = &rar->bytein;
++       __archive_ppmd7_functions.Ppmd7_Construct(&rar->ppmd7_context);
++
++-      if (rar->dictionary_size == 0) {
+++      if (ppmd_memory == 0) {
++         archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
++                           "Invalid zero dictionary size");
++         return (ARCHIVE_FAILED);
++       }
++
++       if (!__archive_ppmd7_functions.Ppmd7_Alloc(&rar->ppmd7_context,
++-        rar->dictionary_size))
+++        ppmd_memory))
++       {
++         archive_set_error(&a->archive, ENOMEM,
++                           "Out of memory");
++@@ -3923,6 +3956,14 @@
++ {
++   struct rar *rar = a->format->data;
++   struct rar_br *br = &(rar->br);
+++  if (rar->is_ppmd_block) {
+++    int value = __archive_ppmd7_functions.Ppmd7_DecodeSymbol(
+++        &rar->ppmd7_context, &rar->range_dec.p);
+++    if (value < 0 || value > 255)
+++      return 0;
+++    *byte = (uint8_t)value;
+++    return 1;
+++  }
++   if (!rar_br_read_ahead(a, br, 8))
++     return 0;
++   *byte = (uint8_t)rar_br_bits(br, 8);
++CARTDECK_PPMD
++fi
++
+ for arch in ${ARCHS:-arm64}; do
+    case "$arch" in
+       arm64) host=aarch64-apple-darwin ;;
+@@ -86,7 +231,7 @@
+       if [[ ! -f Makefile || "$source/configure" -nt Makefile || "$0" -nt Makefile ]]; then
+          CC="$clang $target_flags" CPP="$clang $target_flags -E" CFLAGS="-O2" "$source/configure" --build=$("$source/build/autoconf/config.guess") \
+             --host="$host" --disable-shared --enable-static --disable-bsdtar --disable-bsdcpio \
+-            --disable-bsdcat --disable-bsdunzip --disable-acl --disable-xattr --without-bz2lib \
++            --disable-bsdcat --disable-bsdunzip --disable-acl --disable-xattr --with-bz2lib \
+             --without-lzma --without-lz4 --without-zstd --without-libb2 --without-openssl --without-md \
+             --without-xml2 --without-expat --without-bsdxml --without-iconv
+       fi
+--- a/pkg/apple/iOS/ca.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ca.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Desa a una ranura nova";
+ "comp.row.load_slot" = "Carrega la ranura actual";
+ "comp.row.select_slot" = "Selecciona ranura";
++"undo.action" = "Desfés";
++"undo.done" = "Estat restaurat ✓";
+ "comp.row.undo_load" = "Desfés càrrega";
+ "comp.row.undo_save" = "Desfés sobreescriptura";
+ "comp.row.auto_save" = "Desat automàtic en sortir";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "La versió gratuïta admet fins a %lu desats manuals per joc. Passa a CartDeck Pro per a desats il·limitats.";
+ "rewind.trial.rem_fmt" = "Rebobinats gratis avui: %ld/3";
+-"rewind.trial.done" = "Rebobinats gratis d'avui esgotats · Il·limitat amb Pro";
++"rewind.trial.done" = "Rebobinats gratis d'avui esgotats";
+ "translate.trial.rem_fmt" = "Traduccions gratis avui: %ld/3";
+-"translate.trial.done" = "Traduccions gratis d'avui esgotades · Il·limitat amb Pro";
++"translate.trial.done" = "Traduccions gratis d'avui esgotades";
+ "translate.hint.foreign_pro" = "Joc estranger · Prova el Traductor en pantalla des de Pausa o Ajustos";
+ "translate.hint.foreign_free" = "Joc estranger · Prova el Traductor en pantalla gratis (3/dia) a Ajustos";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "A PUNT";
+ "reel.badge.new" = "NOU";
+ "savemgr.ingame.err_folder_unsupported" = "Aquesta carpeta conté fitxers no compatibles.";
++"import.zip.check_password" = "Comprova la contrasenya i el fitxer ZIP.";
+--- a/pkg/apple/iOS/cs.lproj/Localizable.strings
++++ b/pkg/apple/iOS/cs.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Uložit do nového slotu";
+ "comp.row.load_slot" = "Načíst aktuální slot";
+ "comp.row.select_slot" = "Vybrat slot uložení";
++"undo.action" = "Zpět";
++"undo.done" = "Stav obnoven ✓";
+ "comp.row.undo_load" = "Vrátit načtení";
+ "comp.row.undo_save" = "Vrátit přepsání uložení";
+ "comp.row.auto_save" = "Automatické uložení při ukončení";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Bezplatná verze podporuje až %lu ručních uložení na hru. Pro neomezená uložení přejděte na CartDeck Pro.";
+ "rewind.trial.rem_fmt" = "Zbývá dnešních přetočení zdarma: %ld/3";
+-"rewind.trial.done" = "Denní limit přetočení vyčerpán · S Pro bez limitu";
++"rewind.trial.done" = "Denní limit přetočení vyčerpán";
+ "translate.trial.rem_fmt" = "Zbývá dnešních překladů zdarma: %ld/3";
+-"translate.trial.done" = "Denní limit překladů vyčerpán · S Pro bez limitu";
++"translate.trial.done" = "Denní limit překladů vyčerpán";
+ "translate.hint.foreign_pro" = "Cizojazyčná hra · Překlad obrazovky spustíte z Pauzy či Nastavení";
+ "translate.hint.foreign_free" = "Cizojazyčná hra · Vyzkoušejte offline Překlad obrazovky zdarma (3/den) v Nastavení";
+ "gamepage.trial_pair_fmt" = "Zdarma %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "PŘIPRAVENO";
+ "reel.badge.new" = "NOVÁ";
+ "savemgr.ingame.err_folder_unsupported" = "Tato složka obsahuje nepodporované soubory.";
++"import.zip.check_password" = "Zkontrolujte heslo a soubor ZIP.";
+--- a/pkg/apple/iOS/da.lproj/Localizable.strings
++++ b/pkg/apple/iOS/da.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Gem på ny plads";
+ "comp.row.load_slot" = "Indlæs aktuel plads";
+ "comp.row.select_slot" = "Vælg lagringsplads";
++"undo.action" = "Fortryd";
++"undo.done" = "Gendannet ✓";
+ "comp.row.undo_load" = "Fortryd indlæsning";
+ "comp.row.undo_save" = "Fortryd overskrivning";
+ "comp.row.auto_save" = "Autolagring ved afslutning";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Gratisversionen understøtter op til %lu manuelle lagringer pr. spil. Opgrader til CartDeck Pro for ubegrænsede lagringer.";
+ "rewind.trial.rem_fmt" = "Gratis tilbagespoling tilbage i dag: %ld/3";
+-"rewind.trial.done" = "Dagens gratis tilbagespolinger opbrugt · Ubegrænset med Pro";
++"rewind.trial.done" = "Dagens gratis tilbagespolinger opbrugt";
+ "translate.trial.rem_fmt" = "Gratis oversættelser tilbage i dag: %ld/3";
+-"translate.trial.done" = "Dagens gratis oversættelser opbrugt · Ubegrænset med Pro";
++"translate.trial.done" = "Dagens gratis oversættelser opbrugt";
+ "translate.hint.foreign_pro" = "Fremmedsproget spil · Prøv Skærmoversættelse når som helst fra Pause eller Indstillinger";
+ "translate.hint.foreign_free" = "Fremmedsproget spil · Prøv offline Skærmoversættelse gratis (3/dag) i Indstillinger";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "KLAR";
+ "reel.badge.new" = "NY";
+ "savemgr.ingame.err_folder_unsupported" = "Mappen indeholder filer, der ikke understøttes.";
++"import.zip.check_password" = "Tjek adgangskoden og ZIP-filen.";
+--- a/pkg/apple/iOS/de.lproj/Localizable.strings
++++ b/pkg/apple/iOS/de.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "In neuem Slot sichern";
+ "comp.row.load_slot" = "Aktuellen Slot laden";
+ "comp.row.select_slot" = "Speicher-Slot wählen";
++"undo.action" = "Rückgängig";
++"undo.done" = "Wiederhergestellt ✓";
+ "comp.row.undo_load" = "Laden rückgängig";
+ "comp.row.undo_save" = "Überschreiben rückgängig";
+ "comp.row.auto_save" = "Auto-Save beim Beenden";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Die Gratis-Version unterstützt bis zu %lu manuelle Spielstände pro Spiel. Mit CartDeck Pro erhältst du unbegrenzte Spielstände.";
+ "rewind.trial.rem_fmt" = "Gratis-Zurückspulen heute übrig: %ld/3";
+-"rewind.trial.done" = "Tägliches Gratis-Limit erreicht · Unbegrenzt mit Pro";
++"rewind.trial.done" = "Tägliches Gratis-Limit erreicht";
+ "translate.trial.rem_fmt" = "Gratis-Übersetzungen heute übrig: %ld/3";
+-"translate.trial.done" = "Tägliche Gratis-Übersetzungen aufgebraucht · Unbegrenzt mit Pro";
++"translate.trial.done" = "Tägliche Gratis-Übersetzungen aufgebraucht";
+ "translate.hint.foreign_pro" = "Fremdsprachiges Spiel · Bildschirm-Übersetzung jederzeit über Pause oder Einstellungen";
+ "translate.hint.foreign_free" = "Fremdsprachiges Spiel · Offline-Bildschirm-Übersetzung gratis testen (3/Tag) in Einstellungen";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "BEREIT";
+ "reel.badge.new" = "NEU";
+ "savemgr.ingame.err_folder_unsupported" = "Dieser Ordner enthält nicht unterstützte Dateien.";
++"import.zip.check_password" = "Überprüfe das Passwort und die ZIP-Datei.";
+--- a/pkg/apple/iOS/el.lproj/Localizable.strings
++++ b/pkg/apple/iOS/el.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Αποθήκευση σε νέα θέση";
+ "comp.row.load_slot" = "Φόρτωση τρέχουσας θέσης";
+ "comp.row.select_slot" = "Επιλογή θέσης αποθήκευσης";
++"undo.action" = "Αναίρεση";
++"undo.done" = "Έγινε επαναφορά ✓";
+ "comp.row.undo_load" = "Αναίρεση φόρτωσης";
+ "comp.row.undo_save" = "Αναίρεση αντικατάστασης";
+ "comp.row.auto_save" = "Αυτόματη αποθήκευση στην έξοδο";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Η δωρεάν έκδοση υποστηρίζει έως %lu χειροκίνητες αποθηκεύσεις ανά παιχνίδι. Αναβαθμίστε σε CartDeck Pro για απεριόριστες.";
+ "rewind.trial.rem_fmt" = "Δωρεάν επαναφορές σήμερα: %ld/3";
+-"rewind.trial.done" = "Εξαντλήθηκαν οι δωρεάν επαναφορές · Απεριόριστες με Pro";
++"rewind.trial.done" = "Εξαντλήθηκαν οι δωρεάν επαναφορές";
+ "translate.trial.rem_fmt" = "Δωρεάν μεταφράσεις σήμερα: %ld/3";
+-"translate.trial.done" = "Εξαντλήθηκαν οι δωρεάν μεταφράσεις · Απεριόριστες με Pro";
++"translate.trial.done" = "Εξαντλήθηκαν οι δωρεάν μεταφράσεις";
+ "translate.hint.foreign_pro" = "Ξενόγλωσσο παιχνίδι · Δοκιμάστε Μετάφραση οθόνης από Παύση ή Ρυθμίσεις";
+ "translate.hint.foreign_free" = "Ξενόγλωσσο παιχνίδι · Δοκιμάστε δωρεάν Μετάφραση οθόνης (3/ημέρα) στις Ρυθμίσεις";
+ "gamepage.trial_pair_fmt" = "Δωρεάν %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "ΕΤΟΙΜΟ";
+ "reel.badge.new" = "ΝΕΟ";
+ "savemgr.ingame.err_folder_unsupported" = "Ο φάκελος περιέχει μη υποστηριζόμενα αρχεία.";
++"import.zip.check_password" = "Ελέγξτε τον κωδικό πρόσβασης και το αρχείο ZIP.";
+--- a/pkg/apple/iOS/en.lproj/Localizable.strings
++++ b/pkg/apple/iOS/en.lproj/Localizable.strings
+@@ -1335,6 +1335,8 @@
+ "comp.row.save_new" = "Save to New Slot";
+ "comp.row.load_slot" = "Load Current Slot";
+ "comp.row.select_slot" = "Select Save Slot";
++"undo.action" = "Undo";
++"undo.done" = "Restored ✓";
+ "comp.row.undo_load" = "Undo Load";
+ "comp.row.undo_save" = "Undo Save Overwrite";
+ "comp.row.auto_save" = "Auto-Save on Exit";
+@@ -2718,9 +2720,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Free version supports up to %lu manual saves per game. Upgrade to CartDeck Pro for unlimited saves.";
+ "rewind.trial.rem_fmt" = "Free rewind left today: %ld/3";
+-"rewind.trial.done" = "Daily free rewinds used · Unlimited with Pro";
++"rewind.trial.done" = "You've used all free rewinds for today.";
+ "translate.trial.rem_fmt" = "Free translations left today: %ld/3";
+-"translate.trial.done" = "Daily free translations used · Unlimited with Pro";
++"translate.trial.done" = "You've used all free translations for today.";
+ "translate.hint.foreign_pro" = "Foreign game · Try Screen Translate anytime from Pause or Settings";
+ "translate.hint.foreign_free" = "Foreign game · Try offline Screen Translate free (3/day) in Settings";
+ "gamepage.trial_pair_fmt" = "Free %1$d/3 · %2$@";
+@@ -3048,3 +3050,4 @@
+ "deck.status.ready" = "READY";
+ "reel.badge.new" = "NEW";
+ "savemgr.ingame.err_folder_unsupported" = "This folder contains unsupported files.";
++"import.zip.check_password" = "Check the password and the ZIP file.";
+--- a/pkg/apple/iOS/es.lproj/Localizable.strings
++++ b/pkg/apple/iOS/es.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Guardar en ranura nueva";
+ "comp.row.load_slot" = "Cargar ranura actual";
+ "comp.row.select_slot" = "Elegir ranura";
++"undo.action" = "Deshacer";
++"undo.done" = "Estado restaurado ✓";
+ "comp.row.undo_load" = "Deshacer carga";
+ "comp.row.undo_save" = "Deshacer sobrescritura";
+ "comp.row.auto_save" = "Autoguardar al salir";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "La versión gratuita admite hasta %lu guardados manuales por juego. Pásate a CartDeck Pro para guardados ilimitados.";
+ "rewind.trial.rem_fmt" = "Rebobinados gratis hoy: %ld/3";
+-"rewind.trial.done" = "Rebobinados diarios usados · Ilimitado con Pro";
++"rewind.trial.done" = "Rebobinados diarios usados";
+ "translate.trial.rem_fmt" = "Traducciones gratis hoy: %ld/3";
+-"translate.trial.done" = "Traducciones diarias usadas · Ilimitado con Pro";
++"translate.trial.done" = "Traducciones diarias usadas";
+ "translate.hint.foreign_pro" = "Juego en otro idioma · Prueba Traductor en pantalla desde Pausa o Ajustes";
+ "translate.hint.foreign_free" = "Juego en otro idioma · Prueba Traductor en pantalla gratis (3/día) en Ajustes";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "LISTO";
+ "reel.badge.new" = "NUEVO";
+ "savemgr.ingame.err_folder_unsupported" = "Esta carpeta contiene archivos no compatibles.";
++"import.zip.check_password" = "Comprueba la contraseña y el archivo ZIP.";
+--- a/pkg/apple/iOS/fi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fi.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Tallenna uuteen paikkaan";
+ "comp.row.load_slot" = "Lataa nykyinen paikka";
+ "comp.row.select_slot" = "Valitse tallennuspaikka";
++"undo.action" = "Kumoa";
++"undo.done" = "Palautettu ✓";
+ "comp.row.undo_load" = "Kumoa lataus";
+ "comp.row.undo_save" = "Kumoa tallennuksen korvaus";
+ "comp.row.auto_save" = "Automaattitallennus lopettaessa";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Ilmaisversio tukee enintään %lu manuaalista tallennusta peliä kohden. Päivitä CartDeck Prohon rajattomiin tallennuksiin.";
+ "rewind.trial.rem_fmt" = "Ilmaisia kelauksia jäljellä tänään: %ld/3";
+-"rewind.trial.done" = "Päivän ilmaiset kelaukset käytetty · Rajaton Prolla";
++"rewind.trial.done" = "Päivän ilmaiset kelaukset käytetty";
+ "translate.trial.rem_fmt" = "Ilmaisia käännöksiä jäljellä tänään: %ld/3";
+-"translate.trial.done" = "Päivän ilmaiset käännökset käytetty · Rajaton Prolla";
++"translate.trial.done" = "Päivän ilmaiset käännökset käytetty";
+ "translate.hint.foreign_pro" = "Vieraskielinen peli · Kokeile Näytön käännöstä tauolta tai asetuksista";
+ "translate.hint.foreign_free" = "Vieraskielinen peli · Kokeile offline-käännöstä ilmaiseksi (3/pv) asetuksista";
+ "gamepage.trial_pair_fmt" = "Ilmainen %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "VALMIS";
+ "reel.badge.new" = "UUSI";
+ "savemgr.ingame.err_folder_unsupported" = "Kansiossa on tiedostoja, joita ei tueta.";
++"import.zip.check_password" = "Tarkista salasana ja ZIP-tiedosto.";
+--- a/pkg/apple/iOS/fr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fr.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Nouvel emplacement";
+ "comp.row.load_slot" = "Charger l’emplacement";
+ "comp.row.select_slot" = "Choisir un emplacement";
++"undo.action" = "Annuler";
++"undo.done" = "État restauré ✓";
+ "comp.row.undo_load" = "Annuler le chargement";
+ "comp.row.undo_save" = "Annuler l’écrasement";
+ "comp.row.auto_save" = "Sauvegarde auto en quittant";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "La version gratuite autorise jusqu’à %lu sauvegardes manuelles par jeu. Passez à CartDeck Pro pour des sauvegardes illimitées.";
+ "rewind.trial.rem_fmt" = "Rembobinages gratuits restants : %ld/3";
+-"rewind.trial.done" = "Rembobinages gratuits épuisés · Illimité avec Pro";
++"rewind.trial.done" = "Rembobinages gratuits épuisés";
+ "translate.trial.rem_fmt" = "Traductions gratuites restantes : %ld/3";
+-"translate.trial.done" = "Traductions gratuites épuisées · Illimité avec Pro";
++"translate.trial.done" = "Traductions gratuites épuisées";
+ "translate.hint.foreign_pro" = "Jeu étranger · Essayez Traduction d’écran depuis Pause ou Réglages";
+ "translate.hint.foreign_free" = "Jeu étranger · Essayez Traduction d’écran hors ligne (3/jour) dans Réglages";
+ "gamepage.trial_pair_fmt" = "Gratuit %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "PRÊT";
+ "reel.badge.new" = "NOUVEAU";
+ "savemgr.ingame.err_folder_unsupported" = "Ce dossier contient des fichiers non pris en charge.";
++"import.zip.check_password" = "Vérifiez le mot de passe et le fichier ZIP.";
+--- a/pkg/apple/iOS/hi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hi.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "नए स्लॉट में सहेजें";
+ "comp.row.load_slot" = "वर्तमान स्लॉट लोड करें";
+ "comp.row.select_slot" = "सेव स्लॉट चुनें";
++"undo.action" = "पूर्ववत करें";
++"undo.done" = "पिछली स्थिति बहाल हुई ✓";
+ "comp.row.undo_load" = "लोड पूर्ववत करें";
+ "comp.row.undo_save" = "सेव ओवरराइट पूर्ववत करें";
+ "comp.row.auto_save" = "बाहर निकलने पर ऑटो-सेव";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "निःशुल्क संस्करण प्रति गेम अधिकतम %lu मैन्युअल सेव सपोर्ट करता है। असीमित सेव के लिए CartDeck Pro पर अपग्रेड करें।";
+ "rewind.trial.rem_fmt" = "आज शेष निःशुल्क रिवाइंड: %ld/3";
+-"rewind.trial.done" = "दैनिक निःशुल्क रिवाइंड समाप्त · Pro से असीमित";
++"rewind.trial.done" = "दैनिक निःशुल्क रिवाइंड समाप्त";
+ "translate.trial.rem_fmt" = "आज शेष निःशुल्क अनुवाद: %ld/3";
+-"translate.trial.done" = "दैनिक निःशुल्क अनुवाद समाप्त · Pro से असीमित";
++"translate.trial.done" = "दैनिक निःशुल्क अनुवाद समाप्त";
+ "translate.hint.foreign_pro" = "विदेशी गेम · पॉज़ या सेटिंग्स से कभी भी स्क्रीन अनुवाद आज़माएँ";
+ "translate.hint.foreign_free" = "विदेशी गेम · सेटिंग्स में निःशुल्क ऑफ़लाइन स्क्रीन अनुवाद (3/दिन) आज़माएँ";
+ "gamepage.trial_pair_fmt" = "निःशुल्क %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "तैयार";
+ "reel.badge.new" = "नया";
+ "savemgr.ingame.err_folder_unsupported" = "इस फ़ोल्डर में कुछ ऐसी फ़ाइलें हैं जिन्हें ऐप नहीं खोल सकता।";
++"import.zip.check_password" = "पासवर्ड और ZIP फ़ाइल जाँचें।";
+--- a/pkg/apple/iOS/hr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hr.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Spremi u novo mjesto";
+ "comp.row.load_slot" = "Učitaj trenutno mjesto";
+ "comp.row.select_slot" = "Odaberi mjesto spremanja";
++"undo.action" = "Poništi";
++"undo.done" = "Stanje vraćeno ✓";
+ "comp.row.undo_load" = "Poništi učitavanje";
+ "comp.row.undo_save" = "Poništi prepisivanje";
+ "comp.row.auto_save" = "Auto-spremanje pri izlazu";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Besplatna verzija podržava do %lu ručnih spremanja po igri. Nadogradite na CartDeck Pro za neograničena spremanja.";
+ "rewind.trial.rem_fmt" = "Besplatna premotavanja danas: %ld/3";
+-"rewind.trial.done" = "Dnevna besplatna premotavanja iskorištena · Neograničeno uz Pro";
++"rewind.trial.done" = "Dnevna besplatna premotavanja iskorištena";
+ "translate.trial.rem_fmt" = "Besplatni prijevodi danas: %ld/3";
+-"translate.trial.done" = "Dnevni besplatni prijevodi iskorišteni · Neograničeno uz Pro";
++"translate.trial.done" = "Dnevni besplatni prijevodi iskorišteni";
+ "translate.hint.foreign_pro" = "Strana igra · Isprobajte Prijevod zaslona iz Pauze ili Postavki";
+ "translate.hint.foreign_free" = "Strana igra · Isprobajte offline Prijevod zaslona besplatno (3/dan) u Postavkama";
+ "gamepage.trial_pair_fmt" = "Bespl. %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "SPREMNO";
+ "reel.badge.new" = "NOVA";
+ "savemgr.ingame.err_folder_unsupported" = "Mapa sadrži nepodržane datoteke.";
++"import.zip.check_password" = "Provjerite lozinku i ZIP datoteku.";
+--- a/pkg/apple/iOS/hu.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hu.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Mentés új helyre";
+ "comp.row.load_slot" = "Jelenlegi betöltése";
+ "comp.row.select_slot" = "Mentési hely választása";
++"undo.action" = "Visszavonás";
++"undo.done" = "Állapot visszaállítva ✓";
+ "comp.row.undo_load" = "Betöltés visszavonása";
+ "comp.row.undo_save" = "Felülírás visszavonása";
+ "comp.row.auto_save" = "Auto-mentés kilépéskor";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Az ingyenes verzió játékonként legfeljebb %lu kézi mentést támogat. Frissíts CartDeck Pro-ra a korlátlan mentéshez.";
+ "rewind.trial.rem_fmt" = "Mai ingyenes visszatekerés: %ld/3";
+-"rewind.trial.done" = "A napi ingyenes visszatekerések elfogytak · Pro-val korlátlan";
++"rewind.trial.done" = "A napi ingyenes visszatekerések elfogytak";
+ "translate.trial.rem_fmt" = "Mai ingyenes fordítás: %ld/3";
+-"translate.trial.done" = "A napi ingyenes fordítások elfogytak · Pro-val korlátlan";
++"translate.trial.done" = "A napi ingyenes fordítások elfogytak";
+ "translate.hint.foreign_pro" = "Idegen nyelvű játék · Próbáld a Képernyőfordítót bármikor a Szünetből vagy Beállításokból";
+ "translate.hint.foreign_free" = "Idegen nyelvű játék · Próbáld az offline Képernyőfordítót ingyen (3/nap) a Beállításokban";
+ "gamepage.trial_pair_fmt" = "Ingyen %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "KÉSZ";
+ "reel.badge.new" = "ÚJ";
+ "savemgr.ingame.err_folder_unsupported" = "A mappa nem támogatott fájlokat tartalmaz.";
++"import.zip.check_password" = "Ellenőrizze a jelszót és a ZIP-fájlt.";
+--- a/pkg/apple/iOS/id.lproj/Localizable.strings
++++ b/pkg/apple/iOS/id.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Simpan ke Slot Baru";
+ "comp.row.load_slot" = "Muat Slot Saat Ini";
+ "comp.row.select_slot" = "Pilih Slot Save";
++"undo.action" = "Urungkan";
++"undo.done" = "Berhasil dipulihkan ✓";
+ "comp.row.undo_load" = "Urungkan Muat";
+ "comp.row.undo_save" = "Urungkan Timpa Save";
+ "comp.row.auto_save" = "Simpan Otomatis saat Keluar";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Versi gratis mendukung hingga %lu simpan manual per game. Tingkatkan ke CartDeck Pro untuk save tanpa batas.";
+ "rewind.trial.rem_fmt" = "Sisa putar balik gratis hari ini: %ld/3";
+-"rewind.trial.done" = "Kuota putar balik gratis hari ini habis · Tanpa batas dengan Pro";
++"rewind.trial.done" = "Kuota putar balik gratis hari ini habis";
+ "translate.trial.rem_fmt" = "Sisa terjemahan gratis hari ini: %ld/3";
+-"translate.trial.done" = "Kuota terjemahan gratis hari ini habis · Tanpa batas dengan Pro";
++"translate.trial.done" = "Kuota terjemahan gratis hari ini habis";
+ "translate.hint.foreign_pro" = "Game berbahasa asing · Coba Terjemah Layar kapan saja dari Jeda atau Pengaturan";
+ "translate.hint.foreign_free" = "Game berbahasa asing · Coba Terjemah Layar offline gratis (3/hari) di Pengaturan";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "SIAP";
+ "reel.badge.new" = "BARU";
+ "savemgr.ingame.err_folder_unsupported" = "Folder ini berisi file yang tidak didukung.";
++"import.zip.check_password" = "Periksa kata sandi dan file ZIP.";
+--- a/pkg/apple/iOS/it.lproj/Localizable.strings
++++ b/pkg/apple/iOS/it.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Salva in un nuovo slot";
+ "comp.row.load_slot" = "Carica slot attuale";
+ "comp.row.select_slot" = "Seleziona slot salvataggio";
++"undo.action" = "Annulla";
++"undo.done" = "Stato ripristinato ✓";
+ "comp.row.undo_load" = "Annulla caricamento";
+ "comp.row.undo_save" = "Annulla sovrascrittura";
+ "comp.row.auto_save" = "Salva all'uscita";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "La versione gratuita supporta fino a %lu salvataggi manuali per gioco. Passa a CartDeck Pro per salvataggi illimitati.";
+ "rewind.trial.rem_fmt" = "Riavvolgimenti gratis oggi: %ld/3";
+-"rewind.trial.done" = "Riavvolgimenti gratis di oggi esauriti · Illimitati con Pro";
++"rewind.trial.done" = "Riavvolgimenti gratis di oggi esauriti";
+ "translate.trial.rem_fmt" = "Traduzioni gratis oggi: %ld/3";
+-"translate.trial.done" = "Traduzioni gratis di oggi esaurite · Illimitate con Pro";
++"translate.trial.done" = "Traduzioni gratis di oggi esaurite";
+ "translate.hint.foreign_pro" = "Gioco straniero · Prova Traduttore schermo da Pausa o Impostazioni";
+ "translate.hint.foreign_free" = "Gioco straniero · Prova Traduttore schermo offline gratis (3/giorno) in Impostazioni";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "PRONTO";
+ "reel.badge.new" = "NUOVO";
+ "savemgr.ingame.err_folder_unsupported" = "Questa cartella contiene file non supportati.";
++"import.zip.check_password" = "Controlla la password e il file ZIP.";
+--- a/pkg/apple/iOS/ja.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ja.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "新しいスロットに保存";
+ "comp.row.load_slot" = "現在のスロットをロード";
+ "comp.row.select_slot" = "セーブスロットを選択";
++"undo.action" = "元に戻す";
++"undo.done" = "元に戻しました ✓";
+ "comp.row.undo_load" = "ロードを取り消す";
+ "comp.row.undo_save" = "セーブ上書きを取り消す";
+ "comp.row.auto_save" = "終了時にオートセーブ";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "無料版ではゲームごとに手動セーブを%lu件まで保存できます。CartDeck Proにアップグレードすると無制限に保存できます。";
+ "rewind.trial.rem_fmt" = "本日の無料巻き戻し残り：%ld/3";
+-"rewind.trial.done" = "本日の無料巻き戻し終了 · Proで無制限";
++"rewind.trial.done" = "本日の無料巻き戻し終了";
+ "translate.trial.rem_fmt" = "本日の無料翻訳残り：%ld/3";
+-"translate.trial.done" = "本日の無料翻訳終了 · Proで無制限";
++"translate.trial.done" = "本日の無料翻訳終了";
+ "translate.hint.foreign_pro" = "外国語ゲーム · 一時停止や設定からいつでも画面翻訳を使えます";
+ "translate.hint.foreign_free" = "外国語ゲーム · 設定からオフライン画面翻訳を無料でお試し（1日3回）";
+ "gamepage.trial_pair_fmt" = "無料 %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "準備完了";
+ "reel.badge.new" = "新規";
+ "savemgr.ingame.err_folder_unsupported" = "このフォルダに対応していないファイルが含まれています。";
++"import.zip.check_password" = "パスワードとZIPファイルを確認してください。";
+--- a/pkg/apple/iOS/ko.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ko.lproj/Localizable.strings
+@@ -1335,6 +1335,8 @@
+ "comp.row.save_new" = "새 슬롯에 저장";
+ "comp.row.load_slot" = "현재 슬롯 불러오기";
+ "comp.row.select_slot" = "저장 슬롯 선택";
++"undo.action" = "되돌리기";
++"undo.done" = "복구 완료 ✓";
+ "comp.row.undo_load" = "불러오기 되돌리기";
+ "comp.row.undo_save" = "저장 덮어쓰기 되돌리기";
+ "comp.row.auto_save" = "종료 시 자동 저장";
+@@ -2718,9 +2720,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "무료 버전은 게임당 수동 저장 %lu칸까지 지원합니다. CartDeck Pro로 업그레이드하면 무제한으로 저장할 수 있습니다.";
+ "rewind.trial.rem_fmt" = "오늘 무료 되감기 %ld/3회 남음";
+-"rewind.trial.done" = "오늘 무료 되감기 체험 완료 · Pro에서 무제한";
++"rewind.trial.done" = "오늘 무료 되감기를 모두 사용했어요.";
+ "translate.trial.rem_fmt" = "오늘 무료 화면 번역 %ld/3회 남음";
+-"translate.trial.done" = "오늘 무료 번역 체험 완료 · Pro에서 무제한";
++"translate.trial.done" = "오늘 무료 번역을 모두 사용했어요.";
+ "translate.hint.foreign_pro" = "외국어 게임 · 일시정지 또는 게임 설정에서 오프라인 화면 번역 사용 가능";
+ "translate.hint.foreign_free" = "외국어 게임 · 게임 설정에서 오프라인 화면 번역 무료 체험 (하루 3회)";
+ "gamepage.trial_pair_fmt" = "무료 %1$d/3회 · %2$@";
+@@ -3048,3 +3050,4 @@
+ "deck.status.ready" = "준비 완료";
+ "reel.badge.new" = "새 게임";
+ "savemgr.ingame.err_folder_unsupported" = "이 폴더에 지원하지 않는 파일이 있습니다.";
++"import.zip.check_password" = "ZIP 파일의 암호가 맞는지, 파일이 손상되지 않았는지 확인해 주세요.";
+--- a/pkg/apple/iOS/ms.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ms.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Simpan ke Slot Baharu";
+ "comp.row.load_slot" = "Muat Slot Semasa";
+ "comp.row.select_slot" = "Pilih Slot Simpanan";
++"undo.action" = "Buat asal";
++"undo.done" = "Berjaya dipulihkan ✓";
+ "comp.row.undo_load" = "Buat Asal Muatan";
+ "comp.row.undo_save" = "Buat Asal Tulis Ganti Simpanan";
+ "comp.row.auto_save" = "Auto-Simpan Semasa Keluar";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Versi percuma menyokong sehingga %lu simpanan manual setiap permainan. Naik taraf ke CartDeck Pro untuk simpanan tanpa had.";
+ "rewind.trial.rem_fmt" = "Undur percuma berbaki hari ini: %ld/3";
+-"rewind.trial.done" = "Undur percuma harian habis · Tanpa had dengan Pro";
++"rewind.trial.done" = "Undur percuma harian habis";
+ "translate.trial.rem_fmt" = "Terjemahan percuma berbaki hari ini: %ld/3";
+-"translate.trial.done" = "Terjemahan percuma harian habis · Tanpa had dengan Pro";
++"translate.trial.done" = "Terjemahan percuma harian habis";
+ "translate.hint.foreign_pro" = "Permainan asing · Cuba Terjemahan Skrin bila-bila masa dari Jeda atau Seting";
+ "translate.hint.foreign_free" = "Permainan asing · Cuba Terjemahan Skrin luar talian percuma (3/hari) dalam Seting";
+ "gamepage.trial_pair_fmt" = "Percuma %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "SEDIA";
+ "reel.badge.new" = "BAHARU";
+ "savemgr.ingame.err_folder_unsupported" = "Folder ini mengandungi fail yang tidak disokong.";
++"import.zip.check_password" = "Semak kata laluan dan fail ZIP.";
+--- a/pkg/apple/iOS/nb.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nb.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Lagre i ny plass";
+ "comp.row.load_slot" = "Last gjeldende plass";
+ "comp.row.select_slot" = "Velg lagringsplass";
++"undo.action" = "Angre";
++"undo.done" = "Gjenopprettet ✓";
+ "comp.row.undo_load" = "Angre lasting";
+ "comp.row.undo_save" = "Angre overskriving";
+ "comp.row.auto_save" = "Autolagre ved avslutning";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Gratisversjonen støtter opptil %lu manuelle lagringer per spill. Oppgrader til CartDeck Pro for ubegrensede lagringer.";
+ "rewind.trial.rem_fmt" = "Gratis tilbakespoling igjen i dag: %ld/3";
+-"rewind.trial.done" = "Dagens gratis tilbakespolinger brukt · Ubegrenset med Pro";
++"rewind.trial.done" = "Dagens gratis tilbakespolinger brukt";
+ "translate.trial.rem_fmt" = "Gratis oversettelser igjen i dag: %ld/3";
+-"translate.trial.done" = "Dagens gratis oversettelser brukt · Ubegrenset med Pro";
++"translate.trial.done" = "Dagens gratis oversettelser brukt";
+ "translate.hint.foreign_pro" = "Fremmedspråklig spill · Prøv Skjermoversettelse fra Pause eller Innstillinger";
+ "translate.hint.foreign_free" = "Fremmedspråklig spill · Prøv Skjermoversettelse gratis (3/dag) i Innstillinger";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "KLAR";
+ "reel.badge.new" = "NY";
+ "savemgr.ingame.err_folder_unsupported" = "Mappen inneholder filer som ikke støttes.";
++"import.zip.check_password" = "Kontroller passordet og ZIP-filen.";
+--- a/pkg/apple/iOS/nl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nl.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Bewaar in nieuw slot";
+ "comp.row.load_slot" = "Laad huidig slot";
+ "comp.row.select_slot" = "Kies saveslot";
++"undo.action" = "Ongedaan maken";
++"undo.done" = "Hersteld ✓";
+ "comp.row.undo_load" = "Maak laden ongedaan";
+ "comp.row.undo_save" = "Maak overschrijven ongedaan";
+ "comp.row.auto_save" = "Auto-save bij afsluiten";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "De gratis versie ondersteunt maximaal %lu handmatige saves per game. Upgrade naar CartDeck Pro voor onbeperkte saves.";
+ "rewind.trial.rem_fmt" = "Gratis terugspoelen vandaag over: %ld/3";
+-"rewind.trial.done" = "Dagelijks gratis terugspoelen op · Onbeperkt met Pro";
++"rewind.trial.done" = "Dagelijks gratis terugspoelen op";
+ "translate.trial.rem_fmt" = "Gratis vertalingen vandaag over: %ld/3";
+-"translate.trial.done" = "Dagelijkse gratis vertalingen op · Onbeperkt met Pro";
++"translate.trial.done" = "Dagelijkse gratis vertalingen op";
+ "translate.hint.foreign_pro" = "Buitenlandse game · Probeer Schermvertaling vanuit Pauze of Instellingen";
+ "translate.hint.foreign_free" = "Buitenlandse game · Probeer offline Schermvertaling gratis (3/dag) in Instellingen";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "KLAAR";
+ "reel.badge.new" = "NIEUW";
+ "savemgr.ingame.err_folder_unsupported" = "Deze map bevat bestanden die niet worden ondersteund.";
++"import.zip.check_password" = "Controleer het wachtwoord en het ZIP-bestand.";
+--- a/pkg/apple/iOS/pl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pl.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Zapisz w nowym slocie";
+ "comp.row.load_slot" = "Wczytaj bieżący slot";
+ "comp.row.select_slot" = "Wybierz slot zapisu";
++"undo.action" = "Cofnij";
++"undo.done" = "Przywrócono ✓";
+ "comp.row.undo_load" = "Cofnij wczytanie";
+ "comp.row.undo_save" = "Cofnij nadpisanie zapisu";
+ "comp.row.auto_save" = "Autozapis przy wyjściu";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Darmowa wersja obsługuje do %lu zapisów ręcznych na grę. Ulepsz do CartDeck Pro, aby zapisywać bez limitu.";
+ "rewind.trial.rem_fmt" = "Darmowe cofania dziś: %ld/3";
+-"rewind.trial.done" = "Dzisiejsze darmowe cofania zużyte · Bez limitu w Pro";
++"rewind.trial.done" = "Dzisiejsze darmowe cofania zużyte";
+ "translate.trial.rem_fmt" = "Darmowe tłumaczenia dziś: %ld/3";
+-"translate.trial.done" = "Dzisiejsze darmowe tłumaczenia zużyte · Bez limitu w Pro";
++"translate.trial.done" = "Dzisiejsze darmowe tłumaczenia zużyte";
+ "translate.hint.foreign_pro" = "Gra obcojęzyczna · Wypróbuj Tłumacz ekranu w Pauzie lub Ustawieniach";
+ "translate.hint.foreign_free" = "Gra obcojęzyczna · Wypróbuj Tłumacz ekranu offline gratis (3/dzień) w Ustawieniach";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "GOTOWE";
+ "reel.badge.new" = "NOWA";
+ "savemgr.ingame.err_folder_unsupported" = "Ten folder zawiera nieobsługiwane pliki.";
++"import.zip.check_password" = "Sprawdź hasło i plik ZIP.";
+--- a/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Salvar em novo slot";
+ "comp.row.load_slot" = "Carregar slot atual";
+ "comp.row.select_slot" = "Selecionar slot de save";
++"undo.action" = "Desfazer";
++"undo.done" = "Estado restaurado ✓";
+ "comp.row.undo_load" = "Desfazer carregamento";
+ "comp.row.undo_save" = "Desfazer substituição";
+ "comp.row.auto_save" = "Salvar auto ao sair";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "A versão gratuita suporta até %lu salvamentos manuais por jogo. Assine o CartDeck Pro para saves ilimitados.";
+ "rewind.trial.rem_fmt" = "Retrocessos grátis hoje: %ld/3";
+-"rewind.trial.done" = "Retrocessos grátis de hoje esgotados · Ilimitado no Pro";
++"rewind.trial.done" = "Retrocessos grátis de hoje esgotados";
+ "translate.trial.rem_fmt" = "Traduções grátis hoje: %ld/3";
+-"translate.trial.done" = "Traduções grátis de hoje esgotadas · Ilimitado no Pro";
++"translate.trial.done" = "Traduções grátis de hoje esgotadas";
+ "translate.hint.foreign_pro" = "Jogo estrangeiro · Use o Tradutor de tela na Pausa ou Ajustes";
+ "translate.hint.foreign_free" = "Jogo estrangeiro · Teste o Tradutor de tela offline grátis (3/dia) em Ajustes";
+ "gamepage.trial_pair_fmt" = "Grátis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "PRONTO";
+ "reel.badge.new" = "NOVO";
+ "savemgr.ingame.err_folder_unsupported" = "Esta pasta contém arquivos incompatíveis.";
++"import.zip.check_password" = "Confira a senha e o arquivo ZIP.";
+--- a/pkg/apple/iOS/ro.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ro.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Salvează în slot nou";
+ "comp.row.load_slot" = "Încarcă slotul curent";
+ "comp.row.select_slot" = "Selectează slot salvare";
++"undo.action" = "Anulează";
++"undo.done" = "Stare restaurată ✓";
+ "comp.row.undo_load" = "Anulează încărcarea";
+ "comp.row.undo_save" = "Anulează suprascrierea";
+ "comp.row.auto_save" = "Salvare auto la ieșire";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Versiunea gratuită acceptă până la %lu salvări manuale per joc. Treci la CartDeck Pro pentru salvări nelimitate.";
+ "rewind.trial.rem_fmt" = "Derulări gratuite rămase azi: %ld/3";
+-"rewind.trial.done" = "Derulările gratuite de azi epuizate · Nelimitat cu Pro";
++"rewind.trial.done" = "Derulările gratuite de azi epuizate";
+ "translate.trial.rem_fmt" = "Traduceri gratuite rămase azi: %ld/3";
+-"translate.trial.done" = "Traducerile gratuite de azi epuizate · Nelimitat cu Pro";
++"translate.trial.done" = "Traducerile gratuite de azi epuizate";
+ "translate.hint.foreign_pro" = "Joc străin · Încearcă Traducere ecran oricând din Pauză sau Configurări";
+ "translate.hint.foreign_free" = "Joc străin · Încearcă gratuit Traducere ecran offline (3/zi) în Configurări";
+ "gamepage.trial_pair_fmt" = "Gratuit %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "GATA";
+ "reel.badge.new" = "NOU";
+ "savemgr.ingame.err_folder_unsupported" = "Acest dosar conține fișiere neacceptate.";
++"import.zip.check_password" = "Verificați parola și fișierul ZIP.";
+--- a/pkg/apple/iOS/ru.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ru.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Сохранить в новый слот";
+ "comp.row.load_slot" = "Загрузить текущий слот";
+ "comp.row.select_slot" = "Выбрать слот сохранения";
++"undo.action" = "Отменить";
++"undo.done" = "Состояние восстановлено ✓";
+ "comp.row.undo_load" = "Отменить загрузку";
+ "comp.row.undo_save" = "Отменить перезапись";
+ "comp.row.auto_save" = "Автосохранение при выходе";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Бесплатная версия поддерживает до %lu ручных сохранений на игру. Перейдите на CartDeck Pro для безлимитных слотов.";
+ "rewind.trial.rem_fmt" = "Бесплатных перемоток сегодня: %ld/3";
+-"rewind.trial.done" = "Лимит перемоток на сегодня исчерпан · Безлимит с Pro";
++"rewind.trial.done" = "Лимит перемоток на сегодня исчерпан";
+ "translate.trial.rem_fmt" = "Бесплатных переводов сегодня: %ld/3";
+-"translate.trial.done" = "Лимит переводов на сегодня исчерпан · Безлимит с Pro";
++"translate.trial.done" = "Лимит переводов на сегодня исчерпан";
+ "translate.hint.foreign_pro" = "Игра на другом языке · Перевод экрана доступен из паузы или настроек";
+ "translate.hint.foreign_free" = "Игра на другом языке · Попробуйте офлайн-перевод (3/день) в настройках";
+ "gamepage.trial_pair_fmt" = "Беспл. %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "ГОТОВО";
+ "reel.badge.new" = "НОВАЯ";
+ "savemgr.ingame.err_folder_unsupported" = "В этой папке есть неподдерживаемые файлы.";
++"import.zip.check_password" = "Проверьте пароль и ZIP-файл.";
+--- a/pkg/apple/iOS/sk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sk.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Uložiť do nového slotu";
+ "comp.row.load_slot" = "Načítať aktuálny slot";
+ "comp.row.select_slot" = "Vybrať slot uloženia";
++"undo.action" = "Späť";
++"undo.done" = "Stav obnovený ✓";
+ "comp.row.undo_load" = "Vrátiť načítanie";
+ "comp.row.undo_save" = "Vrátiť prepísanie uloženia";
+ "comp.row.auto_save" = "Auto-uloženie pri ukončení";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Bezplatná verzia podporuje až %lu ručných uložení na hru. Pre neobmedzené uloženia prejdite na CartDeck Pro.";
+ "rewind.trial.rem_fmt" = "Dnešné bezplatné pretočenia: %ld/3";
+-"rewind.trial.done" = "Denné bezplatné pretočenia vyčerpané · S Pro neobmedzene";
++"rewind.trial.done" = "Denné bezplatné pretočenia vyčerpané";
+ "translate.trial.rem_fmt" = "Dnešné bezplatné preklady: %ld/3";
+-"translate.trial.done" = "Denné bezplatné preklady vyčerpané · S Pro neobmedzene";
++"translate.trial.done" = "Denné bezplatné preklady vyčerpané";
+ "translate.hint.foreign_pro" = "Cudzojazyčná hra · Preklad obrazovky je kedykoľvek v Pauze alebo Nastaveniach";
+ "translate.hint.foreign_free" = "Cudzojazyčná hra · Vyskúšajte offline Preklad obrazovky zdarma (3/deň) v Nastaveniach";
+ "gamepage.trial_pair_fmt" = "Zdarma %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "PRIPRAVENÉ";
+ "reel.badge.new" = "NOVÁ";
+ "savemgr.ingame.err_folder_unsupported" = "Tento priečinok obsahuje nepodporované súbory.";
++"import.zip.check_password" = "Skontrolujte heslo a súbor ZIP.";
+--- a/pkg/apple/iOS/sv.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sv.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Spara på ny plats";
+ "comp.row.load_slot" = "Ladda aktuell plats";
+ "comp.row.select_slot" = "Välj sparningsplats";
++"undo.action" = "Ångra";
++"undo.done" = "Återställt ✓";
+ "comp.row.undo_load" = "Ångra laddning";
+ "comp.row.undo_save" = "Ångra överskrivning";
+ "comp.row.auto_save" = "Autospara vid avslut";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Gratisversionen stöder upp till %lu manuella sparningar per spel. Uppgradera till CartDeck Pro för obegränsade sparningar.";
+ "rewind.trial.rem_fmt" = "Gratis spola tillbaka kvar idag: %ld/3";
+-"rewind.trial.done" = "Dagens gratis spola tillbaka slut · Obegränsat med Pro";
++"rewind.trial.done" = "Dagens gratis spola tillbaka slut";
+ "translate.trial.rem_fmt" = "Gratis översättningar kvar idag: %ld/3";
+-"translate.trial.done" = "Dagens gratis översättningar slut · Obegränsat med Pro";
++"translate.trial.done" = "Dagens gratis översättningar slut";
+ "translate.hint.foreign_pro" = "Utländskt spel · Prova Skärmöversättning när som helst från Paus eller Inställningar";
+ "translate.hint.foreign_free" = "Utländskt spel · Prova offline-Skärmöversättning gratis (3/dag) i Inställningar";
+ "gamepage.trial_pair_fmt" = "Gratis %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "KLAR";
+ "reel.badge.new" = "NY";
+ "savemgr.ingame.err_folder_unsupported" = "Mappen innehåller filer som inte stöds.";
++"import.zip.check_password" = "Kontrollera lösenordet och ZIP-filen.";
+--- a/pkg/apple/iOS/th.lproj/Localizable.strings
++++ b/pkg/apple/iOS/th.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "บันทึกลงช่องใหม่";
+ "comp.row.load_slot" = "โหลดช่องปัจจุบัน";
+ "comp.row.select_slot" = "เลือกช่องบันทึก";
++"undo.action" = "เลิกทำ";
++"undo.done" = "คืนค่าสถานะแล้ว ✓";
+ "comp.row.undo_load" = "เลิกทำการโหลด";
+ "comp.row.undo_save" = "เลิกทำการบันทึกทับ";
+ "comp.row.auto_save" = "บันทึกอัตโนมัติเมื่อออก";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "เวอร์ชันฟรีรองรับบันทึกด้วยตนเองสูงสุด %lu ช่องต่อเกม อัปเกรดเป็น CartDeck Pro เพื่อบันทึกไม่จำกัด";
+ "rewind.trial.rem_fmt" = "สิทธิ์ย้อนเวลาฟรีวันนี้เหลือ: %ld/3";
+-"rewind.trial.done" = "ใช้สิทธิ์ย้อนเวลาฟรีวันนี้ครบแล้ว · ไม่จำกัดด้วย Pro";
++"rewind.trial.done" = "ใช้สิทธิ์ย้อนเวลาฟรีวันนี้ครบแล้ว";
+ "translate.trial.rem_fmt" = "สิทธิ์แปลฟรีวันนี้เหลือ: %ld/3";
+-"translate.trial.done" = "ใช้สิทธิ์แปลฟรีวันนี้ครบแล้ว · ไม่จำกัดด้วย Pro";
++"translate.trial.done" = "ใช้สิทธิ์แปลฟรีวันนี้ครบแล้ว";
+ "translate.hint.foreign_pro" = "เกมภาษาต่างประเทศ · ลองใช้แปลหน้าจอได้ทุกเมื่อจากเมนูหยุดหรือการตั้งค่า";
+ "translate.hint.foreign_free" = "เกมภาษาต่างประเทศ · ทดลองแปลหน้าจอออฟไลน์ฟรี (3 ครั้ง/วัน) ในการตั้งค่า";
+ "gamepage.trial_pair_fmt" = "ฟรี %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "พร้อม";
+ "reel.badge.new" = "ใหม่";
+ "savemgr.ingame.err_folder_unsupported" = "โฟลเดอร์นี้มีไฟล์ที่ไม่รองรับ";
++"import.zip.check_password" = "ตรวจสอบรหัสผ่านและไฟล์ ZIP";
+--- a/pkg/apple/iOS/tr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/tr.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Yeni Yuvaya Kaydet";
+ "comp.row.load_slot" = "Mevcut Yuvayı Yükle";
+ "comp.row.select_slot" = "Kayıt Yuvası Seç";
++"undo.action" = "Geri al";
++"undo.done" = "Önceki durum geri yüklendi ✓";
+ "comp.row.undo_load" = "Yüklemeyi Geri Al";
+ "comp.row.undo_save" = "Üzerine Kaydetmeyi Geri Al";
+ "comp.row.auto_save" = "Çıkışta Otomatik Kaydet";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Ücretsiz sürüm oyun başına en fazla %lu manuel kaydı destekler. Sınırsız kayıt için CartDeck Pro'ya geçin.";
+ "rewind.trial.rem_fmt" = "Bugün kalan ücretsiz geri sarma: %ld/3";
+-"rewind.trial.done" = "Günlük ücretsiz geri sarma bitti · Pro ile sınırsız";
++"rewind.trial.done" = "Günlük ücretsiz geri sarma bitti";
+ "translate.trial.rem_fmt" = "Bugün kalan ücretsiz çeviri: %ld/3";
+-"translate.trial.done" = "Günlük ücretsiz çeviri bitti · Pro ile sınırsız";
++"translate.trial.done" = "Günlük ücretsiz çeviri bitti";
+ "translate.hint.foreign_pro" = "Yabancı oyun · Duraklatma veya Ayarlar'dan Ekran Çevirisi'ni deneyin";
+ "translate.hint.foreign_free" = "Yabancı oyun · Ayarlar'dan çevrimdışı Ekran Çevirisi'ni ücretsiz deneyin (3/gün)";
+ "gamepage.trial_pair_fmt" = "Ücretsiz %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "HAZIR";
+ "reel.badge.new" = "YENİ";
+ "savemgr.ingame.err_folder_unsupported" = "Bu klasörde desteklenmeyen dosyalar var.";
++"import.zip.check_password" = "Parolayı ve ZIP dosyasını kontrol edin.";
+--- a/pkg/apple/iOS/uk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/uk.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Зберегти в новий слот";
+ "comp.row.load_slot" = "Завантажити поточний слот";
+ "comp.row.select_slot" = "Вибрати слот збереження";
++"undo.action" = "Скасувати";
++"undo.done" = "Стан відновлено ✓";
+ "comp.row.undo_load" = "Скасувати завантаження";
+ "comp.row.undo_save" = "Скасувати перезапис";
+ "comp.row.auto_save" = "Автозбереження при виході";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Безкоштовна версія підтримує до %lu ручних збережень на гру. Оновіть до CartDeck Pro для безліміту.";
+ "rewind.trial.rem_fmt" = "Безкоштовних перемотувань сьогодні: %ld/3";
+-"rewind.trial.done" = "Денний ліміт перемотувань вичерпано · Безліміт із Pro";
++"rewind.trial.done" = "Денний ліміт перемотувань вичерпано";
+ "translate.trial.rem_fmt" = "Безкоштовних перекладів сьогодні: %ld/3";
+-"translate.trial.done" = "Денний ліміт перекладів вичерпано · Безліміт із Pro";
++"translate.trial.done" = "Денний ліміт перекладів вичерпано";
+ "translate.hint.foreign_pro" = "Іноземна гра · Переклад екрана доступний у Паузі або Параметрах";
+ "translate.hint.foreign_free" = "Іноземна гра · Спробуйте офлайн-переклад екрана (3/день) у Параметрах";
+ "gamepage.trial_pair_fmt" = "Безк. %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "ГОТОВО";
+ "reel.badge.new" = "НОВА";
+ "savemgr.ingame.err_folder_unsupported" = "У цій папці є непідтримувані файли.";
++"import.zip.check_password" = "Перевірте пароль і ZIP-файл.";
+--- a/pkg/apple/iOS/vi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/vi.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "Lưu vào ô mới";
+ "comp.row.load_slot" = "Tải ô hiện tại";
+ "comp.row.select_slot" = "Chọn ô lưu";
++"undo.action" = "Hoàn tác";
++"undo.done" = "Đã khôi phục ✓";
+ "comp.row.undo_load" = "Hoàn tác tải";
+ "comp.row.undo_save" = "Hoàn tác ghi đè";
+ "comp.row.auto_save" = "Tự động lưu khi thoát";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "Bản miễn phí hỗ trợ tối đa %lu bản lưu thủ công mỗi game. Nâng cấp CartDeck Pro để lưu không giới hạn.";
+ "rewind.trial.rem_fmt" = "Lượt tua lại miễn phí hôm nay: %ld/3";
+-"rewind.trial.done" = "Hết lượt tua lại miễn phí hôm nay · Không giới hạn với Pro";
++"rewind.trial.done" = "Hết lượt tua lại miễn phí hôm nay";
+ "translate.trial.rem_fmt" = "Lượt dịch miễn phí hôm nay: %ld/3";
+-"translate.trial.done" = "Hết lượt dịch miễn phí hôm nay · Không giới hạn với Pro";
++"translate.trial.done" = "Hết lượt dịch miễn phí hôm nay";
+ "translate.hint.foreign_pro" = "Game ngoại ngữ · Thử Dịch màn hình bất cứ lúc nào từ Tạm dừng hoặc Cài đặt";
+ "translate.hint.foreign_free" = "Game ngoại ngữ · Thử Dịch màn hình ngoại tuyến miễn phí (3 lượt/ngày) trong Cài đặt";
+ "gamepage.trial_pair_fmt" = "Miễn phí %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "SẴN SÀNG";
+ "reel.badge.new" = "MỚI";
+ "savemgr.ingame.err_folder_unsupported" = "Thư mục này chứa tệp không được hỗ trợ.";
++"import.zip.check_password" = "Kiểm tra mật khẩu và tệp ZIP.";
+--- a/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "保存到新槽位";
+ "comp.row.load_slot" = "读取当前槽位";
+ "comp.row.select_slot" = "选择存档槽位";
++"undo.action" = "撤销";
++"undo.done" = "已恢复 ✓";
+ "comp.row.undo_load" = "撤销读档";
+ "comp.row.undo_save" = "撤销存档覆盖";
+ "comp.row.auto_save" = "退出时自动存档";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "免费版每款游戏最多支持 %lu 个手动存档。升级 CartDeck Pro 解锁无限存档。";
+ "rewind.trial.rem_fmt" = "今日剩余免费倒带：%ld/3";
+-"rewind.trial.done" = "今日免费倒带已用完 · 升级 Pro 无限使用";
++"rewind.trial.done" = "今日免费倒带已用完";
+ "translate.trial.rem_fmt" = "今日剩余免费翻译：%ld/3";
+-"translate.trial.done" = "今日免费翻译已用完 · 升级 Pro 无限使用";
++"translate.trial.done" = "今日免费翻译已用完";
+ "translate.hint.foreign_pro" = "外语游戏 · 可随时从暂停菜单或设置使用屏幕翻译";
+ "translate.hint.foreign_free" = "外语游戏 · 可在设置中免费试用离线屏幕翻译（每日 3 次）";
+ "gamepage.trial_pair_fmt" = "免费 %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "就绪";
+ "reel.badge.new" = "新游戏";
+ "savemgr.ingame.err_folder_unsupported" = "此文件夹中有不支持的文件。";
++"import.zip.check_password" = "请检查密码和 ZIP 文件。";
+--- a/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
+@@ -1312,6 +1312,8 @@
+ "comp.row.save_new" = "儲存至新欄位";
+ "comp.row.load_slot" = "讀取目前欄位";
+ "comp.row.select_slot" = "選擇存檔欄位";
++"undo.action" = "復原";
++"undo.done" = "已復原 ✓";
+ "comp.row.undo_load" = "還原讀取";
+ "comp.row.undo_save" = "還原存檔覆寫";
+ "comp.row.auto_save" = "離開時自動存檔";
+@@ -2688,9 +2690,9 @@
+ /* Phase 1 Pro Gates, Daily Free Trials & Foreign ROM Discovery */
+ "saveent.err.manual_pro_fmt" = "免費版每款遊戲最多支援 %lu 個手動存檔。升級 CartDeck Pro 即可享有無限存檔。";
+ "rewind.trial.rem_fmt" = "今日剩餘免費倒轉：%ld/3";
+-"rewind.trial.done" = "今日免費倒轉已用完 · 升級 Pro 無限使用";
++"rewind.trial.done" = "今日免費倒轉已用完";
+ "translate.trial.rem_fmt" = "今日剩餘免費翻譯：%ld/3";
+-"translate.trial.done" = "今日免費翻譯已用完 · 升級 Pro 無限使用";
++"translate.trial.done" = "今日免費翻譯已用完";
+ "translate.hint.foreign_pro" = "外文遊戲 · 隨時從暫停選單或設定使用「螢幕翻譯」";
+ "translate.hint.foreign_free" = "外文遊戲 · 可於設定免費試用離線「螢幕翻譯」（每日 3 次）";
+ "gamepage.trial_pair_fmt" = "免費 %1$d/3 · %2$@";
+@@ -3044,3 +3046,4 @@
+ "deck.status.ready" = "就緒";
+ "reel.badge.new" = "新遊戲";
+ "savemgr.ingame.err_folder_unsupported" = "此檔案夾內有不支援的檔案。";
++"import.zip.check_password" = "請檢查密碼和 ZIP 檔案。";
+--- a/retroarch.c
++++ b/retroarch.c
+@@ -4396,6 +4396,9 @@
+       case CMD_EVENT_RESET:
+          {
+             const char *_msg = msg_hash_to_str(MSG_RESET);
++#ifdef HAVE_THREE_DS_NATIVE_UI
++            content_forget_load_undo();
++#endif
+ #ifdef HAVE_COMMAND
+             /* steps queued for the game before the reset, however it
+              * came - hotkey, menu, command - would play on from it */
+--- a/runloop.c
++++ b/runloop.c
+@@ -5908,6 +5908,12 @@
+       return false;
+ #endif
+ 
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   /* The normal exit path drains fast-forward. Entering and changing
++    * ratios also need a boundary, but reapplying a setting does not. */
++   if (enable_fast && (!was_fast || cart_fastforward_ratio != fast))
++      audio_driver_jump_fade_end(audio_driver_jump_fade_begin());
++#endif
+    runloop_set_cart_speed_ratio(enable_fast ? fast : 0.0f,
+          enable_slow ? slow : 1.0f);
+    if (enable_slow)
+@@ -9334,10 +9340,20 @@
+ 
+          if (rewind_pressed != old_rewind_pressed)
+          {
++#ifdef HAVE_THREE_DS_NATIVE_UI
++            bool ramped = audio_driver_jump_fade_begin();
++            if ((settings->bools.audio_rewind_mute && rewind_pressed) ||
++                (settings->bools.audio_fastforward_mute && (runloop_st->flags & RUNLOOP_FLAG_FASTMOTION)))
++               AUDIO_FLAGS_SET(audio_st, AUDIO_FLAG_MUTED);
++            else
++               AUDIO_FLAGS_CLEAR(audio_st, AUDIO_FLAG_MUTED);
++            audio_driver_jump_fade_end(ramped);
++#else
+             if (settings->bools.audio_rewind_mute && rewind_pressed)
+                AUDIO_FLAGS_SET(audio_st, AUDIO_FLAG_MUTED);
+             else
+                AUDIO_FLAGS_CLEAR(audio_st, AUDIO_FLAG_MUTED);
++#endif
+          }
+ 
+          old_rewind_pressed = rewind_pressed;
+--- a/samples/tasks/save_state/save_state_io_test.c
++++ b/samples/tasks/save_state/save_state_io_test.c
+@@ -283,6 +283,7 @@
+    return true;
+ }
+ 
++static int reject_next_restore;
+ bool core_unserialize(retro_ctx_serialize_info_t *info)
+ {
+    const uint8_t   *src;
+@@ -311,6 +312,12 @@
+ 
+    if (info->size != core_len)
+       return false;
++   if (reject_next_restore)
++   {
++      reject_next_restore = 0;
++      memset(core_mem, 0x6b, core_len);
++      return false;
++   }
+    memcpy(core_mem, src, core_len);
+    return true;
+ }
+@@ -512,6 +519,38 @@
+    pump(1000);
+ 
+    okf(memcmp(expect, core_mem, sz) == 0, label);
++   {
++      uint64_t ticket = content_load_undo_ticket();
++      okf(ticket && !content_undo_load_once(ticket + 1), "reject stale undo ticket");
++      okf(content_undo_load_once(ticket), "one-shot undo after disk load");
++      memset(expect, 0xA5, sz);
++      okf(memcmp(expect, core_mem, sz) == 0, "undo restores all pre-load bytes");
++      okf(!content_undo_load_once(ticket) && content_undo_load_buf_is_empty(), "no redo");
++      content_load_state(path, false, false);
++      pump(1000);
++      okf(content_load_undo_ticket() && content_load_undo_ticket() != ticket, "fresh load ticket");
++      content_forget_load_undo();
++      okf(!content_load_undo_ticket(), "reset expires undo");
++      content_load_state(path, false, false);
++      pump(1000);
++      ticket = content_load_undo_ticket();
++      memset(core_mem, 0xA5, sz);
++      reject_next_restore = 1;
++      okf(ticket && !content_undo_load_once(ticket), "core rejected undo");
++      okf(memcmp(expect, core_mem, sz) == 0, "partial restore rolled back");
++      content_load_state(path, false, false);
++      pump(1000);
++      ticket = content_load_undo_ticket();
++      core_ser_fails = 1;
++      content_load_state(path, false, false);
++      pump(1000);
++      core_ser_fails = 0;
++      okf(ticket && !content_load_undo_ticket() && !content_undo_load_once(ticket),
++            "failed capture never exposes an older undo");
++      content_load_state(path, false, true);
++      pump(1000);
++      okf(!content_load_undo_ticket(), "no undo offered for automatic launch");
++   }
+ 
+    free(expect);
+    filestream_delete(path);
+--- a/tasks/task_save.c
++++ b/tasks/task_save.c
+@@ -187,6 +187,19 @@
+ /* Holds the data from before a load_state() operation
+  * Can be restored with undo_load_state(). */
+ static struct save_state_buf undo_load_buf;
++static uint64_t load_undo_sequence;
++static uint64_t load_undo_ticket;
++
++uint64_t content_load_undo_ticket(void)
++{
++   return load_undo_ticket;
++}
++
++void content_forget_load_undo(void)
++{
++   load_undo_ticket = 0;
++   undo_load_buf.size = 0;
++}
+ 
+ /* The allocation undo_load_buf handed back last time it was replaced,
+  * kept rather than freed.  Retaking the undo snapshot is the hottest
+@@ -292,7 +305,7 @@
+  *
+  * Returns: true if successful, false otherwise.
+  **/
+-bool content_undo_load_state(void)
++static bool content_undo_load_impl(bool once)
+ {
+    unsigned i;
+    bool ret                  = false;
+@@ -305,15 +318,9 @@
+    struct sram_block *blocks = NULL;
+    struct string_list *savefile_list = (struct string_list*)savefile_ptr_get();
+ 
+-   /* The undo buffer holds a state this core produced during this
+-    * session - its existence outranks (possibly stale) metadata. */
+-   if (   !core_info_current_supports_savestate()
+-       && !undo_load_buf.data)
+-   {
+-      RARCH_LOG("[State] %s\n",
+-            msg_hash_to_str(MSG_CORE_DOES_NOT_SUPPORT_SAVESTATES));
+-      return false;
+-   }
++   if (content_undo_load_buf_is_empty())
++      return false;
++   load_undo_ticket = 0;
+ 
+    RARCH_LOG("[State] %s \"%s\", %u %s.\n",
+          msg_hash_to_str(MSG_LOADING_STATE),
+@@ -394,7 +401,10 @@
+    what we're undoing */
+    captured               = content_save_state("RAM", false);
+ 
+-   ret = content_deserialize_state(restore_data, restore_size);
++   if (!once || captured)
++      ret = content_deserialize_state(restore_data, restore_size);
++   if (once && captured && !ret)
++      content_deserialize_state(undo_load_buf.data, undo_load_buf.size);
+ 
+    audio_driver_jump_fade_end(ramped);
+ 
+@@ -456,6 +466,22 @@
+    }
+ 
+    return true;
++}
++
++bool content_undo_load_state(void)
++{
++   return content_undo_load_impl(false);
++}
++
++bool content_undo_load_once(uint64_t ticket)
++{
++   bool ok;
++   if (!ticket || ticket != load_undo_ticket || save_state_disable_undo
++         || content_load_state_in_progress(NULL) || content_save_state_in_progress(NULL))
++      return false;
++   ok = content_undo_load_impl(true);
++   content_forget_load_undo();
++   return ok;
+ }
+ 
+ static void undo_save_state_cb(retro_task_t *task,
+@@ -1620,6 +1646,9 @@
+    struct sram_block *blocks   = NULL;
+    struct string_list *savefile_list = (struct string_list*)savefile_ptr_get();
+ 
++   if (!(load_data->flags & SAVE_TASK_FLAG_LOAD_TO_BACKUP_BUFF))
++      load_undo_ticket = 0;
++
+    /* The state is applied below; the load is no longer pending
+     * whichever way this callback exits. */
+    if (load_state_tasks_pending)
+@@ -1731,7 +1760,13 @@
+       if (take_result)
+          take_result();
+ #endif
++#ifdef HAVE_THREE_DS_NATIVE_UI
++      if (captured && user_data && load_data->done_cb)
++         cocoa_threeds_prepare_load_undo(user_data);
++#endif
+       ret = content_deserialize_state(buf, _len);
++      if (ret && captured && !(load_data->flags & SAVE_TASK_FLAG_AUTOLOAD))
++         load_undo_ticket = ++load_undo_sequence;
+ #if defined(HAVE_THREE_DS_NATIVE_UI) && defined(HAVE_DYNAMIC)
+       if (!ret && take_result)
+       {
+@@ -2349,6 +2384,7 @@
+          undo_load_spare.capacity = outgoing_cap;
+       }
+ 
++      load_undo_ticket = 0;
+       undo_load_buf.size = _len;
+       strlcpy(undo_load_buf.path, path, sizeof(undo_load_buf.path));
+       return true;
+@@ -2617,6 +2653,7 @@
+ 
+ void content_reset_savestate_backups(void)
+ {
++   load_undo_ticket = 0;
+    state_tasks_discard_held();
+ 
+    if (undo_save_buf.data)
+@@ -2828,6 +2865,7 @@
+ 
+ void set_save_state_disable_undo(bool disable)
+ {
++   if (disable) content_forget_load_undo();
+    save_state_disable_undo = disable;
+ }
+ 
+--- a/ui/drivers/cocoa/three_ds_companion.m
++++ b/ui/drivers/cocoa/three_ds_companion.m
+@@ -1537,6 +1537,7 @@
+ {
+    dispatch_async(dispatch_get_main_queue(), ^{
+       ra_threeds_content_generation++;
++      ra_undo_clear();
+       ra_cart_starting_orientation = -1;
+       BOOL loaded = ra_threeds_game_loaded();
+       NSString *failedPath = (!success || !loaded) ? RARCH_AUTORELEASE_R([ra_threeds_pending_cartridge copy]) : nil;
+@@ -1701,6 +1702,113 @@
+ static NSUInteger ra_threeds_notice_generation;
+ static CGRect ra_threeds_notice_screen;
+ static NSTimeInterval ra_threeds_pending_notice_duration;
++
++@interface RAUndoPill : UIButton
++@property(nonatomic) uint64_t ticket;
++@property(nonatomic) CGFloat available;
++@property(nonatomic, strong) UIView *timerLine;
++@end
++
++static RAUndoPill *ra_undo_pill;
++static BOOL ra_undo_wait_for_screen;
++
++static void ra_undo_hide(void)
++{
++   ra_undo_wait_for_screen = NO;
++   [ra_undo_pill removeFromSuperview];
++   ra_undo_pill = nil;
++}
++
++@implementation RAUndoPill
++- (void)dismissPill
++{
++   if (self != ra_undo_pill) return;
++   self.userInteractionEnabled = NO;
++   [UIView animateWithDuration:UIAccessibilityIsReduceMotionEnabled() ? 0 : 0.16
++      animations:^{ self.alpha = 0; }
++      completion:^(BOOL finished) { if (self == ra_undo_pill) ra_undo_hide(); }];
++}
++- (void)restoreTapped
++{
++   if (self == ra_undo_pill) ra_undo_restore(self.ticket);
++}
++- (void)placeInScreen:(CGRect)screen
++{
++   CGFloat width = MAX(1, screen.size.width - 16);
++   if (self.available != width)
++   {
++      self.available = width;
++      UIFont *font = [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold];
++      UIColor *mint = [UIColor colorWithRed:0.44 green:0.96 blue:0.83 alpha:1];
++      NSString *loaded = CDLoc(@"comp.hud.loaded", @"Loaded ✓");
++      NSString *undo = CDLoc(@"undo.action", @"Undo");
++      NSMutableAttributedString *s = [[NSMutableAttributedString alloc] initWithString:
++         [loaded stringByAppendingString:@"   ·   "] attributes:@{NSFontAttributeName:font, NSForegroundColorAttributeName:UIColor.whiteColor}];
++      NSAttributedString *action = [[NSAttributedString alloc] initWithString:undo
++         attributes:@{NSFontAttributeName:font, NSForegroundColorAttributeName:mint}];
++      [s appendAttributedString:action];
++      NSAttributedString *title = s.size.width + 26 <= width ? s : action;
++      [self setAttributedTitle:title forState:UIControlStateNormal];
++      self.bounds = CGRectMake(0, 0, MIN(width, ceil(title.size.width) + 26), 32);
++      self.timerLine.bounds = CGRectMake(0, 0, self.bounds.size.width, 1.5);
++      self.timerLine.center = CGPointMake(self.bounds.size.width / 2, 31);
++   }
++   self.center = CGPointMake(CGRectGetMaxX(screen) - 8 - self.bounds.size.width / 2, CGRectGetMinY(screen) + 24);
++}
++- (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent *)event
++{
++   return CGRectContainsPoint(CGRectInset(self.bounds, 0, -6), p);
++}
++@end
++
++static void ra_undo_present(void)
++{
++   if (!ra_undo_available())
++   {
++      ra_undo_clear();
++      return;
++   }
++   if (CGRectIsEmpty(ra_threeds_notice_screen) || [CocoaView get].presentedViewController || ra_threeds_boot_view)
++   {
++      ra_undo_wait_for_screen = YES;
++      return;
++   }
++   ra_undo_wait_for_screen = NO;
++   RAUndoPill *pill = [[RAUndoPill alloc] initWithFrame:CGRectZero];
++   ra_undo_pill = pill;
++   pill.ticket = ra_undo_ticket;
++   pill.titleLabel.adjustsFontSizeToFitWidth = YES;
++   pill.accessibilityLabel = CDLoc(@"comp.row.undo_load", @"Undo Load");
++   pill.backgroundColor = ra_threeds_notice_badge.backgroundColor;
++   pill.layer.cornerRadius = 16;
++   pill.layer.cornerCurve = kCACornerCurveContinuous;
++   pill.layer.borderColor = ra_threeds_notice_badge.layer.borderColor;
++   pill.layer.borderWidth = 0.75;
++   pill.clipsToBounds = YES;
++   [pill addTarget:pill action:@selector(restoreTapped) forControlEvents:UIControlEventTouchUpInside];
++   UISwipeGestureRecognizer *swipe = [[UISwipeGestureRecognizer alloc] initWithTarget:pill action:@selector(dismissPill)];
++   swipe.direction = UISwipeGestureRecognizerDirectionUp;
++   [pill addGestureRecognizer:swipe];
++   pill.timerLine = [[UIView alloc] init];
++   pill.timerLine.userInteractionEnabled = NO;
++   pill.timerLine.backgroundColor = [UIColor colorWithRed:0.44 green:0.96 blue:0.83 alpha:0.85];
++   [pill addSubview:pill.timerLine];
++   [pill placeInScreen:ra_threeds_notice_screen];
++   ra_threeds_notice_badge.hidden = YES;
++   ra_tv_flash_notice([NSString stringWithFormat:@"%@  ›  %@", CDLoc(@"savehist.title", @"Saves"),
++      CDLoc(@"comp.row.undo_load", @"Undo Load")], 5);
++   [ra_threeds_notice_badge.superview addSubview:pill];
++   NSTimeInterval duration = UIAccessibilityIsVoiceOverRunning() ? 9 : 5;
++   if (!UIAccessibilityIsReduceMotionEnabled())
++      [UIView animateWithDuration:duration delay:0 options:UIViewAnimationOptionCurveLinear | UIViewAnimationOptionAllowUserInteraction
++         animations:^{ pill.timerLine.transform = CGAffineTransformMakeScale(0.001, 1); } completion:nil];
++   if (UIAccessibilityIsVoiceOverRunning())
++      UIAccessibilityPostNotification(UIAccessibilityAnnouncementNotification, pill.accessibilityLabel);
++   __weak RAUndoPill *weak = pill;
++   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(duration * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
++      [weak dismissPill];
++   });
++}
+ 
+ static BOOL ra_threeds_path_is_builtin_skin(const char *path)
+ {
+@@ -3250,6 +3358,28 @@
+       RARCH_RELEASE(ra_threeds_pending_notice);
+       ra_threeds_pending_notice = nil;
+    }
++   if (ra_undo_ticket && ra_undo_ticket != content_load_undo_ticket())
++      ra_undo_clear();
++   if (ra_undo_wait_for_screen && showNotice && !CGRectIsEmpty(ra_threeds_notice_screen))
++      ra_undo_present();
++   if (ra_undo_pill)
++   {
++      if (!showNotice || ra_undo_pill.ticket != content_load_undo_ticket())
++         ra_undo_hide();
++      else
++      {
++         [ra_undo_pill placeInScreen:ra_threeds_notice_screen];
++         CGRect next = ra_undo_pill.frame;
++         if (!noticeBadge.hidden)
++         {
++            noticeBadge.frame = CGRectOffset(noticeBadge.frame, 0, 38);
++            next = noticeBadge.frame;
++         }
++         if (!speedBadge.hidden)
++            speedBadge.frame = CGRectMake(speedBadge.frame.origin.x, CGRectGetMaxY(next) + 6,
++               speedBadge.frame.size.width, speedBadge.frame.size.height);
++      }
++   }
+    static BOOL veilShown = NO;
+    if (paused != veilShown || (paused && (veil.hidden || veil.alpha < 0.99)))
+    {
+@@ -4395,6 +4525,12 @@
+       if (!dockOverlay.hidden) [view.view bringSubviewToFront:dockOverlay];
+    };
+ 
++   for (NSString *event in @[NSCalendarDayChangedNotification, UIApplicationDidBecomeActiveNotification,
++                            UIApplicationSignificantTimeChangeNotification, @"CartDeckMemberChanged"])
++      [[NSNotificationCenter defaultCenter] addObserverForName:event object:nil
++         queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
++            ra_refresh_trial_buttons();
++         }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:@"CartDeckHudButtonsDidChange"
+       object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
+          (void)note;
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -11652,7 +11652,7 @@
+    rd_haptic(UIImpactFeedbackStyleMedium);
+    if (!rd_is_member() && ra_daily_trial_remaining(ra_translate_trial_used_key) <= 0)
+    {
+-      ra_open_pro_sheet_reason(self, @"translate");
++      [self showToast:ra_translate_limit_message()];
+       return;
+    }
+    UIImage *liveImg = self.liveShot.length ? [UIImage imageWithContentsOfFile:self.liveShot] : nil;
+--- a/ui/drivers/cocoa/three_ds_home.m
++++ b/ui/drivers/cocoa/three_ds_home.m
+@@ -405,7 +405,7 @@
+       if (firstFrame == UINT64_MAX) firstFrame = frames;
+       if (frames - firstFrame < 30) return;
+       [timer invalidate];
+-      if (entry) ra_entries_load(entry);
++      if (entry) ra_entries_load_impl(entry, nil, NO);
+       else
+       {
+          configuration_set_int(settings, settings->ints.state_slot, (int)slot);
+--- a/ui/drivers/cocoa/three_ds_native.h
++++ b/ui/drivers/cocoa/three_ds_native.h
+@@ -20,6 +20,7 @@
+ bool cocoa_threeds_game_notice_duration(const char *msg, double duration);
+ void cocoa_threeds_engine_notice(const char *msg);
+ void cocoa_threeds_clear_pending_notice(void);
++void cocoa_threeds_prepare_load_undo(void *context);
+ void cocoa_threeds_state_notice(bool save, bool success);
+ void cocoa_threeds_auto_save_notice(bool success);
+ void cocoa_threeds_save_slots_refresh(void);
+@@ -78,6 +79,7 @@
+ #define RA_UTIL_HIDE_REWIND       (1u << 4)
+ #define RA_UTIL_HIDE_TRANSLATE    (1u << 5)
+ uint32_t cocoa_threeds_util_buttons_hidden_mask(void);
++uint32_t cocoa_threeds_trial_dim_mask(void);
+ void cocoa_threeds_set_util_button_hidden(uint32_t flag, bool hidden);
+ 
+ /* Membership & Daily Trial status (for HUD & pause chips; -1 = unlimited Pro) */
+--- a/ui/drivers/cocoa/three_ds_rar_import.m
++++ b/ui/drivers/cocoa/three_ds_rar_import.m
+@@ -51,11 +51,11 @@
+ {
+    if (!code && reader && archive_read_has_encrypted_entries(reader) > 0) code = 2;
+    if (code == 2) return ra_rar_error(2, CDLoc(@"import.rar.encrypted", @"Password-protected RAR archives cannot be opened. Extract it first and import the game file."));
+-   if (code == 3) return ra_rar_error(3, CDLoc(@"import.rar.multipart", @"Multi-part RAR archives cannot be opened. Extract all parts first or repackage as a single ZIP."));
++   if (code == 3) return ra_rar_error(3, CDLoc(@"import.err.7z_split_all", @"Select all split archive parts together."));
+    const char *detail = reader ? archive_error_string(reader) : NULL;
+    if (detail && strstr(detail, "solid archive support unavailable"))
+       return ra_rar_error(4, CDLoc(@"import.rar.solid_rar4", @"Solid RAR4 archives cannot be opened. Extract the files or repackage as a ZIP."));
+-   if (code == 5 || (detail && strstr(detail, "Prefix found")))
++   if (code == 5 || (detail && (strstr(detail, "Prefix found") || strstr(detail, "VM program filter") || strstr(detail, "Parsing filters"))))
+       return ra_rar_error(5, CDLoc(@"import.rar.unsupported_method", @"This RAR compression method is not supported. Extract the game files first and import them."));
+    return ra_rar_error(1, CDLoc(@"import.rar.unreadable", @"Could not read the RAR archive. Check if the file is damaged or exceeds the import limit."));
+ }
+@@ -71,16 +71,92 @@
+       file[2] == 0x74 && file[24] < 29 && file[25] >= 0x31 && file[25] <= 0x35;
+ }
+ 
+-static BOOL ra_rar_walk(int fd, uint64_t limit, ra_rar_visit visit, NSError **error)
+-{
++static BOOL ra_library_archive(NSString *ext)
++{
++   return [@[@"rar", @"lha", @"lzh", @"cab", @"tar", @"tgz", @"tbz", @"tbz2", @"gz", @"bz2", @"zipx"] containsObject:ext];
++}
++
++static NSError *ra_archive_invalid(void)
++{
++   return ra_import_error(2, CDLoc(@"import.err.verify_failed", @"Could not verify the game file. Please select it again."));
++}
++
++/* Keep the directory in the key. Files with the same name from different
++ * locations must never be assembled into a single game. */
++static NSString *ra_rar_volume_key(NSURL *url, NSUInteger *index)
++{
++   NSString *ext = url.pathExtension.lowercaseString;
++   NSString *stem = url.path.stringByStandardizingPath.stringByDeletingPathExtension;
++   NSString *tag = stem.pathExtension.lowercaseString;
++   BOOL rar = [ext isEqual:@"rar"];
++   BOOL part = rar && [tag hasPrefix:@"part"] && tag.length > 4 && tag.length <= 9;
++   if (rar && !part)
++   {
++      *index = 1;
++      return [@"classic:" stringByAppendingString:stem];
++   }
++   if (!part && (ext.length != 3 || ![ext hasPrefix:@"r"])) return nil;
++   NSString *digits = part ? [tag substringFromIndex:4] : [ext substringFromIndex:1];
++   NSUInteger n = 0;
++   for (NSUInteger i = 0; i < digits.length; ++i)
++   {
++      unichar digit = [digits characterAtIndex:i];
++      if (digit < '0' || digit > '9') return nil;
++      n = n * 10 + digit - '0';
++   }
++   *index = part ? n : n + 2;
++   return part ? [@"part:" stringByAppendingString:stem.stringByDeletingPathExtension]
++               : [@"classic:" stringByAppendingString:stem];
++}
++
++static NSArray<NSURL *> *ra_rar_ordered_parts(NSArray<NSURL *> *urls)
++{
++   if (urls.count < 2 || urls.count > 256) return nil;
++   NSMutableDictionary *map = [NSMutableDictionary dictionary];
++   NSString *key = nil;
++   for (NSURL *url in urls)
++   {
++      NSUInteger number = 0;
++      NSString *group = ra_rar_volume_key(url, &number);
++      if (!key) key = group;
++      if (![key isEqual:group] || !number || number > urls.count || map[@(number)]) return nil;
++      map[@(number)] = url;
++   }
++   NSMutableArray *ordered = [NSMutableArray array];
++   for (NSUInteger n = 1; n <= urls.count; n++) [ordered addObject:map[@(n)]];
++   return ordered;
++}
++
++static BOOL ra_open_rar_volumes(struct archive *reader, NSArray<NSURL *> *volumes, uint64_t limit)
++{
++   const char *paths[257] = {0};
++   if (volumes.count < 2 || volumes.count > 256) return NO;
++   for (NSUInteger i = 0; i < volumes.count; ++i)
++   {
++      NSURL *file = volumes[i];
++      paths[i] = file.fileSystemRepresentation;
++      struct stat st;
++      if (!paths[i] || lstat(paths[i], &st) || !S_ISREG(st.st_mode) || st.st_size <= 0 ||
++          (uint64_t)st.st_size > limit) return NO;
++      limit -= (uint64_t)st.st_size;
++   }
++   return archive_read_open_filenames(reader, paths, 65536) == ARCHIVE_OK;
++}
++
++static BOOL ra_archive_walk(int fd, uint64_t limit, NSString *ext, NSString *password, NSArray<NSURL *> *volumes,
++                            ra_rar_visit visit, NSError **error)
++{
++   BOOL rar = [ext isEqual:@"rar"];
++   BOOL zip = [ext isEqual:@"zip"] || [ext isEqual:@"zipx"];
+    struct stat info;
+    if (fd < 0 || fstat(fd, &info) || !S_ISREG(info.st_mode) || info.st_size <= 0 ||
+-       (uint64_t)info.st_size > limit)
+-   {
+-      *error = ra_rar_failure(NULL, 0);
++       (uint64_t)info.st_size > limit || (zip && !ra_import_zip_bounded(fd, info.st_size)))
++   {
++      *error = rar ? ra_rar_failure(NULL, 0) : ra_archive_invalid();
+       return NO;
+    }
+-   NSInteger restriction = ra_rar_restricted_header(fd);
++   NSInteger restriction = rar ? ra_rar_restricted_header(fd) : 0;
++   if (volumes.count && restriction != 2) restriction = restriction == 3 ? 0 : 3;
+    if (restriction)
+    {
+       *error = ra_rar_failure(NULL, restriction);
+@@ -90,20 +166,36 @@
+    locale_t utf8 = newlocale(LC_CTYPE_MASK, "en_US.UTF-8", NULL);
+    locale_t previous = utf8 ? uselocale(utf8) : NULL;
+    struct archive *reader = archive_read_new();
+-   BOOL ok = reader && lseek(fd, 0, SEEK_SET) == 0 &&
+-      archive_read_support_filter_none(reader) == ARCHIVE_OK &&
+-      archive_read_support_format_rar(reader) == ARCHIVE_OK &&
+-      archive_read_support_format_rar5(reader) == ARCHIVE_OK &&
+-      archive_read_open_fd(reader, fd, 64 * 1024) == ARCHIVE_OK;
++   BOOL ok = reader && lseek(fd, 0, SEEK_SET) == 0;
++   if (ok && rar)
++      ok = archive_read_support_format_rar(reader) == ARCHIVE_OK &&
++           archive_read_support_format_rar5(reader) == ARCHIVE_OK;
++   else if (ok && zip)
++      ok = archive_read_support_format_zip_seekable(reader) == ARCHIVE_OK &&
++           (!password.length || archive_read_add_passphrase(reader, password.UTF8String) == ARCHIVE_OK);
++   else if (ok && [ext isEqual:@"cab"])
++      ok = archive_read_support_format_cab(reader) == ARCHIVE_OK;
++   else if (ok && ([ext isEqual:@"lha"] || [ext isEqual:@"lzh"]))
++      ok = archive_read_support_format_lha(reader) == ARCHIVE_OK;
++   else if (ok)
++   {
++      ok = archive_read_support_format_tar(reader) == ARCHIVE_OK;
++      if (ok && [@[@"tgz", @"gz"] containsObject:ext])
++         ok = archive_read_support_filter_gzip(reader) == ARCHIVE_OK;
++      if (ok && [@[@"tbz2", @"tbz", @"bz2"] containsObject:ext])
++         ok = archive_read_support_filter_bzip2(reader) == ARCHIVE_OK;
++   }
++   ok = ok && (volumes.count ? (rar && ra_open_rar_volumes(reader, volumes, limit))
++                             : archive_read_open_fd(reader, fd, 64 * 1024) == ARCHIVE_OK);
+    struct archive_entry *entry;
+    int status = ARCHIVE_FATAL;
+    NSUInteger index = 0;
+    while (ok && (status = archive_read_next_header(reader, &entry)) != ARCHIVE_EOF)
+    {
+-      if (archive_read_has_encrypted_entries(reader) > 0 ||
+-          ((status == ARCHIVE_OK || status == ARCHIVE_WARN) && archive_entry_is_encrypted(entry)))
++      if (!(zip && password.length) && (archive_read_has_encrypted_entries(reader) > 0 ||
++          ((status == ARCHIVE_OK || status == ARCHIVE_WARN) && archive_entry_is_encrypted(entry))))
+       {
+-         *error = ra_rar_failure(reader, 2);
++         *error = zip ? ra_import_error(71, CDLoc(@"sync.field.password", @"Password")) : ra_rar_failure(reader, 2);
+          ok = NO;
+          break;
+       }
+@@ -128,11 +220,16 @@
+       if (ok) ok = archive_read_data_skip(reader) == ARCHIVE_OK;
+       ++index;
+    }
+-   if (!ok && !*error) *error = ra_rar_failure(reader, 0);
++   if (!ok && !*error) *error = rar ? ra_rar_failure(reader, 0) : ra_archive_invalid();
+    if (reader) archive_read_free(reader);
+    if (previous) uselocale(previous);
+    if (utf8) freelocale(utf8);
+    return ok;
++}
++
++static BOOL ra_rar_walk(int fd, uint64_t limit, ra_rar_visit visit, NSError **error)
++{
++   return ra_archive_walk(fd, limit, @"rar", nil, nil, visit, error);
+ }
+ 
+ static BOOL ra_rar_extract(struct archive *reader, int output, uint64_t size)
+--- a/ui/drivers/cocoa/three_ds_rewind.m
++++ b/ui/drivers/cocoa/three_ds_rewind.m
+@@ -193,11 +193,39 @@
+    return MAX(0, ra_daily_trial_limit - ra_daily_trial_used(key));
+ }
+ 
++static uint32_t ra_trial_dim_mask;
++
++uint32_t cocoa_threeds_trial_dim_mask(void)
++{
++   return __atomic_load_n(&ra_trial_dim_mask, __ATOMIC_RELAXED);
++}
++
++static void ra_refresh_trial_buttons(void)
++{
++   uint32_t mask = 0;
++   if (ra_daily_trial_remaining(ra_rewind_trial_used_key) == 0)
++      mask |= RA_UTIL_HIDE_REWIND;
++   if (ra_daily_trial_remaining(ra_translate_trial_used_key) == 0)
++      mask |= RA_UTIL_HIDE_TRANSLATE;
++   __atomic_store_n(&ra_trial_dim_mask, mask, __ATOMIC_RELAXED);
++}
++
++static NSString *ra_rewind_limit_message(void)
++{
++   return CDLoc(@"rewind.trial.done", @"You've used all free rewinds for today.");
++}
++
++static NSString *ra_translate_limit_message(void)
++{
++   return CDLoc(@"translate.trial.done", @"You've used all free translations for today.");
++}
++
+ static NSInteger ra_daily_trial_consume(NSString *key)
+ {
+    if (rd_is_member()) return -1;
+    NSInteger used = ra_daily_trial_used(key) + 1;
+    [[NSUserDefaults standardUserDefaults] setInteger:used forKey:key];
++   ra_refresh_trial_buttons();
+    return MAX(0, ra_daily_trial_limit - used);
+ }
+ 
+@@ -471,6 +499,7 @@
+ 
+ static void ra_rewind_apply(NSString *cartridge)
+ {
++   ra_refresh_trial_buttons();
+    ra_rewind_hud_hold = NO;
+    ra_rewind_burst_frames = 0;
+    ra_rewind_live_reversing = NO;
+@@ -594,7 +623,7 @@
+       return false;
+    if (!rd_is_member() && ra_daily_trial_remaining(ra_rewind_trial_used_key) <= 0)
+    {
+-      ra_open_pro_sheet_reason(nil, @"rewind");
++      cocoa_threeds_game_notice_duration(ra_rewind_limit_message().UTF8String, 2.0);
+       return false;
+    }
+    if (seconds <= 0.1) seconds = 3.0;
+@@ -614,10 +643,11 @@
+    {
+       CFTimeInterval held = ra_rewind_press_started > 0 ? (CACurrentMediaTime() - ra_rewind_press_started) : 1.0;
+       BOOL hadPress = (ra_rewind_press_started > 0);
++      BOOL blocked = ra_rewind_blocked_prev;
+       BOOL shortTap = hadPress && (held < 0.25);
+       ra_rewind_press_started = 0;
+       ra_rewind_blocked_prev = NO;
+-      if (shortTap && ra_rewind_enabled_now && ra_threeds_game_loaded())
++      if (shortTap && !blocked && ra_rewind_enabled_now && ra_threeds_game_loaded())
+       {
+          NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+          if (![ud boolForKey:ra_rewind_tap_tip_key])
+@@ -640,7 +670,7 @@
+             NSInteger rem = ra_daily_trial_consume(ra_rewind_trial_used_key);
+             NSString *msg = rem > 0
+                ? CDLocFmt(@"rewind.trial.rem_fmt", @"Free rewind left today: %ld/3", (long)rem)
+-               : CDLoc(@"rewind.trial.done", @"Daily free rewinds used · Unlimited with Pro");
++               : ra_rewind_limit_message();
+             cocoa_threeds_game_notice_duration(msg.UTF8String, 2.8);
+             ra_rewind_post_state();
+          }
+@@ -667,13 +697,13 @@
+       return true;
+    }
+ 
+-   /* Daily 3/3 free trial exhausted -> open Pro sheet once per button press */
++   /* Notify once per press, including a sustained controller hold. */
+    if (!ra_rewind_blocked_prev)
+    {
+       ra_rewind_blocked_prev = YES;
+       ra_rewind_hud_hold = NO;
+       ra_rewind_burst_frames = 0;
+-      ra_open_pro_sheet_reason(nil, @"rewind");
++      cocoa_threeds_game_notice_duration(ra_rewind_limit_message().UTF8String, 2.0);
+    }
+    return false;
+ }
+--- a/ui/drivers/cocoa/three_ds_rom_import.m
++++ b/ui/drivers/cocoa/three_ds_rom_import.m
+@@ -205,10 +205,10 @@
+      sevenZip = [extension isEqual:@"7z"];
+ #endif
+ #ifdef CARTDECK_RAR_IMPORT
+-     rar = [extension isEqual:@"rar"];
+-#endif
+-     if (sevenZip || split || rar)
+-     {
++     NSUInteger volume = 0;
++     rar = ra_library_archive(extension) || ra_rar_volume_key(url, &volume) != nil;
++#endif
++     void (^extractLibrary)(void) = ^{
+         [hud updateTitle:CDLoc(@"import.hud.unpacking", @"Extracting Archive") message:CDLoc(@"import.hud.unpacking_msg", @"Extracting games and adding to library…")];
+         void (^unpacked)(NSDictionary *, NSError *) = ^(NSDictionary *result, NSError *error) {
+            if (!result)
+@@ -233,8 +233,34 @@
+               complete(result, nil);
+         };
+ #ifdef CARTDECK_RAR_IMPORT
+-        if (rar)
+-           [RAThreeDSROMImporter importRARURL:url completion:unpacked];
++        if (rar && (sources.count > 1 || volume > 1))
++           [RAThreeDSROMImporter importRARParts:sources completion:unpacked];
++        else if (rar || [extension isEqual:@"zip"])
++           [RAThreeDSROMImporter importRARURL:url completion:^(NSDictionary *result, NSError *error) {
++              if (error.code != 71 || ![error.domain isEqual:@"RAThreeDSROMImporter"])
++              {
++                 unpacked(result, error);
++                 return;
++              }
++              UIAlertController *prompt = [UIAlertController alertControllerWithTitle:CDLoc(@"sync.field.password", @"Password")
++                 message:url.lastPathComponent preferredStyle:UIAlertControllerStyleAlert];
++              [prompt addTextFieldWithConfigurationHandler:^(UITextField *field) {
++                 field.secureTextEntry = YES;
++                 field.autocapitalizationType = UITextAutocapitalizationTypeNone;
++                 field.autocorrectionType = UITextAutocorrectionTypeNo;
++              }];
++              [prompt addAction:[UIAlertAction actionWithTitle:CDLoc(@"common.cancel", @"Cancel") style:UIAlertActionStyleCancel
++                 handler:^(UIAlertAction *action) { dismissHUD(YES, finished); }]];
++              UITextField *field = prompt.textFields.firstObject;
++              [prompt addAction:[UIAlertAction actionWithTitle:CDLoc(@"common.ok", @"OK") style:UIAlertActionStyleDefault
++                 handler:^(UIAlertAction *action) {
++                    NSString *password = field.text;
++                    field.text = nil;
++                    if (!password.length) { dismissHUD(YES, finished); return; }
++                    [RAThreeDSROMImporter importArchiveURL:url password:password completion:unpacked];
++                 }]];
++              [view presentViewController:prompt animated:YES completion:nil];
++           }];
+ #endif
+ #ifdef HAVE_7ZIP
+         if (split)
+@@ -242,12 +268,23 @@
+         else if (sevenZip)
+            [RAThreeDSROMImporter import7zURL:url completion:unpacked];
+ #endif
++     };
++     if (sevenZip || split || rar)
++     {
++        extractLibrary();
+         return;
+      }
+ #endif
+      [RAThreeDSROMImporter
+          inspectURL:url
+          completion:^(NSArray *choices, NSError *inspectionError) {
++#ifdef CARTDECK_RAR_IMPORT
++           if ([choices.firstObject[@"libraryArchive"] boolValue])
++           {
++              extractLibrary();
++              return;
++           }
++#endif
+            if (inspectionError)
+            {
+               complete(nil, inspectionError);
+@@ -341,15 +378,23 @@
+ static NSArray<NSMutableArray<NSURL *> *> *ra_threeds_group_import_urls(NSArray<NSURL *> *urls)
+ {
+    NSMutableArray<NSMutableArray<NSURL *> *> *groups = [NSMutableArray array];
+-#ifdef HAVE_7ZIP
++#if defined(HAVE_7ZIP) || defined(CARTDECK_RAR_IMPORT)
+    NSMutableDictionary<NSString *, NSMutableArray<NSURL *> *> *splitGroups = [NSMutableDictionary dictionary];
+ #endif
+    for (NSURL *url in urls)
+    {
++#if defined(HAVE_7ZIP) || defined(CARTDECK_RAR_IMPORT)
++      NSString *key = nil;
++#ifdef CARTDECK_RAR_IMPORT
++      NSUInteger volume = 0;
++      key = ra_rar_volume_key(url, &volume);
++#endif
+ #ifdef HAVE_7ZIP
+       if (ra_import_7z_part_number(url) != NSNotFound)
++         key = ra_import_7z_part_key(url);
++#endif
++      if (key)
+       {
+-         NSString *key = ra_import_7z_part_key(url);
+          NSMutableArray<NSURL *> *group = splitGroups[key];
+          if (!group)
+          {
+--- a/ui/drivers/cocoa/three_ds_rom_library.h
++++ b/ui/drivers/cocoa/three_ds_rom_library.h
+@@ -14,6 +14,8 @@
+ + (void)importSplit7zURLs:(NSArray<NSURL *> *)sources completion:(void (^)(NSDictionary *, NSError *))completion;
+ #endif
+ #ifdef CARTDECK_RAR_IMPORT
+++ (void)importArchiveURL:(NSURL *)source password:(NSString *)password completion:(void (^)(NSDictionary *, NSError *))completion;
+++ (void)importRARParts:(NSArray<NSURL *> *)sources completion:(void (^)(NSDictionary *, NSError *))completion;
+ + (void)importRARURL:(NSURL *)source completion:(void (^)(NSDictionary *, NSError *))completion;
+ #endif
+ @end
+--- a/ui/drivers/cocoa/three_ds_rom_library.m
++++ b/ui/drivers/cocoa/three_ds_rom_library.m
+@@ -88,7 +88,7 @@
+ }
+ 
+ /* Bound the directory allocation before opening an untrusted ZIP. */
+-static BOOL ra_import_zip_bounded(int fd, uint64_t size)
++static BOOL ra_zip_directory(int fd, uint64_t size, BOOL *special)
+ {
+    size_t length = (size_t)MIN(size, (uint64_t)65557);
+    uint8_t *tail = malloc(length);
+@@ -130,10 +130,30 @@
+          }
+          ok = count <= 4096 && directorySize <= 8 * 1024 * 1024
+             && directoryOffset <= limit && directorySize <= limit - directoryOffset;
++         if (ok && special)
++         {
++            uint64_t pos = directoryOffset;
++            for (uint64_t n = 0; n < count; n++)
++            {
++               uint8_t entry[46];
++               if (pos > limit || limit - pos < sizeof(entry) ||
++                   pread(fd, entry, sizeof(entry), pos) != sizeof(entry) ||
++                   ra_import_le32(entry) != 0x02014b50) { ok = NO; break; }
++               unsigned method = entry[10] | entry[11] << 8;
++               if ((entry[8] & 1) || (method != 0 && method != 8)) *special = YES;
++               pos += sizeof(entry) + (entry[28] | entry[29] << 8) +
++                      (entry[30] | entry[31] << 8) + (entry[32] | entry[33] << 8);
++            }
++         }
+          break;
+       }
+    free(tail);
+    return ok;
++}
++
++static BOOL ra_import_zip_bounded(int fd, uint64_t size)
++{
++   return ra_zip_directory(fd, size, NULL);
+ }
+ 
+ static BOOL ra_import_member_safe(NSString *name)
+@@ -191,11 +211,11 @@
+ #ifdef CARTDECK_RAR_IMPORT
+ #include "three_ds_rar_import.m"
+ 
+-static NSArray *ra_import_rar_candidates(int fd, NSError **error)
++static NSArray *ra_archive_candidates(int fd, NSString *ext, NSString *password, NSArray<NSURL *> *volumes, NSError **error)
+ {
+    NSMutableArray *choices = [NSMutableArray array];
+    __block BOOL containsArchive = NO;
+-   BOOL ok = ra_rar_walk(fd, ra_import_limit, ^BOOL(struct archive *reader, NSUInteger index, NSString *name, uint64_t size, NSError **failure) {
++   BOOL ok = ra_archive_walk(fd, ra_import_limit, ext, password, volumes, ^BOOL(struct archive *reader, NSUInteger index, NSString *name, uint64_t size, NSError **failure) {
+       NSString *system = ra_import_archive_system(name, size);
+       NSString *extension = name.pathExtension.lowercaseString;
+       if (!system && [@[@"iso", @"cso"] containsObject:extension] &&
+@@ -207,7 +227,7 @@
+          containsArchive = YES;
+       return YES;
+    }, error);
+-   if (ok && !choices.count)
++   if (ok && !choices.count && [ext isEqual:@"rar"])
+    {
+       if (ra_rar_first_file_uses_old_compression(fd))
+          *error = ra_rar_failure(NULL, 5);
+@@ -752,7 +772,18 @@
+    if ([source.pathExtension.lowercaseString isEqual:@"zip"])
+    {
+       rzip_archive_t *archive = NULL;
++#ifdef CARTDECK_RAR_IMPORT
++      BOOL special = NO;
++      BOOL bounded = ra_zip_directory(fd, info.st_size, &special);
++      if (bounded && special)
++      {
++         close(fd);
++         return @[@{@"libraryArchive":@YES}];
++      }
++      if (bounded &&
++#else
+       if (ra_import_zip_bounded(fd, (uint64_t)info.st_size) &&
++#endif
+           rzip_archive_open(&archive, NULL, (uint64_t)info.st_size, ra_import_zip_read, &fd) == RZIP_OK)
+       {
+          NSDictionary *game = ra_arcade_catalog()[@"games"][source.lastPathComponent.stringByDeletingPathExtension.lowercaseString];
+@@ -786,7 +817,7 @@
+ #ifdef CARTDECK_RAR_IMPORT
+    else if ([source.pathExtension.lowercaseString isEqual:@"rar"])
+    {
+-      choices = ra_import_rar_candidates(fd, error);
++      choices = ra_archive_candidates(fd, @"rar", nil, nil, error);
+       zipError = CDLoc(@"import.err.rar_no_game", @"No supported games found in this RAR archive.");
+    }
+ #endif
+@@ -932,7 +963,7 @@
+       int output = open(stage.fileSystemRepresentation, O_WRONLY | O_CREAT | O_EXCL, 0600);
+       ok = output >= 0 && ra_rar_extract(rar, output, [choice[@"size"] unsignedLongLongValue]);
+       if (output >= 0 && !ok)
+-         *error = ra_rar_failure(rar, 0);
++         *error = [source.pathExtension.lowercaseString isEqual:@"rar"] ? ra_rar_failure(rar, 0) : ra_archive_invalid();
+       if (output >= 0 && close(output)) ok = NO;
+    }
+    else
+@@ -1117,6 +1148,13 @@
+    NSArray *choices = ra_import_inspect(source, error);
+    if (!choices)
+       return nil;
++#ifdef CARTDECK_RAR_IMPORT
++   if ([choices.firstObject[@"libraryArchive"] boolValue])
++   {
++      *error = ra_archive_invalid();
++      return nil;
++   }
++#endif
+    NSMutableArray *matches = [NSMutableArray array];
+    for (NSDictionary *candidate in choices)
+       if ((!system || [candidate[@"system"] isEqual:system]) && (!member || [candidate[@"member"] isEqual:member]))
+@@ -1295,14 +1333,76 @@
+ #endif
+ 
+ #ifdef CARTDECK_RAR_IMPORT
+-static NSDictionary *ra_import_rar_store_all(NSURL *source, NSString *documents, NSError **error)
+-{
++/* Single-stream archives carry no trustworthy output name or size. Never
++ * extract a pathname supplied by the archive. Verify before publishing. */
++static NSDictionary *ra_archive_stream(NSURL *source, NSString *documents, NSError **error)
++{
++   NSString *name = source.lastPathComponent.stringByDeletingPathExtension;
++   BOOL gzip = [source.pathExtension.lowercaseString isEqual:@"gz"];
++   NSFileManager *fm = NSFileManager.defaultManager;
++   NSString *folder = [NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
++   if (!ra_import_member_safe(name) || ![fm createDirectoryAtPath:folder withIntermediateDirectories:NO attributes:nil error:error])
++   {
++      if (!*error) *error = ra_archive_invalid();
++      return nil;
++   }
++   NSURL *file = [NSURL fileURLWithPath:[folder stringByAppendingPathComponent:name]];
+    int fd = open(source.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+-   NSArray *choices = ra_import_rar_candidates(fd, error);
++   int out = open(file.fileSystemRepresentation, O_WRONLY | O_CREAT | O_EXCL, 0600);
++   struct stat st;
++   struct archive *reader = archive_read_new();
++   struct archive_entry *entry;
++   BOOL ok = fd >= 0 && out >= 0 && !fstat(fd, &st) && S_ISREG(st.st_mode) &&
++      st.st_size > 8 && (uint64_t)st.st_size <= ra_import_limit && reader &&
++      (gzip ? archive_read_support_filter_gzip(reader) : archive_read_support_filter_bzip2(reader)) == ARCHIVE_OK &&
++      archive_read_support_format_raw(reader) == ARCHIVE_OK &&
++      archive_read_open_fd(reader, fd, 65536) == ARCHIVE_OK &&
++      archive_read_next_header(reader, &entry) == ARCHIVE_OK &&
++      archive_filter_code(reader, 0) == (gzip ? ARCHIVE_FILTER_GZIP : ARCHIVE_FILTER_BZIP2);
++   uint64_t total = 0;
++   uint32_t crc = 0;
++   while (ok)
++   {
++      size_t count;
++      la_int64_t offset;
++      const void *buffer;
++      int status = archive_read_data_block(reader, &buffer, &count, &offset);
++      if (status == ARCHIVE_EOF) break;
++      ok = status == ARCHIVE_OK && offset >= 0 && (uint64_t)offset == total &&
++           count <= ra_import_limit - total && ra_import_write_bytes(out, buffer, count);
++      if (ok)
++      {
++         total += count;
++         if (gzip) crc = encoding_crc32(crc, buffer, count);
++      }
++   }
++   if (ok && gzip)
++   {
++      uint8_t footer[8];
++      ok = pread(fd, footer, sizeof(footer), st.st_size - 8) == 8 &&
++           ra_import_le32(footer) == crc && ra_import_le32(footer + 4) == (uint32_t)total;
++   }
++   if (reader) archive_read_free(reader);
++   if (fd >= 0) close(fd);
++   if (out >= 0 && close(out)) ok = NO;
++   NSDictionary *game = ok && total ? ra_import_store(file, documents, nil, nil, error) : nil;
++   [fm removeItemAtPath:folder error:nil];
++   if (!game && !*error) *error = ra_archive_invalid();
++   return game ? @{@"path":source.path, @"paths":@[game[@"path"]], @"added":@(![game[@"duplicate"] boolValue]), @"failed":@0} : nil;
++}
++
++static NSDictionary *ra_archive_store_all(NSURL *source, NSString *documents, NSString *password, NSArray<NSURL *> *volumes, NSError **error)
++{
++   NSString *ext = source.pathExtension.lowercaseString;
++   if (([ext isEqual:@"gz"] || [ext isEqual:@"bz2"]) &&
++       ![source.lastPathComponent.stringByDeletingPathExtension.pathExtension.lowercaseString isEqual:@"tar"])
++      return ra_archive_stream(source, documents, error);
++   int fd = open(source.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
++   NSArray *choices = ra_archive_candidates(fd, ext, password, volumes, error);
+    __block NSUInteger added = 0, failed = 0, finished = 0;
+    __block NSError *firstFailure = nil;
+    NSMutableArray<NSString *> *paths = [NSMutableArray array];
+-   BOOL ok = choices.count && ra_rar_walk(fd, ra_import_limit, ^BOOL(struct archive *reader, NSUInteger index, NSString *name, uint64_t size, NSError **failure) {
++   BOOL ok = choices.count && ra_archive_walk(fd, ra_import_limit, ext, password, volumes, ^BOOL(struct archive *reader, NSUInteger index, NSString *name, uint64_t size, NSError **failure) {
+       if (finished == choices.count || index != [choices[finished][@"index"] unsignedIntegerValue]) return YES;
+       NSDictionary *choice = choices[finished];
+       if (![name isEqual:choice[@"member"]] || size != [choice[@"size"] unsignedLongLongValue]) return NO;
+@@ -1329,6 +1429,9 @@
+       *error = nil;
+       return @{@"path":source.path, @"paths":paths, @"added":@(added), @"failed":@(failed)};
+    }
++   if (password.length && failed && ![ext isEqual:@"rar"])
++      *error = ra_import_error(72, CDLoc(@"import.zip.check_password", @"Check the password and the ZIP file."));
++   if (!*error && ![ext isEqual:@"rar"]) *error = firstFailure ?: ra_archive_invalid();
+    if (!*error) *error = firstFailure ?: (choices.count ? ra_rar_failure(NULL, 0)
+       : ra_rar_error(1, CDLoc(@"import.err.rar_no_game", @"No supported games found in this RAR archive.")));
+    return nil;
+@@ -1402,13 +1505,34 @@
+ }
+ #endif
+ #ifdef CARTDECK_RAR_IMPORT
+++ (void)importRARParts:(NSArray<NSURL *> *)sources completion:(void (^)(NSDictionary *, NSError *))completion
++{
++   NSString *documents = [RetroArch_iOS get].documentsDirectory;
++   dispatch_async(ra_import_queue(), ^{
++      NSArray *parts = ra_rar_ordered_parts(sources);
++      NSMutableArray *scoped = [NSMutableArray array];
++      for (NSURL *url in parts)
++         if ([url startAccessingSecurityScopedResource]) [scoped addObject:url];
++      NSError *error = nil;
++      NSDictionary *result = parts ? ra_archive_store_all(parts.firstObject, documents, nil, parts, &error) : nil;
++      if (!parts) error = ra_rar_failure(NULL, 3);
++      for (NSURL *url in scoped) [url stopAccessingSecurityScopedResource];
++      dispatch_async(dispatch_get_main_queue(), ^{ completion(result, error); });
++   });
++}
++
+ + (void)importRARURL:(NSURL *)source completion:(void (^)(NSDictionary *, NSError *))completion
++{
++   [self importArchiveURL:source password:nil completion:completion];
++}
++
+++ (void)importArchiveURL:(NSURL *)source password:(NSString *)password completion:(void (^)(NSDictionary *, NSError *))completion
+ {
+    NSString *documents = [RetroArch_iOS get].documentsDirectory;
+    dispatch_async(ra_import_queue(), ^{
+       BOOL scoped = [source startAccessingSecurityScopedResource];
+       NSError *error = nil;
+-      NSDictionary *result = ra_import_rar_store_all(source, documents, &error);
++      NSDictionary *result = ra_archive_store_all(source, documents, password, nil, &error);
+       if (scoped) [source stopAccessingSecurityScopedResource];
+       dispatch_async(dispatch_get_main_queue(), ^{ completion(result, error); });
+    });
+--- a/ui/drivers/cocoa/three_ds_save_entries.m
++++ b/ui/drivers/cocoa/three_ds_save_entries.m
+@@ -540,13 +540,104 @@
+    ra_entries_save_kind(cartridge, RAEntriesSaveManual, completion);
+ }
+ 
++static void rd_haptic(UIImpactFeedbackStyle style);
++static uint64_t ra_undo_ticket;
++static NSUInteger ra_undo_generation;
++static UIImage *ra_undo_preview;
++static NSDate *ra_undo_date;
++static NSString *ra_undo_cart;
++static void ra_undo_present(void);
++static void ra_undo_hide(void);
++
++static void ra_undo_clear(void)
++{
++   ra_undo_ticket = 0;
++   ra_undo_preview = nil;
++   ra_undo_date = nil;
++   ra_undo_cart = nil;
++   ra_undo_hide();
++}
++
++static BOOL ra_undo_available(void)
++{
++   return ra_undo_ticket && ra_undo_ticket == content_load_undo_ticket()
++      && ra_undo_generation == ra_threeds_content_generation && ra_threeds_running()
++      && [ra_undo_cart isEqual:ra_threeds_current_cartridge()];
++}
++
++static void ra_undo_restore(uint64_t expected)
++{
++   if (!expected || expected != ra_undo_ticket || !ra_undo_available())
++      return;
++   if (ra_entries_writing || ra_entries_rotation_held || content_load_state_in_progress(NULL)
++       || content_save_state_in_progress(NULL) || ra_threeds_loading())
++   {
++      cocoa_threeds_game_notice(CDLoc(@"comp.err.busy", @"Save or load in progress").UTF8String);
++      return;
++   }
++#ifdef HAVE_CHEEVOS
++   if (rcheevos_hardcore_active()) return;
++#endif
++#ifdef HAVE_NETWORKING
++   if (!netplay_driver_ctl(RARCH_NETPLAY_CTL_ALLOW_TIMESKIP, NULL)) return;
++#endif
++   ra_undo_clear();
++   if (!content_undo_load_once(expected))
++   {
++      cocoa_threeds_state_notice(false, false);
++      return;
++   }
++#ifdef HAVE_NETWORKING
++   netplay_driver_ctl(RARCH_NETPLAY_CTL_LOAD_SAVESTATE, NULL);
++#endif
++   ra_cart_refresh_speed = YES;
++   rd_haptic(UIImpactFeedbackStyleLight);
++   cocoa_threeds_game_notice_duration(CDLoc(@"undo.done", @"Restored ✓").UTF8String, 1.1);
++}
++
++static UIImage *ra_undo_make_preview(void)
++{
++   @autoreleasepool
++   {
++      UIImage *image = ra_tv_latest_raw_image() ?: ra_translate_capture_direct_fast();
++      if (!image || image.size.width < 1 || image.size.height < 1) return nil;
++      CGFloat scale = MIN(160.0 / image.size.width, 100.0 / image.size.height);
++      CGSize size = CGSizeMake(MAX(1, round(image.size.width * scale)), MAX(1, round(image.size.height * scale)));
++      UIGraphicsImageRendererFormat *fmt = [UIGraphicsImageRendererFormat defaultFormat];
++      fmt.scale = 1;
++      fmt.opaque = YES;
++      UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:size format:fmt];
++      return [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
++         [image drawInRect:(CGRect){CGPointZero, size}];
++      }];
++   }
++}
++
++/* Match the retained completion identity. The frame belongs to the snapshot
++ * taken on apply, not to the earlier tap that queued the file read. */
++static void *ra_undo_pending;
++static UIImage *ra_undo_pending_image;
++void cocoa_threeds_prepare_load_undo(void *context)
++{
++   if (context && context == ra_undo_pending && NSThread.isMainThread)
++      ra_undo_pending_image = ra_undo_make_preview();
++}
++
++typedef void (^RAEntryLoadResult)(BOOL success, UIImage *preview);
+ static void ra_entries_load_finished(retro_task_t *task, void *data, void *user, const char *error)
+ {
+-   dispatch_block_t completion = (__bridge_transfer dispatch_block_t)user;
+-   completion();
+-}
+-
+-static BOOL ra_entries_load_notify(NSDictionary *entry, dispatch_block_t completion)
++   RAEntryLoadResult done = (__bridge_transfer RAEntryLoadResult)user;
++   UIImage *preview = nil;
++   if (ra_undo_pending == user)
++   {
++      preview = ra_undo_pending_image;
++      ra_undo_pending_image = nil;
++      ra_undo_pending = NULL;
++   }
++   done(!error, preview);
++}
++
++static BOOL ra_entries_load_impl(NSDictionary *entry, dispatch_block_t completion, BOOL live)
+ {
+ #ifdef HAVE_CHEEVOS
+    if (rcheevos_hardcore_active())
+@@ -581,10 +672,30 @@
+       cocoa_threeds_game_notice(CDLoc(@"saveent.err.wrong_core", @"This save was created with a different core.").UTF8String);
+       return NO;
+    }
+-   void *context = completion ? (__bridge_retained void *)[completion copy] : NULL;
++   NSUInteger generation = ra_threeds_content_generation;
++   BOOL offer = live && !content_undo_save_disabled() && ra_threeds_running();
++   RAEntryLoadResult result = ^(BOOL success, UIImage *preview) {
++      if (generation == ra_threeds_content_generation)
++      {
++         ra_undo_clear();
++         if (success && offer && content_load_undo_ticket() && [cart isEqual:ra_threeds_current_cartridge()])
++         {
++            ra_undo_ticket = content_load_undo_ticket();
++            ra_undo_generation = generation;
++            ra_undo_cart = [cart copy];
++            ra_undo_preview = preview;
++            ra_undo_date = NSDate.date;
++            ra_undo_present();
++         }
++      }
++      if (completion) completion();
++   };
++   void *context = (__bridge_retained void *)[result copy];
++   if (offer) ra_undo_pending = context;
+    if (!content_load_state_notify(path.fileSystemRepresentation, false, false,
+-         completion ? ra_entries_load_finished : NULL, context))
+-   {
++         ra_entries_load_finished, context))
++   {
++      if (context == ra_undo_pending) ra_undo_pending = NULL;
+       (void)CFBridgingRelease(context);
+       cocoa_threeds_game_notice(CDLoc(@"saveent.err.wait_op", @"Try again after saving or loading finishes.").UTF8String);
+       return NO;
+@@ -592,6 +703,11 @@
+    /* a loaded save plays at the game's own speed (1x unless set per game); applied once the load is done and it runs */
+    ra_cart_refresh_speed = YES;
+    return YES;
++}
++
++static BOOL ra_entries_load_notify(NSDictionary *entry, dispatch_block_t completion)
++{
++   return ra_entries_load_impl(entry, completion, YES);
+ }
+ 
+ static BOOL ra_entries_load(NSDictionary *entry)
+--- a/ui/drivers/cocoa/three_ds_save_history.m
++++ b/ui/drivers/cocoa/three_ds_save_history.m
+@@ -12,13 +12,14 @@
+ @property(nonatomic) NSInteger activeTab;   /* 0 수동, 1 자동 (avoids iOS 18 UIViewController.tab collision) */
+ @property(nonatomic) BOOL hasAppearedOnce;
+ @property(nonatomic, strong) UILabel *subMeta, *meterTitle, *meterCount, *empty, *hintLbl;
+-@property(nonatomic, strong) UIButton *moreBtn;
++@property(nonatomic, strong) UIButton *moreBtn, *undoButton;
++@property(nonatomic) uint64_t undoTicket;
+ @property(nonatomic, strong) RDRDualTabButton *manualTabBtn, *autoTabBtn;
+ @property(nonatomic, strong) UIView *tabBarWrap, *meterWrap;
+ @property(nonatomic, strong) RDRSlimBarView *meterBar;
+ @property(nonatomic, strong) UICollectionView *grid;
+ @property(nonatomic) BOOL working;
+-@property(nonatomic) NSInteger padZone;    /* 0 = 수동/자동 tabs, 1 = save cards grid */
++@property(nonatomic) NSInteger padZone;    /* 0 = tabs, 1 = cards, 2 = undo */
+ @property(nonatomic) NSInteger padTabCol;  /* 0 = 수동, 1 = 자동 */
+ @property(nonatomic) NSInteger padItemIdx; /* index inside [self list] */
+ @property(nonatomic) BOOL padFocusReady;
+@@ -162,7 +163,12 @@
+    self.hintLbl.textAlignment = NSTextAlignmentCenter;
+    self.hintLbl.translatesAutoresizingMaskIntoConstraints = NO;
+ 
+-   UIStackView *topStack = ra_threeds_stack(@[header, self.tabBarWrap, self.meterWrap], YES, 0);
++   self.undoButton = [UIButton buttonWithType:UIButtonTypeSystem];
++   self.undoButton.layer.cornerRadius = 14;
++   self.undoButton.layer.cornerCurve = kCACornerCurveContinuous;
++   [self.undoButton addTarget:self action:@selector(undoTapped) forControlEvents:UIControlEventTouchUpInside];
++   UIStackView *topStack = ra_threeds_stack(@[header, self.tabBarWrap, self.undoButton, self.meterWrap], YES, 0);
++   [topStack setCustomSpacing:8 afterView:self.undoButton];
+    [topStack setCustomSpacing:12 afterView:header];
+    [topStack setCustomSpacing:10 afterView:self.tabBarWrap];
+    topStack.translatesAutoresizingMaskIntoConstraints = NO;
+@@ -237,6 +243,7 @@
+ }
+ - (void)clearPadFocusRings
+ {
++   ra_pad_remove_focus_ring(self.undoButton);
+    ra_pad_remove_focus_ring(self.manualTabBtn);
+    ra_pad_remove_focus_ring(self.autoTabBtn);
+    if (self.padGridRing) self.padGridRing.hidden = YES;
+@@ -246,6 +253,11 @@
+    [self clearPadFocusRings];
+    if (!cocoa_threeds_pad_connected()) return;
+    NSArray *curList = [self list];
++   if (self.padZone == 2 && !self.undoButton.hidden)
++   {
++      ra_pad_apply_focus_ring(self.undoButton, 14, UIEdgeInsetsZero);
++      return;
++   }
+    if (self.padZone == 1 && !curList.count)
+    {
+       self.padZone = 0;
+@@ -367,6 +379,18 @@
+    }
+ 
+    NSArray *curList = [self list];
++   if (self.padZone == 2)
++   {
++      if ([action isEqual:@"confirm"] && !isRepeat) [self undoTapped];
++      if ([action isEqual:@"up"]) self.padZone = 0;
++      if ([action isEqual:@"down"] && curList.count)
++      {
++         self.padZone = 1;
++         self.padItemIdx = 0;
++      }
++      [self paintPadFocusScroll:YES repeat:isRepeat];
++      return YES;
++   }
+    if (self.padZone == 0)
+    {
+       if ([action isEqualToString:@"left"] || [action isEqualToString:@"right"])
+@@ -398,9 +422,9 @@
+          [self paintPadFocusScroll:NO repeat:NO];
+          return YES;
+       }
+-      if ([action isEqualToString:@"down"] && curList.count > 0)
+-      {
+-         self.padZone = 1;
++      if ([action isEqualToString:@"down"] && (curList.count > 0 || !self.undoButton.hidden))
++      {
++         self.padZone = self.undoButton.hidden ? 1 : 2;
+          self.padItemIdx = 0;
+          [self paintPadFocusScroll:YES repeat:isRepeat];
+          if (!isRepeat) ra_pad_haptic(UIImpactFeedbackStyleLight);
+@@ -457,7 +481,7 @@
+    {
+       if (self.padItemIdx < 2)
+       {
+-         self.padZone = 0;
++         self.padZone = self.undoButton.hidden ? 0 : 2;
+          self.padTabCol = self.activeTab;
+          [self paintPadFocusScroll:NO repeat:NO];
+          if (!isRepeat) ra_pad_haptic(UIImpactFeedbackStyleLight);
+@@ -529,10 +553,61 @@
+       }];
+    self.moreBtn.menu = [UIMenu menuWithChildren:@[ingameAct, importAct]];
+ }
++- (void)undoTapped
++{
++   RADeck *deck = self.deck;
++   uint64_t ticket = self.undoTicket;
++   if (self.working || deck.saving || !ticket || ticket != ra_undo_ticket
++         || !ra_undo_available() || !rd_is_loaded(deck.seatedPath) || deck.state != RD_PAUSED)
++      return;
++   RAThreeDSNavigation *nav = (RAThreeDSNavigation *)deck.navigationController;
++   if (![nav isKindOfClass:RAThreeDSNavigation.class]) return;
++   self.working = YES;
++   [(self.navigationController ?: self) dismissViewControllerAnimated:YES completion:^{
++      deck.savedWhilePaused = NO;
++      [nav finish:^{ ra_undo_restore(ticket); }];
++   }];
++}
++
++- (void)paintUndo:(BOOL)dark
++{
++   BOOL available = self.deck.state == RD_PAUSED && ra_undo_available() && rd_is_loaded(self.deck.seatedPath);
++   self.undoButton.hidden = !available;
++   self.undoTicket = available ? ra_undo_ticket : 0;
++   if (!available)
++   {
++      if (self.padZone == 2) self.padZone = 0;
++      return;
++   }
++   UIColor *accent = dark ? [UIColor colorWithRed:0.44 green:0.96 blue:0.83 alpha:1]
++                          : [UIColor colorWithRed:0 green:0.39 blue:0.33 alpha:1];
++   UIButtonConfiguration *cfg = [UIButtonConfiguration plainButtonConfiguration];
++   cfg.baseForegroundColor = accent;
++   cfg.title = CDLoc(@"comp.row.undo_load", @"Undo Load");
++   cfg.subtitle = [NSDateFormatter localizedStringFromDate:ra_undo_date dateStyle:NSDateFormatterShortStyle timeStyle:NSDateFormatterShortStyle];
++   cfg.titleAlignment = UIButtonConfigurationTitleAlignmentLeading;
++   cfg.imagePadding = 12;
++   cfg.contentInsets = NSDirectionalEdgeInsetsMake(7, 10, 7, 10);
++   UIImage *preview = ra_undo_preview;
++   if (preview.CGImage)
++   {
++      CGFloat ratio = MIN(56 / preview.size.width, 36 / preview.size.height);
++      cfg.image = [UIImage imageWithCGImage:preview.CGImage scale:1 / ratio orientation:preview.imageOrientation];
++   }
++   else
++      cfg.image = [UIImage systemImageNamed:@"arrow.uturn.backward"];
++   self.undoButton.configuration = cfg;
++   self.undoButton.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeading;
++   self.undoButton.backgroundColor = [accent colorWithAlphaComponent:0.12];
++   self.undoButton.imageView.layer.cornerRadius = 6;
++   self.undoButton.imageView.clipsToBounds = YES;
++}
++
+ - (void)paint
+ {
+    if (!self.isViewLoaded) return;
+    BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
++   [self paintUndo:dark];
+    NSUInteger autos = [self listFor:1].count, manuals = [self listFor:0].count;
+    NSUInteger total = autos + manuals;
+    NSString *gTitle = [self gameTitle];
+--- a/ui/drivers/cocoa/three_ds_sound_page.m
++++ b/ui/drivers/cocoa/three_ds_sound_page.m
+@@ -5686,7 +5686,7 @@
+    if (!rd_is_member() && cocoa_threeds_translate_free_remaining() <= 0)
+    {
+       rd_haptic(UIImpactFeedbackStyleMedium);
+-      ra_open_pro_sheet_reason(self, @"translate");
++      rgp_toast(self, ra_translate_limit_message());
+       return;
+    }
+    RADeckGamePage *owner = self.page;
+--- a/ui/drivers/cocoa/three_ds_translate.m
++++ b/ui/drivers/cocoa/three_ds_translate.m
+@@ -924,7 +924,7 @@
+             NSInteger rem = ra_daily_trial_consume(ra_translate_trial_used_key);
+             NSString *badge = rem > 0
+                ? CDLocFmt(@"translate.trial.rem_fmt", @"Free translations left today: %ld/3", (long)rem)
+-               : CDLoc(@"translate.trial.done", @"Daily free translations used · Unlimited with Pro");
++               : ra_translate_limit_message();
+             [s showStatus:badge spinning:NO];
+             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                RADeckTranslateOverlay *strongSelf = weakSelf;
+@@ -1316,7 +1316,7 @@
+          return;
+       if (!rd_is_member() && ra_daily_trial_remaining(ra_translate_trial_used_key) <= 0)
+       {
+-         ra_open_pro_sheet_reason(nil, @"translate");
++         cocoa_threeds_game_notice_duration(ra_translate_limit_message().UTF8String, 2.0);
+          return;
+       }
+       CocoaView *canvas = [CocoaView get];
