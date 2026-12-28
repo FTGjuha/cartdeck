@@ -1,0 +1,1822 @@
+--- a/pkg/apple/iOS/ca.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ca.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Per defecte";
+ "gamepage.soon_msg" = "Disponible aviat. En desenvolupament.";
+ 
++"gamepage.msg.auto_3ds" = "En mode automàtic, l’idioma depèn de la regió del joc i de l’idioma del dispositiu.";
+ "gamepage.msg.language" = "S'aplica al proper inici en jocs compatibles. Els estats desats existents poden mantenir l'idioma anterior.";
+ "gamepage.msg.ppsspp_res" = "Al proper inici. El renderitzat per programari sempre surt a 1×.";
+ "gamepage.msg.scale" = "Proporció original manté les proporcions. Omple pantalla pot estirar la imatge. Escala entera amplia píxels exactament (2×, 3×, etc.).";
+--- a/pkg/apple/iOS/cs.lproj/Localizable.strings
++++ b/pkg/apple/iOS/cs.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Výchozí";
+ "gamepage.soon_msg" = "Již brzy. Momentálně ve vývoji.";
+ 
++"gamepage.msg.auto_3ds" = "Automatická volba zohledňuje region hry a jazyk zařízení.";
+ "gamepage.msg.language" = "Projeví se při příštím spuštění u podporovaných her. Stávající stavy uložení mohou zachovat předchozí jazyk.";
+ "gamepage.msg.ppsspp_res" = "Při příštím spuštění. Softwarové vykreslování má vždy výstup 1×.";
+ "gamepage.msg.scale" = "Původní poměr zachovává proporce. Vyplnit displej může obraz roztáhnout. Celočíselné zvětšuje pixely rovnoměrně (2×, 3× atd.).";
+--- a/pkg/apple/iOS/da.lproj/Localizable.strings
++++ b/pkg/apple/iOS/da.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Standard";
+ "gamepage.soon_msg" = "Kommer snart. Under udvikling.";
+ 
++"gamepage.msg.auto_3ds" = "Automatisk valg afhænger af spillets region og enhedens sprog.";
+ "gamepage.msg.language" = "Gælder ved næste start for understøttede spil. Eksisterende tilstandslagringer kan beholde det tidligere sprog.";
+ "gamepage.msg.ppsspp_res" = "Ved næste start. Softwaregengivelse vises altid i 1×.";
+ "gamepage.msg.scale" = "Originalt format bevarer proportioner. Udfyld skærm kan strække billedet. Heltalsskalering forstørrer pixels jævnt (2×, 3× osv.).";
+--- a/pkg/apple/iOS/de.lproj/Localizable.strings
++++ b/pkg/apple/iOS/de.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Standard";
+ "gamepage.soon_msg" = "Demnächst verfügbar. Derzeit in Entwicklung.";
+ 
++"gamepage.msg.auto_3ds" = "Die automatische Auswahl richtet sich nach der Region des Spiels und der Gerätesprache.";
+ "gamepage.msg.language" = "Ab nächstem Start für unterstützte Spiele. Bestehende Spielstände behalten evtl. die vorige Sprache.";
+ "gamepage.msg.ppsspp_res" = "Ab nächstem Start. Software-Rendering gibt immer 1× aus.";
+ "gamepage.msg.scale" = "Originalformat erhält Proportionen. Füllen kann das Bild strecken. Ganzzahl skaliert Pixel gleichmäßig (2×, 3× usw.).";
+--- a/pkg/apple/iOS/el.lproj/Localizable.strings
++++ b/pkg/apple/iOS/el.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Προεπιλογή";
+ "gamepage.soon_msg" = "Σύντομα διαθέσιμο. Βρίσκεται υπό ανάπτυξη.";
+ 
++"gamepage.msg.auto_3ds" = "Η αυτόματη επιλογή βασίζεται στην περιοχή κυκλοφορίας του παιχνιδιού και στη γλώσσα της συσκευής.";
+ "gamepage.msg.language" = "Στην επόμενη εκκίνηση για υποστηριζόμενα παιχνίδια. Υπάρχουσες καταστάσεις μπορεί να κρατούν την παλιά γλώσσα.";
+ "gamepage.msg.ppsspp_res" = "Στην επόμενη εκκίνηση. Η απόδοση λογισμικού εξάγει πάντα σε 1×.";
+ "gamepage.msg.scale" = "Η Αρχική αναλογία διατηρεί τις διαστάσεις. Το Γέμισμα μπορεί να τεντώσει την εικόνα. Η Ακέραιη κλίμακα μεγεθύνει ομοιόμορφα (2×, 3× κ.λπ.).";
+--- a/pkg/apple/iOS/en.lproj/Localizable.strings
++++ b/pkg/apple/iOS/en.lproj/Localizable.strings
+@@ -1958,7 +1958,7 @@
+ "archive.hud.tidying" = "Organizing backups…";
+ "archive.err.read_list" = "Could Not Read Backups";
+ "archive.game_fallback" = "Game";
+-"archive.header.summary_fmt" = "%1$lu Backups · %2$lu Games";
++"archive.header.summary_fmt" = "Backups: %1$lu · Games: %2$lu";
+ "archive.header.checking" = "Checking Archive…";
+ "archive.header.reading" = "Reading backups on this device";
+ "archive.header.stored_fmt" = "%@ stored on this device";
+@@ -1977,7 +1977,7 @@
+ "archive.tidy.arm" = "Tap Again to Delete";
+ "archive.tidy.btn" = "Clean Up";
+ "archive.empty.list_sub" = "Backups created from a cartridge appear here.";
+-"archive.list.row_sub_fmt" = "%1$lu Backups · %2$@ · Latest %3$@";
++"archive.list.row_sub_fmt" = "Backups: %1$lu · %2$@ · Latest %3$@";
+ "archive.detail.backed_up_fmt" = "Backed up %@";
+ "archive.detail.orig_saved_fmt" = "Originally saved %@";
+ "archive.err.tidy_failed" = "Cleanup Failed";
+@@ -2308,6 +2308,7 @@
+ "gamepage.badge.default" = "Default";
+ "gamepage.soon_msg" = "Coming soon. Currently in development.";
+ 
++"gamepage.msg.auto_3ds" = "Auto uses the game’s region and your device language.";
+ "gamepage.msg.language" = "Applies on next launch for supported games. Existing save states may retain the previous language.";
+ "gamepage.msg.ppsspp_res" = "Applies on next launch. Software rendering always outputs at 1×.";
+ "gamepage.msg.scale" = "Original Aspect preserves proportions. Fill Screen may stretch the image. Integer Scale enlarges pixels evenly (2×, 3×, etc.).";
+--- a/pkg/apple/iOS/es.lproj/Localizable.strings
++++ b/pkg/apple/iOS/es.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Predet.";
+ "gamepage.soon_msg" = "Próximamente. Actualmente en desarrollo.";
+ 
++"gamepage.msg.auto_3ds" = "La selección automática depende de la región del juego y del idioma del dispositivo.";
+ "gamepage.msg.language" = "Se aplica al reiniciar en juegos compatibles. Los estados guardados pueden conservar el idioma anterior.";
+ "gamepage.msg.ppsspp_res" = "Se aplica al reiniciar. El renderizado por software siempre usa 1×.";
+ "gamepage.msg.scale" = "Proporción original mantiene el aspecto. Llenar pantalla puede estirar la imagen. Escala entera amplía píxeles de forma exacta (2×, 3×, etc.).";
+--- a/pkg/apple/iOS/fi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fi.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Oletus";
+ "gamepage.soon_msg" = "Tulossa pian. Parhaillaan kehityksessä.";
+ 
++"gamepage.msg.auto_3ds" = "Automaattinen valinta perustuu pelin julkaisualueeseen ja laitteen kieleen.";
+ "gamepage.msg.language" = "Seuraavalla käynnistyksellä tuetuissa peleissä. Aiemmat tallennustilat voivat säilyttää edellisen kielen.";
+ "gamepage.msg.ppsspp_res" = "Seuraavalla käynnistyksellä. Ohjelmistorenderöinti tuottaa aina 1×-tarkkuuden.";
+ "gamepage.msg.scale" = "Alkuperäinen suhde säilyttää mittasuhteet. Täytä näyttö voi venyttää kuvaa. Kokonaislukuskaalaus suurentaa pikselit tasaisesti (2×, 3× jne.).";
+--- a/pkg/apple/iOS/fr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fr.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Défaut";
+ "gamepage.soon_msg" = "Bientôt disponible. En cours de développement.";
+ 
++"gamepage.msg.auto_3ds" = "Le choix automatique dépend de la région du jeu et de la langue de l’appareil.";
+ "gamepage.msg.language" = "Effectif au prochain lancement pour les jeux compatibles. Les sauvegardes d’état existantes peuvent conserver la langue précédente.";
+ "gamepage.msg.ppsspp_res" = "Effectif au prochain lancement. Le rendu logiciel s’affiche toujours en 1×.";
+ "gamepage.msg.scale" = "Ratio d’origine conserve les proportions. Plein écran peut étirer l’image. Échelle entière agrandit uniformément les pixels (2×, 3×, etc.).";
+--- a/pkg/apple/iOS/hi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hi.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "डिफ़ॉल्ट";
+ "gamepage.soon_msg" = "जल्द आ रहा है। वर्तमान में विकास जारी है।";
+ 
++"gamepage.msg.auto_3ds" = "भाषा का अपने आप चयन गेम के रिलीज़ क्षेत्र और डिवाइस की भाषा के आधार पर होता है।";
+ "gamepage.msg.language" = "समर्थित गेम्स के लिए अगली बार शुरू करने पर लागू। मौजूदा सेव स्टेट पिछली भाषा रख सकते हैं।";
+ "gamepage.msg.ppsspp_res" = "अगली बार शुरू करने पर लागू। सॉफ़्टवेयर रेंडरिंग हमेशा 1× पर आउटपुट करती है।";
+ "gamepage.msg.scale" = "मूल अनुपात आकार सुरक्षित रखता है। स्क्रीन भरें छवि खींच सकता है। इंटीजर स्केल पिक्सल को समान रूप से (2×, 3× आदि) बड़ा करता है।";
+--- a/pkg/apple/iOS/hr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hr.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Zadano";
+ "gamepage.soon_msg" = "Uskoro dostupno. Trenutno u razvoju.";
+ 
++"gamepage.msg.auto_3ds" = "Automatski odabir ovisi o regiji igre i jeziku uređaja.";
+ "gamepage.msg.language" = "Vrijedi od sljedećeg pokretanja za podržane igre. Postojeća stanja spremanja mogu zadržati prethodni jezik.";
+ "gamepage.msg.ppsspp_res" = "Od sljedećeg pokretanja. Softversko iscrtavanje uvijek radi u 1×.";
+ "gamepage.msg.scale" = "Izvorni omjer čuva proporcije. Ispuni zaslon može rastegnuti sliku. Cjelobrojno uvećava piksele ravnomjerno (2×, 3× itd.).";
+--- a/pkg/apple/iOS/hu.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hu.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Alapérték";
+ "gamepage.soon_msg" = "Hamarosan érkezik. Jelenleg fejlesztés alatt áll.";
+ 
++"gamepage.msg.auto_3ds" = "Az automatikus választás a játék régiójától és az eszköz nyelvétől függ.";
+ "gamepage.msg.language" = "Következő indításkor lép érvénybe a támogatott játékokban. A meglévő mentési állapotok megtarthatják az előző nyelvet.";
+ "gamepage.msg.ppsspp_res" = "Következő indításkor lép érvénybe. Szoftveres renderelés mindig 1× felbontást ad.";
+ "gamepage.msg.scale" = "Az Eredeti arány megőrzi az arányokat. A Kitöltés nyújthatja a képet. Az Egész szorzó egyenletesen nagyítja a pixeleket (2×, 3× stb.).";
+--- a/pkg/apple/iOS/id.lproj/Localizable.strings
++++ b/pkg/apple/iOS/id.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Default";
+ "gamepage.soon_msg" = "Segera hadir. Sedang dalam pengembangan.";
+ 
++"gamepage.msg.auto_3ds" = "Pilihan otomatis mengikuti wilayah rilis game dan bahasa perangkat.";
+ "gamepage.msg.language" = "Berlaku saat dijalankan ulang untuk game yang mendukung. Save state yang ada mungkin masih memakai bahasa sebelumnya.";
+ "gamepage.msg.ppsspp_res" = "Berlaku saat dijalankan ulang. Render perangkat lunak selalu berjalan pada 1×.";
+ "gamepage.msg.scale" = "Rasio Asli menjaga proporsi. Penuhi Layar dapat meregangkan gambar. Skala Bilangan Bulat memperbesar piksel secara merata (2×, 3×, dll.).";
+--- a/pkg/apple/iOS/it.lproj/Localizable.strings
++++ b/pkg/apple/iOS/it.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Predefinito";
+ "gamepage.soon_msg" = "In arrivo. Attualmente in sviluppo.";
+ 
++"gamepage.msg.auto_3ds" = "La scelta automatica dipende dalla regione del gioco e dalla lingua del dispositivo.";
+ "gamepage.msg.language" = "Al prossimo avvio per i giochi supportati. Gli stati esistenti possono mantenere la lingua precedente.";
+ "gamepage.msg.ppsspp_res" = "Al prossimo avvio. Il rendering software esce sempre a 1×.";
+ "gamepage.msg.scale" = "Proporzioni originali mantiene il formato. Riempi schermo può allungare l'immagine. Scala intera ingrandisce i pixel in modo uniforme (2×, 3×, ecc.).";
+--- a/pkg/apple/iOS/ja.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ja.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "デフォルト";
+ "gamepage.soon_msg" = "近日公開予定です。現在開発中です。";
+ 
++"gamepage.msg.auto_3ds" = "自動設定では、ゲームの発売地域と端末の言語に基づいて選択します。";
+ "gamepage.msg.language" = "対応ゲームで次回起動時に適用されます。既存のセーブステートでは以前の言語が維持される場合があります。";
+ "gamepage.msg.ppsspp_res" = "次回起動時に適用されます。ソフトウェア描画は常に1×で出力されます。";
+ "gamepage.msg.scale" = "元の縦横比は比率を維持します。全画面は映像が引き伸ばされる場合があります。整数倍はピクセルを均等に拡大します（2×、3×など）。";
+--- a/pkg/apple/iOS/ko.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ko.lproj/Localizable.strings
+@@ -2308,6 +2308,7 @@
+ "gamepage.badge.default" = "기본";
+ "gamepage.soon_msg" = "준비 중인 기능입니다.";
+ 
++"gamepage.msg.auto_3ds" = "자동 선택은 게임의 출시 지역과 기기 언어를 기준으로 합니다.";
+ "gamepage.msg.language" = "다음 실행 시 지원 게임에 적용됩니다. 기존 저장 지점에는 이전 언어가 유지될 수 있습니다.";
+ "gamepage.msg.ppsspp_res" = "다음 실행 시 적용됩니다. 소프트웨어 렌더링 사용 시 1배로 표시됩니다.";
+ "gamepage.msg.scale" = "원본 비율은 화면 비율을 유지합니다. 화면 채우기는 영상이 늘어날 수 있습니다. 정수 배율은 픽셀을 일정한 배수로 확대합니다.";
+--- a/pkg/apple/iOS/ms.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ms.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Lalai";
+ "gamepage.soon_msg" = "Akan datang. Sedang dalam pembangunan.";
+ 
++"gamepage.msg.auto_3ds" = "Pilihan automatik berdasarkan rantau keluaran permainan dan bahasa peranti.";
+ "gamepage.msg.language" = "Digunakan pada pelancaran seterusnya untuk permainan disokong. Keadaan simpanan sedia ada mungkin mengekalkan bahasa terdahulu.";
+ "gamepage.msg.ppsspp_res" = "Digunakan pada pelancaran seterusnya. Pemaparan perisian sentiasa mengeluarkan pada 1×.";
+ "gamepage.msg.scale" = "Nisbah Asal mengekalkan perkadaran. Isi Skrin mungkin meregangkan imej. Skala Integer membesarkan piksel secara sekata (2×, 3×, dsb.).";
+--- a/pkg/apple/iOS/nb.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nb.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Standard";
+ "gamepage.soon_msg" = "Kommer snart. Under utvikling.";
+ 
++"gamepage.msg.auto_3ds" = "Automatisk valg avhenger av spillets region og enhetens språk.";
+ "gamepage.msg.language" = "Ved neste oppstart for støttede spill. Eksisterende lagringstilstander kan beholde forrige språk.";
+ "gamepage.msg.ppsspp_res" = "Ved neste oppstart. Programvaregjengivelse vises alltid i 1×.";
+ "gamepage.msg.scale" = "Originalt forhold bevarer proporsjoner. Fyll skjerm kan strekke bildet. Heltallsskala forstørrer piksler jevnt (2×, 3× osv.).";
+--- a/pkg/apple/iOS/nl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nl.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Standaard";
+ "gamepage.soon_msg" = "Binnenkort beschikbaar. Momenteel in ontwikkeling.";
+ 
++"gamepage.msg.auto_3ds" = "De automatische keuze hangt af van de regio van het spel en de taal van je apparaat.";
+ "gamepage.msg.language" = "Geldt vanaf volgende start voor ondersteunde games. Bestaande save-states kunnen de vorige taal behouden.";
+ "gamepage.msg.ppsspp_res" = "Vanaf volgende start. Softwarerendering gebruikt altijd 1×.";
+ "gamepage.msg.scale" = "Originele verhouding behoudt proporties. Scherm vullen kan het beeld uitrekken. Gehele schaal vergroot pixels gelijkmatig (2×, 3× enz.).";
+--- a/pkg/apple/iOS/pl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pl.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Domyślne";
+ "gamepage.soon_msg" = "Już wkrótce. Funkcja w przygotowaniu.";
+ 
++"gamepage.msg.auto_3ds" = "Automatyczny wybór zależy od regionu wydania gry i języka urządzenia.";
+ "gamepage.msg.language" = "Działa po ponownym uruchomieniu w obsługiwanych grach. Istniejące stany zapisu mogą zachować poprzedni język.";
+ "gamepage.msg.ppsspp_res" = "Po ponownym uruchomieniu. Renderowanie programowe zawsze używa skali 1×.";
+ "gamepage.msg.scale" = "Oryginalne proporcje zachowują kształt obrazu. Wypełnij ekran może rozciągać obraz. Skala całkowita powiększa piksele równo (2×, 3× itd.).";
+--- a/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Padrão";
+ "gamepage.soon_msg" = "Em breve. Atualmente em desenvolvimento.";
+ 
++"gamepage.msg.auto_3ds" = "A seleção automática considera a região do jogo e o idioma do dispositivo.";
+ "gamepage.msg.language" = "Aplica ao reiniciar em jogos compatíveis. Estados de save existentes podem manter o idioma anterior.";
+ "gamepage.msg.ppsspp_res" = "Aplica ao reiniciar. A renderização por software sempre usa 1×.";
+ "gamepage.msg.scale" = "Proporção original mantém as medidas. Preencher tela pode esticar a imagem. Escala inteira amplia pixels igualmente (2×, 3× etc.).";
+--- a/pkg/apple/iOS/ro.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ro.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Implicit";
+ "gamepage.soon_msg" = "În curând. Momentan în dezvoltare.";
+ 
++"gamepage.msg.auto_3ds" = "Selecția automată ține cont de regiunea jocului și de limba dispozitivului.";
+ "gamepage.msg.language" = "Se aplică la următoarea pornire pt. jocurile acceptate. Stările salvate existente pot păstra limba anterioară.";
+ "gamepage.msg.ppsspp_res" = "La următoarea pornire. Randarea software redă mereu la 1×.";
+ "gamepage.msg.scale" = "Raport original păstrează proporțiile. Umple ecranul poate întinde imaginea. Scalare întreagă mărește pixelii uniform (2×, 3× etc.).";
+--- a/pkg/apple/iOS/ru.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ru.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Стандарт";
+ "gamepage.soon_msg" = "Скоро появится. Сейчас в разработке.";
+ 
++"gamepage.msg.auto_3ds" = "Автоматический выбор зависит от региона выпуска игры и языка устройства.";
+ "gamepage.msg.language" = "Применится при запуске для совместимых игр. Старые сохранения состояний могут сохранять прежний язык.";
+ "gamepage.msg.ppsspp_res" = "Применится при запуске. Программный рендер всегда работает в 1×.";
+ "gamepage.msg.scale" = "Оригинал сохраняет пропорции. Заполнение может растянуть кадр. Целочисленный масштаб чётко увеличивает пиксели (2×, 3×).";
+--- a/pkg/apple/iOS/sk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sk.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Predvolené";
+ "gamepage.soon_msg" = "Čoskoro. Momentálne vo vývoji.";
+ 
++"gamepage.msg.auto_3ds" = "Automatický výber závisí od regiónu hry a jazyka zariadenia.";
+ "gamepage.msg.language" = "Uplatní sa pri ďalšom spustení pri podporovaných hrách. Existujúce stavy uložení môžu zachovať predošlý jazyk.";
+ "gamepage.msg.ppsspp_res" = "Pri ďalšom spustení. Softvérové vykresľovanie má vždy výstup 1×.";
+ "gamepage.msg.scale" = "Pôvodný pomer zachová proporcie. Vyplniť obrazovku môže obraz roztiahnuť. Celočíselná mierka zväčšuje pixely rovnomerne (2×, 3× atď.).";
+--- a/pkg/apple/iOS/sv.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sv.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Standard";
+ "gamepage.soon_msg" = "Kommer snart. Under utveckling.";
+ 
++"gamepage.msg.auto_3ds" = "Automatiskt val baseras på spelets region och enhetens språk.";
+ "gamepage.msg.language" = "Gäller vid nästa start för spel som stöder det. Befintliga sparningstillstånd kan behålla föregående språk.";
+ "gamepage.msg.ppsspp_res" = "Gäller vid nästa start. Mjukvarurendering ger alltid 1×.";
+ "gamepage.msg.scale" = "Originalformat behåller proportioner. Fyll skärm kan sträcka bilden. Heltalsskala förstorar pixlar jämnt (2×, 3× osv.).";
+--- a/pkg/apple/iOS/th.lproj/Localizable.strings
++++ b/pkg/apple/iOS/th.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "ค่าเริ่มต้น";
+ "gamepage.soon_msg" = "เร็วๆ นี้ กำลังอยู่ในระหว่างการพัฒนา";
+ 
++"gamepage.msg.auto_3ds" = "โหมดอัตโนมัติจะเลือกภาษาตามภูมิภาคที่วางจำหน่ายเกมและภาษาของอุปกรณ์";
+ "gamepage.msg.language" = "มีผลเมื่อเปิดเกมครั้งถัดไปสำหรับเกมที่รองรับ เซฟสเตตเดิมอาจยังคงใช้ภาษาเดิม";
+ "gamepage.msg.ppsspp_res" = "มีผลเมื่อเปิดเกมครั้งถัดไป การเรนเดอร์ด้วยซอฟต์แวร์จะแสดงผลที่ 1× เสมอ";
+ "gamepage.msg.scale" = "สัดส่วนเดิมรักษาอัตราส่วนภาพ เต็มจออาจยืดภาพ สเกลจำนวนเต็มขยายพิกเซลเท่ากันทุกด้าน (2×, 3× ฯลฯ)";
+--- a/pkg/apple/iOS/tr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/tr.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Varsayılan";
+ "gamepage.soon_msg" = "Yakında. Şu anda geliştirilme aşamasında.";
+ 
++"gamepage.msg.auto_3ds" = "Otomatik seçim, oyunun yayımlandığı bölgeye ve cihazın diline göre yapılır.";
+ "gamepage.msg.language" = "Desteklenen oyunlarda sonraki açılışta geçerlidir. Mevcut kayıt durumları önceki dili koruyabilir.";
+ "gamepage.msg.ppsspp_res" = "Sonraki açılışta geçerli. Yazılım işleme her zaman 1× çıktı verir.";
+ "gamepage.msg.scale" = "Orijinal Oran oranları korur. Ekranı Doldur görüntüyü esnetebilir. Tam Kat Ölçek pikselleri eşit büyütür (2×, 3× vb.).";
+--- a/pkg/apple/iOS/uk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/uk.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Типово";
+ "gamepage.soon_msg" = "Незабаром. Функція в розробці.";
+ 
++"gamepage.msg.auto_3ds" = "Автоматичний вибір залежить від регіону випуску гри та мови пристрою.";
+ "gamepage.msg.language" = "Діє після перезапуску для підтримуваних ігор. Наявні стани збереження можуть зберігати попередню мову.";
+ "gamepage.msg.ppsspp_res" = "Діє після перезапуску. Програмний рендеринг завжди виводить 1×.";
+ "gamepage.msg.scale" = "Оригінал зберігає пропорції. Заповнення може розтягувати кадр. Цілочислове масштабує пікселі рівномірно (2×, 3× тощо).";
+--- a/pkg/apple/iOS/vi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/vi.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "Mặc định";
+ "gamepage.soon_msg" = "Sắp ra mắt. Hiện đang được phát triển.";
+ 
++"gamepage.msg.auto_3ds" = "Chế độ tự động chọn ngôn ngữ dựa trên khu vực phát hành trò chơi và ngôn ngữ thiết bị.";
+ "gamepage.msg.language" = "Áp dụng ở lần mở sau cho các game hỗ trợ. Trạng thái lưu cũ có thể giữ ngôn ngữ trước đó.";
+ "gamepage.msg.ppsspp_res" = "Áp dụng ở lần mở sau. Kết xuất phần mềm luôn xuất ở mức 1×.";
+ "gamepage.msg.scale" = "Tỷ lệ gốc giữ nguyên khung hình chuẩn. Lấp đầy màn hình có thể kéo giãn hình. Số nguyên phóng đều điểm ảnh (2×, 3×...).";
+--- a/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "默认";
+ "gamepage.soon_msg" = "即将推出，正在开发中。";
+ 
++"gamepage.msg.auto_3ds" = "自动模式会根据游戏的发行地区和设备语言选择语言。";
+ "gamepage.msg.language" = "下次启动时在支持的游戏中生效。现有即时存档可能保留先前的语言。";
+ "gamepage.msg.ppsspp_res" = "下次启动时生效。软件渲染始终以 1× 输出。";
+ "gamepage.msg.scale" = "原始比例保持原生宽高比；铺满屏幕可能拉伸画面；整数缩放按均匀整数倍（2×、3× 等）放大像素。";
+--- a/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
+@@ -2278,6 +2278,7 @@
+ "gamepage.badge.default" = "預設";
+ "gamepage.soon_msg" = "即將推出，目前開發中。";
+ 
++"gamepage.msg.auto_3ds" = "自動模式會依遊戲的發行地區和裝置語言選擇語言。";
+ "gamepage.msg.language" = "於支援的遊戲中在下次啟動時套用。現有的即時存檔可能仍保留先前語言。";
+ "gamepage.msg.ppsspp_res" = "下次啟動時套用。軟體算圖一律以 1× 輸出。";
+ "gamepage.msg.scale" = "「原始比例」保留畫面長寬比；「填滿螢幕」可能會拉寬畫面；「整數倍縮放」以均勻倍率（2×、3× 等）放大像素。";
+--- a/ui/drivers/cocoa/three_ds_archive_page.m
++++ b/ui/drivers/cocoa/three_ds_archive_page.m
+@@ -115,6 +115,7 @@
+ @property(nonatomic) unsigned long long total, tidyBytes;
+ @property(nonatomic) NSUInteger count;
+ @property(nonatomic, copy) NSString *entryCartridge;
++@property(nonatomic, copy) NSString *importKind;
+ @property(nonatomic, copy) NSString *highlight;                 /* romSHA256 of what was just imported */
+ @property(nonatomic) NSInteger filterTab;                       /* 0 전체, 1 수동, 2 자동, 3 게임 세이브 */
+ @property(nonatomic) BOOL busy, loaded, tidyArmed;
+@@ -257,6 +258,7 @@
+    rd_tactile_press(self.importBtn, 0.94);
+ 
+    self.managerBtn = [UIButton buttonWithType:UIButtonTypeSystem];
++   [self.managerBtn.widthAnchor constraintGreaterThanOrEqualToConstant:32].active = YES;
+    self.managerBtn.layer.borderWidth = 0.8;
+    self.managerBtn.layer.cornerRadius = 16.0;
+    self.managerBtn.layer.cornerCurve = kCACornerCurveContinuous;
+@@ -365,7 +367,7 @@
+       if (error) { owner.busy = NO; return ra_threeds_alert(owner, CDLoc(@"archive.err.read_list", @"Could Not Read Backups"), error.localizedDescription); }
+       dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+          NSMutableDictionary *library = [NSMutableDictionary dictionary];
+-         for (NSDictionary *libGame in ra_threeds_read_games(documents, @[], NULL))
++         for (NSDictionary *libGame in ra_title_cards(ra_threeds_read_games(documents, @[], NULL), documents, NSLocale.preferredLanguages.firstObject))
+          {
+             NSString *name = [libGame[@"path"] lastPathComponent].stringByDeletingPathExtension;
+             if (!library[name]) library[name] = [NSMutableArray array];
+@@ -521,7 +523,7 @@
+    NSDictionary *game = self.game;
+    NSDictionary *pg = [self paletteGame];
+ 
+-   NSString *name = ra_threeds_display_name(game[@"name"] ?: pg[@"name"] ?: self.entryCartridge.lastPathComponent.stringByDeletingPathExtension);
++   NSString *name = ra_title_for_path(game[@"path"] ?: pg[@"path"] ?: self.entryCartridge, game[@"name"] ?: pg[@"name"]);
+    NSString *sys = game[@"system"] ?: pg[@"system"] ?: (self.entryCartridge.length ? cocoa_multisystem_system_name(self.entryCartridge) : nil);
+    self.heroCover.image = rda_cover(pg[@"cover"], sys, 44);
+    self.heroTitle.text = name ?: CDLoc(@"archive.title_game", @"Game Backups");
+@@ -559,8 +561,11 @@
+       self.importBtn.configuration = icfg;
+       self.importBtn.layer.borderColor = glassBorder.CGColor;
+ 
+-      /* Circular [관리] button removed (Option A: single unified 저장 sheet breaks the maze) */
+-      self.managerBtn.hidden = YES;
++      self.managerBtn.hidden = !(self.game[@"path"] || self.entryCartridge);
++      [self.managerBtn setImage:[UIImage systemImageNamed:@"slider.horizontal.3"] forState:UIControlStateNormal];
++      self.managerBtn.accessibilityLabel = CDLoc(@"savemgr.title", @"Manage Saves");
++      self.managerBtn.layer.borderColor = glassBorder.CGColor;
++      self.managerBtn.tintColor = pillInk;
+    }];
+ 
+    NSArray *shown = [self filteredEntriesFor:0];
+@@ -783,7 +788,7 @@
+    NSDictionary *game = self.games[(NSUInteger)path.row];
+    NSArray *entries = game[@"entries"];
+    rd_style_plain_cell(cell, 88, YES, YES, dark);
+-   cell.textLabel.text = ra_threeds_display_name(game[@"name"]);
++   cell.textLabel.text = ra_card_title(game);
+    cell.detailTextLabel.text = CDLocFmt(@"archive.list.row_sub_fmt", @"%1$lu Backups · %2$@ · Latest %3$@",
+       (unsigned long)entries.count, rda_bytes([game[@"size"] unsignedLongLongValue]), rgp_when(rda_backup_date(entries.firstObject), NO));
+    cell.imageView.image = rda_cover(game[@"cover"], game[@"system"], 54);
+@@ -915,9 +920,7 @@
+ - (void)exportBackup:(NSDictionary *)entry
+ {
+    if (!entry[@"url"]) return;
+-   UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForExportingURLs:@[entry[@"url"]] asCopy:YES];
+-   [self presentViewController:picker animated:YES completion:nil];
+-   RARCH_RELEASE(picker);
++   rgp_export_backup_copy(self, entry, ra_card_title(self.game) ?: ra_title_for_path(self.entryCartridge, entry[@"gameName"]));
+ }
+ - (void)confirmDeleteBackup:(NSDictionary *)entry
+ {
+@@ -943,30 +946,131 @@
+       [owner reload];
+    }];
+ }
+-- (void)importPackage
+-{
+-   UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
++- (void)pickBackupType:(NSString *)kind
++{
++   BOOL folder = [kind isEqual:@"package"] || [kind isEqual:@"azaharSave"];
++   UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
++      initForOpeningContentTypes:@[folder ? UTTypeFolder : UTTypeItem] asCopy:!folder];
++   self.importKind = kind;
+    picker.delegate = self;
+    [self presentViewController:picker animated:YES completion:nil];
+    RARCH_RELEASE(picker);
+ }
++- (void)importPackage
++{
++   if (self.busy) return;
++   __weak RADeckArchive *page = self;
++   NSArray *choices = @[
++      @{@"title":CDLoc(@"savemgr.menu.add_backup", @"Add from Backup Folder (.cartbackup)"),
++        @"icon":@"archivebox", @"action":[^{ [page pickBackupType:@"package"]; } copy]},
++      @{@"title":CDLoc(@"savehist.menu.import_file", @"Import Save File"), @"subtitle":@".state · .state1 · .state.auto",
++        @"icon":@"doc", @"action":[^{ [page pickBackupType:@"state"]; } copy]},
++      @{@"title":CDLoc(@"save.kind.ingame", @"In-Game Save"), @"subtitle":@".sav · .srm · .dsv",
++        @"icon":@"internaldrive", @"action":[^{ [page pickBackupType:@"save"]; } copy]},
++      @{@"title":CDLoc(@"save.kind.3ds_ingame", @"3DS In-Game Save"), @"subtitle":CDLoc(@"savemgr.ingame.import_folder", @"Import Folder"),
++        @"icon":@"folder", @"action":[^{ [page pickBackupType:@"azaharSave"]; } copy]}
++   ];
++   ra_threeds_choice_sheet(self, @"archivebox", [self accent], CDLoc(@"archive.btn.import_external", @"Import Backup"), nil, choices);
++}
++- (void)finishImport:(NSURL *)result error:(NSError *)error
++{
++   self.busy = NO;
++   if (!result) return ra_threeds_alert(self, CDLoc(@"savehist.err.import_title", @"Import Failed"), error.localizedDescription);
++   self.highlight = ra_backup_read_manifest(result)[@"romSHA256"];
++   rgp_toast(self, CDLoc(@"archive.toast.imported", @"Backup Imported"));
++   [self reload];
++}
++- (void)archiveRaw:(NSURL *)url kind:(NSString *)kind cartridge:(NSString *)cart
++{
++   if (self.busy || !cart.length) return;
++   self.busy = YES;
++   __weak RADeckArchive *page = self;
++   NSString *corePath = cocoa_multisystem_core_path_in_bundle(cart, NSBundle.mainBundle.privateFrameworksPath, cocoa_multisystem_cores());
++   RAThreeDSSaveTarget *record = ra_backup_targets_for_cart(cart).firstObject;
++   ra_backup_run(NO, ^NSURL *(NSError **error) {
++      NSString *core = nil, *version = nil;
++      ra_entries_read_core_identity(corePath, &core, &version);
++      core = core ?: record.coreName ?: rgp_core_name(cart);
++      if (!core.length || ([kind isEqual:@"azaharSave"] && !ra_backup_azahar_program_id(cart)))
++      {
++         *error = ra_backup_error(RAThreeDSSaveBackupMissing, CDLoc(@"saveent.err.no_target_save", @"Game or core for this save not found."));
++         return nil;
++      }
++      /* An external file cannot attest to the core version that produced it. */
++      RAThreeDSSaveTarget *target = ra_entries_target(cart, url.path, core, @"");
++      target.kind = kind;
++      if ([kind isEqual:@"state"])
++      {
++         target.slot = @0;
++         target.entryKind = @"manual";
++         target.entryImported = YES;
++      }
++      BOOL scoped = [url startAccessingSecurityScopedResource];
++      NSURL *result = rgp_package_external(url, target, ra_backup_directory(), error);
++      if (scoped) [url stopAccessingSecurityScopedResource];
++      return result;
++   }, ^(NSURL *result, NSError *error) { [page finishImport:result error:error]; });
++}
++- (void)chooseGameFor:(NSURL *)url kind:(NSString *)kind
++{
++   NSString *filter = self.entryCartridge ?: self.game[@"path"];
++   BOOL state = [kind isEqual:@"state"], folder = [kind isEqual:@"azaharSave"];
++   if ((state && !ra_backup_legacy_state_name(url.lastPathComponent)) ||
++       (!state && !folder && ![@[@"sav", @"srm", @"dsv"] containsObject:url.pathExtension.lowercaseString]))
++      return ra_threeds_alert(self, CDLoc(@"savehist.err.import_title", @"Import Failed"),
++         CDLoc(@"backup.err.invalid_format", @"Incompatible save format or corrupted file."));
++   if ([self isDetailMode] && !filter.length)
++      return ra_threeds_alert(self, CDLoc(@"savehist.err.import_title", @"Import Failed"), CDLoc(@"saveent.err.no_target_save", @"Game or core for this save not found."));
++   NSString *docs = [RetroArch_iOS get].documentsDirectory;
++   self.busy = YES;
++   __weak RADeckArchive *page = self;
++   dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0), ^{
++      NSArray *games = ra_title_cards(ra_threeds_read_games(docs, @[], NULL), docs, NSLocale.preferredLanguages.firstObject);
++      NSMutableArray *options = [NSMutableArray array];
++      NSString *base = url.lastPathComponent.stringByDeletingPathExtension;
++      if ([base.pathExtension.lowercaseString isEqual:@"state"]) base = base.stringByDeletingPathExtension;
++      for (NSDictionary *game in games)
++      {
++         NSString *path = game[@"path"], *system = game[@"system"];
++         if (!path.length || (filter && ![filter.stringByStandardizingPath isEqual:path.stringByStandardizingPath])) continue;
++         if (!state && folder != [system isEqual:@"3DS"]) continue;
++         if ([kind isEqual:@"save"] && [system isEqual:@"PSP"]) continue;
++         if ([url.pathExtension.lowercaseString isEqual:@"dsv"] && ![system isEqual:@"DS"]) continue;
++         NSString *title = ra_card_title(game) ?: path.lastPathComponent;
++         NSString *sub = [NSString stringWithFormat:@"%@ · %@", system ?: @"", path.lastPathComponent];
++         NSDictionary *option = @{@"title":title, @"subtitle":sub, @"action":[^{
++            [page archiveRaw:url kind:kind cartridge:path];
++         } copy]};
++         if ([base.lowercaseString isEqual:title.lowercaseString] || [base.lowercaseString isEqual:[game[@"name"] lowercaseString]]
++             || [base hasPrefix:[title stringByAppendingString:@" - "]] || [base isEqual:[title stringByAppendingString:@" Save"]])
++            [options insertObject:option atIndex:0];
++         else [options addObject:option];
++      }
++      dispatch_async(dispatch_get_main_queue(), ^{
++         RADeckArchive *owner = page;
++         owner.busy = NO;
++         if (!owner.viewIfLoaded.window) return;
++         if (!options.count) return ra_threeds_alert(owner, CDLoc(@"savehist.err.import_title", @"Import Failed"),
++            CDLoc(@"saveent.err.no_target_save", @"Game or core for this save not found."));
++         ra_threeds_choice_sheet(owner, @"archivebox", [owner accent], CDLoc(@"import.err.select_one", @"Select one game or system."),
++            [NSString stringWithFormat:@"%@\n%@",url.lastPathComponent,CDLoc(@"saveent.err.unverified_file", @"Cannot verify that this file matches the game and core version.")], options);
++      });
++   });
++}
+ - (void)documentPicker:(UIDocumentPickerViewController *)picker didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls
+ {
+    NSURL *url = urls.firstObject;
+-   if (!url) return;
+-   NSString *cartFilter = self.entryCartridge ?: self.game[@"path"];
+-   self.busy = YES;
+-   __weak RADeckArchive *weakSelf = self;
+-   [RAThreeDSSaveBackup importPackage:url forCartridge:cartFilter completion:^(NSURL *result, NSError *error) {
+-      RADeckArchive *owner = weakSelf;
+-      if (!owner) return;
+-      owner.busy = NO;
+-      if (error) return ra_threeds_alert(owner, CDLoc(@"savehist.err.import_title", @"Import Failed"), error.localizedDescription);
+-      NSDictionary *manifest = result ? ra_backup_read_manifest(result) : nil;
+-      owner.highlight = manifest[@"romSHA256"];
+-      rgp_toast(owner, CDLoc(@"archive.toast.imported", @"Backup Imported"));
+-      [owner reload];
+-   }];
++   NSString *kind = self.importKind;
++   self.importKind = nil;
++   if (!url || !kind || self.busy) return;
++   void (^take)(void) = ^{
++      if (![kind isEqual:@"package"]) return [self chooseGameFor:url kind:kind];
++      self.busy = YES;
++      [RAThreeDSSaveBackup importPackage:url forCartridge:self.entryCartridge ?: self.game[@"path"]
++         completion:^(NSURL *result, NSError *error) { [self finishImport:result error:error]; }];
++   };
++   if (self.presentedViewController == picker) [self dismissViewControllerAnimated:YES completion:take];
++   else take();
+ }
+ /* the game a backup was just imported for: scrolled to, outlined in LCD green for a moment */
+ - (void)flashHighlight
+@@ -985,7 +1089,7 @@
+ }
+ - (void)dealloc
+ {
+-   RARCH_RELEASE(_games); RARCH_RELEASE(_game); RARCH_RELEASE(_seedGame); RARCH_RELEASE(_tidy); RARCH_RELEASE(_highlight); RARCH_RELEASE(_entryCartridge);
++   RARCH_RELEASE(_games); RARCH_RELEASE(_game); RARCH_RELEASE(_seedGame); RARCH_RELEASE(_tidy); RARCH_RELEASE(_highlight); RARCH_RELEASE(_entryCartridge); RARCH_RELEASE(_importKind);
+    RARCH_SUPER_DEALLOC();
+ }
+ @end
+--- a/ui/drivers/cocoa/three_ds_cart_back.m
++++ b/ui/drivers/cocoa/three_ds_cart_back.m
+@@ -1028,7 +1028,7 @@
+    BOOL hasList = (self.entries.count > 0 && editable && !self.loadError.length);
+ 
+    /* Minimalist 1-line frameless caption directly on canvas (zero redundant white card / zero noise badges) */
+-   NSString *gameName = ra_threeds_display_name(self.cartridge.lastPathComponent.stringByDeletingPathExtension);
++   NSString *gameName = ra_title_for_path(self.cartridge, nil);
+    BOOL is3DS = [self.status[@"core"] isEqual:@"azahar.libretro"];
+    NSString *ver = (is3DS && [self.revision[@"version"] length]) ? [@"v" stringByAppendingString:self.revision[@"version"]] : nil;
+    BOOL preboot = [self.status[@"preboot"] boolValue];
+--- a/ui/drivers/cocoa/three_ds_companion.m
++++ b/ui/drivers/cocoa/three_ds_companion.m
+@@ -632,6 +632,92 @@
+ 
+ #include "three_ds_rom_library.m"
+ 
++/* Only decorate visible library models. Never change the ROM/cover/save key. */
++/* Path-only panels share labels populated during the background library scan.
++ * Do not read the ROM on the main thread or use these labels as file keys. */
++static NSCache *ra_path_titles(void)
++{
++   static NSCache *cache;
++   static dispatch_once_t once;
++   dispatch_once(&once, ^{
++      cache = [[NSCache alloc] init];
++      cache.countLimit = 4096;
++   });
++   return cache;
++}
++
++static NSString *ra_title_for_path(NSString *path, NSString *fallback)
++{
++   if (path.length)
++   {
++      NSUInteger slot = ra_rom_title_slot(NSLocale.preferredLanguages.firstObject);
++      NSString *label = [ra_path_titles() objectForKey:@[path, @(slot)]];
++      if (label.length) return label;
++   }
++   NSString *name = fallback ?: path.lastPathComponent.stringByDeletingPathExtension;
++   return name.length ? ra_threeds_display_name(name) : nil;
++}
++
++static NSString *ra_card_title(NSDictionary *card)
++{
++   return card[@"localizedTitle"] ?: ra_title_for_path(card[@"path"], card[@"name"]);
++}
++
++static NSArray *ra_title_cards(NSArray *games, NSString *documents, NSString *language)
++{
++   NSUInteger slot = ra_rom_title_slot(language);
++   if (slot == NSNotFound || !games.count) return games;
++   static NSCache *titles;
++   static dispatch_once_t once;
++   dispatch_once(&once, ^{
++      titles = [[NSCache alloc] init];
++      titles.countLimit = 2048;
++   });
++   NSMutableDictionary *imports = nil;
++   NSMutableArray *result = [NSMutableArray arrayWithCapacity:games.count];
++   for (NSDictionary *game in games)
++   {
++      [result addObject:game];
++      NSString *path = game[@"path"], *ext = path.pathExtension.lowercaseString;
++      if (!ext || ![@[@"3ds", @"cci", @"app", @"cxi", @"nds", @"ds"] containsObject:ext]) continue;
++      NSString *stamp = ra_rom_stamp(path);
++      NSArray *displayKey = @[path, @(slot)];
++      if (!stamp) { [ra_path_titles() removeObjectForKey:displayKey]; continue; }
++      if (!imports)
++      {
++         imports = [NSMutableDictionary dictionary];
++         NSDictionary *receipts = [NSDictionary dictionaryWithContentsOfFile:ra_rom_receipts(documents)];
++         for (NSString *key in receipts)
++         {
++            NSDictionary *item = receipts[key];
++            if ([item isKindOfClass:NSDictionary.class] && [item[@"stamp"] isKindOfClass:NSString.class])
++               imports[item[@"stamp"]] = key.lastPathComponent;
++         }
++      }
++      if (imports[stamp] && ![imports[stamp] isEqual:path.lastPathComponent])
++      {
++         [ra_path_titles() removeObjectForKey:displayKey];
++         continue;
++      }
++      NSArray *key = @[stamp, ext, @(slot)];
++      NSString *label = [titles objectForKey:key];
++      if (!label)
++      {
++         NSString *raw = nil;
++         ra_rom_metadata(path, &raw, slot, NO);
++         label = ra_rom_label(raw, [ext isEqual:@"nds"] || [ext isEqual:@"ds"]);
++         [titles setObject:label ?: @"" forKey:key];
++      }
++      if (!label.length) { [ra_path_titles() removeObjectForKey:displayKey]; continue; }
++      [ra_path_titles() setObject:label forKey:displayKey];
++      NSMutableDictionary *card = [NSMutableDictionary dictionaryWithDictionary:game];
++      card[@"localizedTitle"] = label;
++      [result replaceObjectAtIndex:result.count - 1 withObject:card];
++   }
++   return result;
++}
++
++
+ static NSArray *ra_threeds_read_games(NSString *documents, NSArray *recent, NSError **scanError)
+ {
+    NSFileManager *manager = [NSFileManager defaultManager];
+@@ -820,7 +906,7 @@
+    NSArray *recent = [[NSUserDefaults standardUserDefaults] arrayForKey:@"ThreeDSRecentGames"] ?: @[];
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+       NSError *scanError = nil;
+-      NSArray *games = ra_threeds_read_games(documents, recent, &scanError);
++      NSArray *games = ra_title_cards(ra_threeds_read_games(documents, recent, &scanError), documents, NSLocale.preferredLanguages.firstObject);
+       dispatch_async(dispatch_get_main_queue(), ^{
+          if (generation != self.libraryGeneration) return;
+          self.games = games;
+@@ -837,7 +923,7 @@
+    NSString *query = search.searchBar.text ?: @"";
+    self.visibleGames = query.length ? [self.games filteredArrayUsingPredicate:
+       [NSPredicate predicateWithBlock:^BOOL(NSDictionary *game, NSDictionary *bindings) {
+-         return [game[@"name"] localizedCaseInsensitiveContainsString:query];
++         return [game[@"name"] localizedCaseInsensitiveContainsString:query] || [game[@"localizedTitle"] localizedCaseInsensitiveContainsString:query];
+       }]] : self.games;
+    [self.tableView reloadData];
+ }
+@@ -996,7 +1082,7 @@
+    if (self.page == RA_THREEDS_LIBRARY)
+    {
+       NSDictionary *game = self.visibleGames[indexPath.row];
+-      cell.textLabel.text = game[@"name"];
++      cell.textLabel.text = ra_card_title(game);
+       cell.detailTextLabel.text = [game[@"recent"] boolValue] ? CDLoc(@"comp.recent_badge", @"Recently Played")
+          : cocoa_multisystem_system_name(game[@"path"]) ?: CDLoc(@"comp.game_fallback", @"Game");      /* "3DS", "DS", "GBA": no maker's name */
+       cell.imageView.image = [UIImage systemImageNamed:@"gamecontroller"];
+@@ -3800,8 +3886,7 @@
+    if (cart.length && ![cart isEqualToString:(self.loadedCartPath ?: @"")])
+    {
+       self.loadedCartPath = cart;
+-      NSString *rawName = cart.lastPathComponent.stringByDeletingPathExtension ?: @"";
+-      self.titleLabel.text = ra_threeds_display_name(rawName);
++      self.titleLabel.text = ra_title_for_path(cart, nil);
+       UIImage *cover = ra_console_dock_load_artwork(cart, sys);
+       self.artView.image = cover;
+       self.artFallbackLabel.text = cover ? nil : (sys.length ? sys : @"CART·DECK");
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -766,7 +766,7 @@
+    {
+       /* Without box art, a tinted label carries the title. */
+       self.label.backgroundColor = image ? UIColor.blackColor : ra_threeds_tile_color([game[@"tint"] unsignedIntegerValue]);
+-      self.title.text = image ? nil : ra_threeds_display_name(game[@"name"]);
++      self.title.text = image ? nil : ra_card_title(game);
+    }
+    self.systemTag.text = isBlank ? nil : system;
+    /* no implicit fade: a reused or re-dealt cart would flash its previous colours (it showed after eject) */
+@@ -8436,7 +8436,7 @@
+    self.loading = YES;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+       NSError *error = nil;
+-      NSArray *games = ra_threeds_read_games(documents, recent, &error);
++      NSArray *games = ra_title_cards(ra_threeds_read_games(documents, recent, &error), documents, NSLocale.preferredLanguages.firstObject);
+       NSMutableOrderedSet *addedPaths = [NSMutableOrderedSet orderedSet];
+       for (id v in addedRaw)
+          if ([v isKindOfClass:[NSString class]] && [v length])
+@@ -8486,7 +8486,7 @@
+                   [NSFileManager.defaultManager removeItemAtPath:[base stringByAppendingString:suffix] error:nil];
+             }
+             NSString *title = nil;
+-            cover = ra_threeds_rom_icon(game[@"path"], &title);
++            cover = ra_rom_metadata(game[@"path"], &title, 1, YES); /* Keep the English artwork search hint. */
+             if (cover) card[@"embeddedIcon"] = @YES;
+             if (title.length) card[@"artworkTitle"] = title;
+             card[@"needsArtwork"] = @(ra_artwork_eligible(card));
+@@ -8545,6 +8545,7 @@
+                NSDictionary *a = self.allGames[i], *b = cards[i];
+                if (![a[@"path"] isEqualToString:b[@"path"] ?: @""]
+                    || ![a[@"name"] isEqualToString:b[@"name"] ?: @""]
++                   || ![(a[@"localizedTitle"] ?: @"") isEqual:(b[@"localizedTitle"] ?: @"")]
+                    || ![a[@"system"] isEqualToString:b[@"system"] ?: @""]
+                    || [a[@"recent"] boolValue] != [b[@"recent"] boolValue]
+                    || [a[@"added"] boolValue] != [b[@"added"] boolValue]
+@@ -8791,7 +8792,7 @@
+    }
+    else
+    {
+-      cell.accessibilityLabel = [NSString stringWithFormat:@"%@, %@", ra_threeds_display_name(game[@"name"]), game[@"system"]];
++      cell.accessibilityLabel = [NSString stringWithFormat:@"%@, %@", ra_card_title(game), game[@"system"]];
+       cell.accessibilityHint = CDLoc(@"deck.cart.a11y_hint", @"Double-tap to insert into slot");
+    }
+    return cell;
+@@ -10654,7 +10655,7 @@
+    self.nameLabel.textColor = rd_ink();
+    self.nameLabel.hidden = NO;
+    self.metaRow.hidden = NO;
+-   self.nameLabel.text = ra_threeds_display_name(game[@"name"]);
++   self.nameLabel.text = ra_card_title(game);
+    self.metaBadge.text = [NSString stringWithFormat:@" %@ ", game[@"system"] ?: @""];
+    self.metaLabel.text = [game[@"added"] boolValue]
+       ? CDLoc(@"comp.recent_added_badge", @"Recently Added")
+@@ -10772,7 +10773,7 @@
+          }
+          BOOL quiet = dockSeated && !booting;   /* the save screen shows the game and the card: the LCD keeps the machine's state */
+          self.lcdTop.text = quiet ? nil : status;
+-         [self typeLCD:none ? CDLoc(@"deck.lcd.add_prompt", @"Tap ＋ to add games") : !dockSeated ? CDLoc(@"deck.lcd.drag_prompt", @"Pull down to insert") : booting ? ra_threeds_display_name(game[@"name"]) : status];
++         [self typeLCD:none ? CDLoc(@"deck.lcd.add_prompt", @"Tap ＋ to add games") : !dockSeated ? CDLoc(@"deck.lcd.drag_prompt", @"Pull down to insert") : booting ? ra_card_title(game) : status];
+       }
+    }
+    if (asking)
+@@ -11117,7 +11118,7 @@
+       ? (dark ? ra_threeds_rgb(0x13161E) : ra_threeds_rgb(0xE8ECEF))
+       : ra_threeds_tile_color([game[@"tint"] unsignedIntegerValue]);
+    self.stageCoverFallback.hidden = cover != nil;
+-   self.stageCoverFallback.text = cover ? nil : ra_threeds_display_name(game[@"name"]);
++   self.stageCoverFallback.text = cover ? nil : ra_card_title(game);
+    self.stageCoverClip.layer.borderColor = (dark
+       ? [UIColor colorWithWhite:1 alpha:0.15]
+       : [UIColor colorWithWhite:0 alpha:0.09]).CGColor;
+@@ -11141,7 +11142,7 @@
+          @"SG-1000": @"SG-1000", @"PC Engine": @"PC Engine", @"Arcade": @"Arcade"
+       };
+    NSString *prettySys = sysFullNames[system] ?: system;
+-   self.stageTitleLabel.text = ra_threeds_display_name(game[@"name"]);
++   self.stageTitleLabel.text = ra_card_title(game);
+    self.stageTitleLabel.textColor = rd_ink();
+    self.stageSystemPill.text = prettySys;
+    self.stageSystemPill.hidden = prettySys.length == 0;
+@@ -11198,7 +11199,7 @@
+       self.stageStickyThumb.image = cover;
+       self.stageStickyThumb.hidden = (cover == nil);
+       self.stageStickyThumb.layer.borderColor = (dark ? [UIColor colorWithWhite:1 alpha:0.16] : [UIColor colorWithWhite:0 alpha:0.10]).CGColor;
+-      self.stageStickyTitle.text = ra_threeds_display_name(game[@"name"]);
++      self.stageStickyTitle.text = ra_card_title(game);
+       self.stageStickyTitle.textColor = rd_ink();
+       self.stageStickySub.text = CDLoc(@"deck.stage.back_to_play", @"Back to Play");
+       self.stageStickySub.textColor = rd_sub();
+@@ -11916,7 +11917,7 @@
+    flyer.transform = CGAffineTransformMakeScale(rect.size.width / flyer.bounds.size.width, rect.size.width / flyer.bounds.size.width);
+    flyer.userInteractionEnabled = YES; /* the seated cartridge is pulled up to eject */
+    flyer.isAccessibilityElement = YES;
+-   flyer.accessibilityLabel = CDLocFmt(@"deck.flyer.a11y_fmt", @"%@, inserted in slot", ra_threeds_display_name(game[@"name"]));
++   flyer.accessibilityLabel = CDLocFmt(@"deck.flyer.a11y_fmt", @"%@, inserted in slot", ra_card_title(game));
+    flyer.accessibilityHint = CDLoc(@"deck.flyer.a11y_hint", @"Pull up to eject");
+    /* Inherit live gyro sheen on lift so handing off from cell.cart -> flyer NEVER snaps the metallic gloss */
+    [flyer syncSheenToTilt:self.tilt duration:0.0];
+@@ -14581,6 +14582,7 @@
+          }
+       }
+ 
++      if (fresh) fresh = ra_title_cards(@[fresh], documents, NSLocale.preferredLanguages.firstObject).firstObject;
+       dispatch_async(dispatch_get_main_queue(), ^{
+          RADeck *deck = weakSelf;
+          if (!deck) return;
+@@ -14593,7 +14595,7 @@
+          }
+          /* Stage 2: Show live "표지 불러오는 중…" on the Dock LCD while the seated cartridge shimmers */
+          deck.blankStage = 2;
+-         NSString *stage2Name = fresh[@"name"] ?: [fresh[@"path"] lastPathComponent].stringByDeletingPathExtension;
++         NSString *stage2Name = ra_card_title(fresh) ?: [fresh[@"path"] lastPathComponent].stringByDeletingPathExtension;
+          if (stage2Name.length)
+             deck.blankImportDetailText = stage2Name;
+          [deck paint];
+@@ -14610,6 +14612,7 @@
+             @"tint": @(tint),
+             @"added": @YES
+          }];
++         if (fresh[@"localizedTitle"]) card[@"localizedTitle"] = fresh[@"localizedTitle"];
+          UIImage *(^loadCover)(void) = ^UIImage *{
+             NSString *custom = [[documents stringByAppendingPathComponent:@"Covers"]
+                stringByAppendingPathComponent:[freshName stringByAppendingPathExtension:@"png"]];
+@@ -14893,7 +14896,7 @@
+    if (self.wifiBatchCount > 1)
+       self.blankImportDetailText = CDLocFmt(@"deck.blank.import_multi_fmt", @"%lu files", (unsigned long)self.wifiBatchCount);
+    else if (alreadyImported.count == 1)
+-      self.blankImportDetailText = [alreadyImported.firstObject.lastPathComponent stringByDeletingPathExtension];
++      self.blankImportDetailText = ra_title_for_path(alreadyImported.firstObject, nil);
+    else
+       self.blankImportDetailText = nil;
+    [self refreshBlankCardVisuals];
+@@ -16008,7 +16011,7 @@
+ 
+    /* Native iOS 26 style Liquid Glass Action Menu (246pt wide, 26pt continuous radius, left icons, 1-line 2-part header) */
+    CGFloat menuW = 246.0;
+-   NSString *name = ra_threeds_display_name(game[@"name"]) ?: @"";
++   NSString *name = ra_card_title(game) ?: @"";
+    NSString *meta = rd_game_meta_summary(game);
+    CGFloat headH = 38.0;
+    CGFloat sepH = 9.0;
+@@ -16243,7 +16246,7 @@
+    if (self.state == RD_IDLE) return go();
+    if ([self.games[item][@"path"] isEqualToString:self.seatedPath]) return;
+    ra_threeds_confirm(self, CDLoc(@"deck.confirm.swap_title", @"Switch Cartridges?"),
+-      CDLocFmt(@"deck.confirm.swap_msg_fmt", @"Eject %1$@ and insert %2$@.", ra_threeds_display_name([self current][@"name"]), ra_threeds_display_name(self.games[item][@"name"])), CDLoc(@"deck.action.swap", @"Switch"), ^{
++      CDLocFmt(@"deck.confirm.swap_msg_fmt", @"Eject %1$@ and insert %2$@.", ra_card_title([self current]), ra_card_title(self.games[item])), CDLoc(@"deck.action.swap", @"Switch"), ^{
+          if (self.state == RD_PAUSED) [self closeGameThenEject:go];
+          else [self ejectThen:go];
+       });
+@@ -16252,7 +16255,7 @@
+ {
+    NSDictionary *attributes = [[NSFileManager defaultManager] attributesOfItemAtPath:game[@"path"] error:nil];
+    NSString *size = [NSByteCountFormatter stringFromByteCount:(long long)attributes.fileSize countStyle:NSByteCountFormatterCountStyleFile];
+-   ra_threeds_alert(self, ra_threeds_display_name(game[@"name"]), [NSString stringWithFormat:@"%@ · %@\n%@", game[@"system"], size, [game[@"path"] lastPathComponent]]);
++   ra_threeds_alert(self, ra_card_title(game), [NSString stringWithFormat:@"%@ · %@\n%@", game[@"system"], size, [game[@"path"] lastPathComponent]]);
+ }
+ - (void)removeGame:(NSDictionary *)game
+ {
+@@ -16265,7 +16268,7 @@
+       return ra_threeds_alert(presenter, CDLoc(@"deck.err.cannot_delete_title", @"Cannot Delete Cartridge"), CDLoc(@"deck.err.cannot_delete_msg", @"This file is outside the app folder. Manage it in Files."));
+    NSString *stamp = ra_rom_stamp(path);
+    NSString *message = CDLocFmt(@"deck.confirm.delete_msg_fmt", @"Removes the %@ ROM file from CartDeck. Existing saves are kept. This cannot be undone.",
+-      ra_threeds_display_name(game[@"name"]));
++      ra_card_title(game));
+    if (rd_is_loaded(path))
+       message = [message stringByAppendingString:CDLoc(@"deck.confirm.delete_running_suffix", @" The running game will close and unsaved progress may be lost.")];
+    ra_threeds_confirm(presenter, CDLoc(@"deck.confirm.delete_title", @"Delete Cartridge?"), message, CDLoc(@"common.delete", @"Delete"), ^{
+@@ -20692,7 +20695,7 @@
+    self.gamePath = game[@"path"];
+    self.accessibilityIdentifier = game[@"path"];
+    self.isAccessibilityElement = YES;
+-   self.accessibilityLabel = [NSString stringWithFormat:@"%@, %@", ra_threeds_display_name(game[@"name"]), system ?: @""];
++   self.accessibilityLabel = [NSString stringWithFormat:@"%@, %@", ra_card_title(game), system ?: @""];
+    self.accessibilityTraits = UIAccessibilityTraitButton;
+    self.backgroundColor = UIColor.clearColor;
+    self.clipsToBounds = NO;
+@@ -20708,7 +20711,7 @@
+    self.cart.userInteractionEnabled = NO;
+    [self.stageView addSubview:self.cart];
+ 
+-   self.titleLabel = ra_threeds_text(ra_threeds_display_name(game[@"name"]), rd_font(11.0, UIFontWeightSemibold), rd_ink());
++   self.titleLabel = ra_threeds_text(ra_card_title(game), rd_font(11.0, UIFontWeightSemibold), rd_ink());
+    self.titleLabel.textAlignment = NSTextAlignmentCenter;
+    self.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.titleLabel.numberOfLines = 2;
+--- a/ui/drivers/cocoa/three_ds_firmware.m
++++ b/ui/drivers/cocoa/three_ds_firmware.m
+@@ -218,8 +218,12 @@
+    if (!ra_import_member_safe(name))
+       return nil;
+    NSArray<NSString *> *parts = name.lowercaseString.pathComponents;
+-   NSUInteger title = [parts indexOfObject:@"title"];
+-   if (title == NSNotFound || parts.count - title != 5 || ![parts[title + 3] isEqual:@"content"])
++   /* A ZIP can start at title/ or its contents. Match the suffix even if
++    * a wrapper folder is also named "title". */
++   if (parts.count == 4) parts = [@[@"title"] arrayByAddingObjectsFromArray:parts];
++   if (parts.count < 5) return nil;
++   NSUInteger title = parts.count - 5;
++   if (![parts[title] isEqual:@"title"] || ![parts[title + 3] isEqual:@"content"])
+       return nil;
+    NSString *category = parts[title + 1], *idLow = parts[title + 2], *nameOnDisk = parts.lastObject;
+    NSArray *systemCategories = @[@"00040010", @"0004001b", @"00040030", @"0004009b", @"000400db", @"00040130", @"00040138"];
+@@ -399,6 +403,13 @@
+ }
+ 
+ /* A boot content ID and title ID come from the TMD, not the ZIP's directory names. */
++static NSString *ra_firmware_nand_report(NSArray<NSString *> *issues)
++{
++   if (!issues.count) return nil;
++   NSString *sample = [[issues subarrayWithRange:NSMakeRange(0, MIN(3, issues.count))] componentsJoinedByString:@"\n"];
++   return [NSString stringWithFormat:@"NAND%@\n%@", CDLocFmt(@"fw.pick_detail_skipped_fmt", @" · %lu skipped", (unsigned long)issues.count), sample];
++}
++
+ static BOOL ra_firmware_nand_complete(NSString *content, NSString *destination)
+ {
+    NSArray<NSString *> *files = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:content error:nil];
+@@ -406,6 +417,7 @@
+    NSString *category = parts[parts.count - 3];
+    NSString *title = [category stringByAppendingString:parts[parts.count - 2]];
+    BOOL complete = NO;
++   NSSet *members = [NSSet setWithArray:files ?: @[]];
+    for (NSString *file in files)
+    {
+       NSString *path = [content stringByAppendingPathComponent:file];
+@@ -432,27 +444,30 @@
+          ra_firmware_be32(data + body + 0x4c), ra_firmware_be32(data + body + 0x50)];
+       size_t count = (size_t)data[body + 0x9e] << 8 | data[body + 0x9f];
+       if (![title isEqual:titleInTmd] || !count || count > (tmd.length - chunks) / 0x30) return NO;
++      BOOL hasMain = NO;
+       for (size_t i = 0; i < count; i++)
+       {
+          const uint8_t *chunk = data + chunks + i * 0x30;
+          if (chunk[4] || chunk[5]) continue; /* content index zero is the main application */
+          NSString *app = [NSString stringWithFormat:@"%08x.app", ra_firmware_be32(chunk)];
+-         if ([files containsObject:app]) complete = YES;
+-         else return NO;
+-      }
++         if (![members containsObject:app]) return NO;
++         hasMain = YES;
++      }
++      if (!hasMain) return NO;
++      complete = YES;
+    }
+    return complete;
+ }
+ 
+ static BOOL ra_firmware_stage_archive(NSString *source, BOOL rar, NSString *stage, NSString *directory,
+       NSString *azahar, NSArray *entries, BOOL allowNestedNand, uint64_t *remaining,
+-      NSMutableDictionary *files, NSError **error);
++      NSMutableDictionary *files, NSMutableArray *issues, NSError **error);
+ 
+ typedef BOOL (^ra_firmware_unpack)(NSString *, NSError **);
+ 
+ static BOOL ra_firmware_stage_member(NSString *name, uint64_t size, NSString *stage, NSString *directory,
+       NSString *azahar, NSArray *entries, BOOL importNand, BOOL allowNestedNand,
+-      uint64_t *remaining, NSMutableDictionary *titles, NSMutableDictionary *files,
++      uint64_t *remaining, NSMutableDictionary *titles, NSMutableDictionary *files, NSMutableArray *issues,
+       ra_firmware_unpack extract, NSError **error)
+ {
+    NSDictionary *entry = ra_firmware_match(name, entries);
+@@ -460,9 +475,7 @@
+    if (!entry && !nand) return YES;
+    BOOL nested = [entry[@"layout"] isEqual:@"nand"];
+    if (nested && !allowNestedNand) return YES;
+-   BOOL validSize = size && size <= *remaining &&
+-      (nested || (nand ? size <= ([nand.pathExtension isEqual:@"app"] ? 128 * UINT64_C(1024) * 1024 : 1024 * 1024)
+-                       : ra_firmware_size_allowed(size, entry)));
++   BOOL validSize = size <= *remaining && (nand || (size && (nested || ra_firmware_size_allowed(size, entry))));
+    if (!validSize)
+    {
+       *error = ra_firmware_error(CDLocFmt(@"fw.err.member_size_fmt", @"%@ · Invalid size or exceeds extraction limit.", name.lastPathComponent));
+@@ -474,28 +487,43 @@
+    if (nand)
+    {
+       NSString *destination = [azahar stringByAppendingPathComponent:nand.stringByDeletingLastPathComponent];
+-      if (!titles[destination])
++      /* Never assemble a title from different dumps in one archive. */
++      NSString *origin = name.stringByDeletingLastPathComponent;
++      NSMutableDictionary *group = titles[destination];
++      if (!group)
+       {
+          if (![fm createDirectoryAtPath:temp withIntermediateDirectories:NO attributes:nil error:error]) return NO;
+-         titles[destination] = temp;
+-      }
+-      return extract([titles[destination] stringByAppendingPathComponent:nand.lastPathComponent], error);
++         group = [NSMutableDictionary dictionaryWithObjectsAndKeys:temp, @"path", origin, @"origin", nil];
++         titles[destination] = group;
++      }
++      if (group[@"problem"]) return YES;
++      NSString *target = [group[@"path"] stringByAppendingPathComponent:nand.lastPathComponent];
++      uint64_t limit = [nand.pathExtension isEqual:@"app"] ? 128 * UINT64_C(1024) * 1024 : 1024 * 1024;
++      if (!size || size > limit)
++         group[@"problem"] = CDLoc(@"fw.err.size_mismatch", @"Unexpected file size.");
++      else if (![origin isEqual:group[@"origin"]] || [fm fileExistsAtPath:target])
++         group[@"problem"] = CDLoc(@"fw.err.duplicate_dest", @"Multiple files map to the same destination.");
++      else
++         return extract(target, error);
++      return YES;
+    }
+    if (!extract(temp, error)) return NO;
+    if (!nested) return ra_firmware_stage_single(temp, stage, directory, azahar, entry, YES, files, error);
+-   BOOL ok = ra_firmware_stage_archive(temp, NO, stage, directory, azahar, @[entry], NO, remaining, files, error);
++   BOOL ok = ra_firmware_stage_archive(temp, NO, stage, directory, azahar, @[entry], NO, remaining, files, issues, error);
+    [fm removeItemAtPath:temp error:nil];
+    return ok;
+ }
+ 
+ typedef BOOL (^ra_firmware_archived_member)(NSString *, uint64_t, ra_firmware_unpack, NSError **);
+ 
+-static BOOL ra_firmware_walk_zip(int fd, ra_firmware_archived_member member, NSError **error)
++static BOOL ra_firmware_walk_zip(int fd, BOOL importNand, ra_firmware_archived_member member, NSError **error)
+ {
+    struct stat info;
+    rzip_archive_t *archive = NULL;
+    if (fd < 0 || fstat(fd, &info) || !S_ISREG(info.st_mode) || info.st_size < 22
+-       || (uint64_t)info.st_size > ra_firmware_zip_limit || !ra_import_zip_bounded(fd, (uint64_t)info.st_size)
++       || (uint64_t)info.st_size > ra_firmware_zip_limit
++       /* Full dumps can have thousands of folders unrelated to system titles. */
++       || !ra_zip_directory_limit(fd, (uint64_t)info.st_size, NULL, importNand ? 16384 : 4096)
+        || rzip_archive_open(&archive, NULL, (uint64_t)info.st_size, ra_import_zip_read, &fd) != RZIP_OK)
+    {
+       *error = ra_firmware_error(CDLoc(@"fw.err.zip_open_failed", @"Could not open ZIP. Select an unencrypted ZIP under 1 GiB."));
+@@ -505,8 +533,13 @@
+    for (uint32_t index = 0; ok && index < rzip_archive_num_entries(archive); index++)
+    {
+       const rzip_entry_t *entry = rzip_archive_entry(archive, index);
+-      NSString *name = ra_import_member_name(entry->name);
+-      if (!entry->is_dir && ra_import_member_safe(name))
++      if (entry->is_dir) continue;
++      NSString *name = [ra_import_member_name(entry->name) stringByReplacingOccurrencesOfString:@"\\" withString:@"/"];
++      if (name.length > 1024) continue;
++      NSUInteger start = 0;
++      while (start + 1 < name.length && [name characterAtIndex:start] == '.' && [name characterAtIndex:start + 1] == '/') start += 2;
++      if (start) name = [name substringFromIndex:start];
++      if (ra_import_member_safe(name))
+          ok = member(name, entry->size, ^BOOL(NSString *path, NSError **failure) {
+             return ra_firmware_unzip_member(archive, index, fd, path, failure);
+          }, error);
+@@ -535,40 +568,63 @@
+ 
+ static BOOL ra_firmware_stage_archive(NSString *source, BOOL rar, NSString *stage, NSString *directory,
+       NSString *azahar, NSArray *entries, BOOL allowNestedNand, uint64_t *remaining,
+-      NSMutableDictionary *files, NSError **error)
+-{
++      NSMutableDictionary *files, NSMutableArray *issues, NSError **error)
++{
++   NSUInteger priorIssues = issues.count;
+    NSMutableDictionary *titles = [NSMutableDictionary dictionary];
+    NSUInteger previousCount = files.count;
+-   BOOL importNand = azahar && [entries indexOfObjectPassingTest:^BOOL(NSDictionary *item, NSUInteger i, BOOL *stop) {
++   BOOL hasNand = entries.count && [entries indexOfObjectPassingTest:^BOOL(NSDictionary *item, NSUInteger i, BOOL *stop) {
+       return [item[@"layout"] isEqual:@"nand"];
+    }] != NSNotFound;
++   BOOL importNand = azahar.length && hasNand;
+    ra_firmware_archived_member member = ^BOOL(NSString *name, uint64_t size, ra_firmware_unpack extract, NSError **failure) {
+       return ra_firmware_stage_member(name, size, stage, directory, azahar, entries, importNand,
+-         allowNestedNand, remaining, titles, files, extract, failure);
++         allowNestedNand, remaining, titles, files, issues, extract, failure);
+    };
+    int fd = open(source.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+ #ifdef CARTDECK_RAR_IMPORT
+-   BOOL ok = rar ? ra_firmware_walk_rar(fd, member, error) : ra_firmware_walk_zip(fd, member, error);
++   BOOL ok = rar ? ra_firmware_walk_rar(fd, member, error) : ra_firmware_walk_zip(fd, importNand, member, error);
+ #else
+-   BOOL ok = ra_firmware_walk_zip(fd, member, error);
++   BOOL ok = ra_firmware_walk_zip(fd, importNand, member, error);
+ #endif
+    if (fd >= 0) close(fd);
+-   for (NSString *destination in titles)
+-   {
+-      if (!ok) break;
+-      if (!ra_firmware_nand_complete(titles[destination], destination))
+-      {
+-         *error = ra_firmware_error(CDLoc(@"fw.err.nand_invalid", @"Invalid 3DS system title (.app/.tmd) or title ID."));
+-         return NO;
+-      }
+-      ok = ra_firmware_add(titles[destination], destination, files, error);
+-   }
+-   if (ok && files.count == previousCount)
+-   {
+-      *error = ra_firmware_error(CDLocFmt(@"fw.err.archive_empty_fmt", @"No matching BIOS or firmware found in %@.", rar ? @"RAR" : @"ZIP"));
++   if (!ok) return NO; /* CRC, I/O and extraction budget failures abort the transaction. */
++   for (NSString *destination in [titles.allKeys sortedArrayUsingSelector:@selector(compare:)])
++   {
++      NSDictionary *group = titles[destination];
++      NSString *problem = group[@"problem"];
++      if (!problem && !ra_firmware_nand_complete(group[@"path"], destination))
++      {
++         NSArray *names = [NSFileManager.defaultManager contentsOfDirectoryAtPath:group[@"path"] error:error];
++         if (!names) return NO;
++         NSArray *extensions = [names valueForKey:@"pathExtension"];
++         NSString *missing = ![extensions containsObject:@"tmd"] ? @".tmd" : ![extensions containsObject:@"app"] ? @".app" : nil;
++         problem = missing ? [NSString stringWithFormat:@"%@ · %@", CDLoc(@"fw.status.missing", @"Missing"), missing]
++            : CDLoc(@"fw.err.nand_invalid", @"Invalid 3DS system title (.app/.tmd) or title ID.");
++      }
++      if (problem)
++      {
++         NSString *title = destination.stringByDeletingLastPathComponent;
++         [issues addObject:[NSString stringWithFormat:@"%@/%@ · %@", title.stringByDeletingLastPathComponent.lastPathComponent, title.lastPathComponent, problem]];
++         continue;
++      }
++      if (!ra_firmware_add(group[@"path"], destination, files, error)) return NO;
++   }
++   if (files.count == previousCount && issues.count == priorIssues)
++   {
++      NSString *message = CDLocFmt(@"fw.err.archive_empty_fmt", @"No matching BIOS or firmware found in %@.", rar ? @"RAR" : @"ZIP");
++      BOOL nandInput = hasNand && ([source.lastPathComponent.lowercaseString isEqual:@"nand.zip"] ||
++         [entries indexOfObjectPassingTest:^BOOL(NSDictionary *item, NSUInteger i, BOOL *stop) {
++            return ![item[@"system"] isEqual:@"3DS"];
++         }] == NSNotFound);
++      if (nandInput && !azahar.length)
++         message = CDLoc(@"fw.footer.3ds_need_shared", @"Importing 3DS files requires a shared save directory.");
++      else if (nandInput)
++         message = [message stringByAppendingString:@"\nNAND → title/0004xxxx/xxxxxxxx/content/\nxxxxxxxx.app + xxxxxxxx.tmd"];
++      *error = ra_firmware_error(message);
+       return NO;
+    }
+-   return ok;
++   return YES;
+ }
+ 
+ static BOOL ra_firmware_import_archive(NSString *extension)
+@@ -590,7 +646,7 @@
+ }
+ 
+ static BOOL ra_firmware_stage(NSArray<NSURL *> *sources, NSString *stage, NSString *directory, NSString *azahar,
+-      NSArray *entries, NSDictionary *selected, NSMutableDictionary *files, NSError **error)
++      NSArray *entries, NSDictionary *selected, NSMutableDictionary *files, NSMutableArray *issues, NSError **error)
+ {
+    uint64_t remaining = ra_firmware_zip_limit;
+    for (NSURL *source in sources)
+@@ -603,7 +659,7 @@
+       rar = [extension isEqual:@"rar"];
+ #endif
+       if (source.isFileURL && ra_firmware_import_archive(extension))
+-         ok = ra_firmware_stage_archive(source.path, rar, stage, directory, azahar, entries, YES, &remaining, files, error);
++         ok = ra_firmware_stage_archive(source.path, rar, stage, directory, azahar, entries, YES, &remaining, files, issues, error);
+       else
+       {
+          NSDictionary *entry = selected ?: ra_firmware_match(source.lastPathComponent, entries);
+@@ -615,6 +671,7 @@
+       if (scope) [source stopAccessingSecurityScopedResource];
+       if (!ok) return NO;
+    }
++   if (!files.count && issues.count) *error = ra_firmware_error(ra_firmware_nand_report(issues));
+    return files.count > 0;
+ }
+ 
+@@ -931,21 +988,23 @@
+       });
+    });
+ }
+-- (void)confirmInstall:(NSDictionary *)files fromStage:(NSString *)stage replace:(BOOL)replace
+-{
+-   if (!replace)
++- (void)confirmInstall:(NSDictionary *)files fromStage:(NSString *)stage replace:(BOOL)replace warning:(NSString *)warning
++{
++   if (!replace && !warning)
+    {
+       [self install:files fromStage:stage replace:NO];
+       return;
+    }
++   NSString *message = replace ? CDLoc(@"fw.replace.msg", @"Only verified BIOS and firmware files will be replaced.")
++      : CDLoc(@"fw.hint.verified_only", @"Only verified files will be installed.");
+    ra_threeds_present_dialog_ext(self, @"arrow.triangle.2.circlepath", ra_threeds_dynamic(0x181A20, 0xF0F2F7),
+-      CDLoc(@"fw.replace.title", @"Replace Existing Files?"),
+-      CDLoc(@"fw.replace.msg", @"Only verified BIOS and firmware files will be replaced."),
++      replace ? CDLoc(@"fw.replace.title", @"Replace Existing Files?") : CDLoc(@"fw.title", @"BIOS & Firmware"),
++      warning ? [NSString stringWithFormat:@"%@\n%@", warning, message] : message,
+       CDLoc(@"common.cancel", @"Cancel"),
+-      CDLoc(@"fw.replace.verb", @"Replace"),
++      replace ? CDLoc(@"fw.replace.verb", @"Replace") : CDLocFmt(@"fw.install.count_fmt", @"Install %lu", (unsigned long)files.count),
+       NO,
+       ^{
+-         [self install:files fromStage:stage replace:YES];
++         [self install:files fromStage:stage replace:replace];
+       },
+       ^{
+          dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+@@ -967,9 +1026,10 @@
+          [@"firmware-" stringByAppendingString:NSUUID.UUID.UUIDString]];
+       NSMutableDictionary *files = [NSMutableDictionary dictionary];
+       NSError *error = nil;
++      NSMutableArray *issues = [NSMutableArray array];
+       BOOL ok = [fm createDirectoryAtPath:stage withIntermediateDirectories:NO
+          attributes:@{NSFilePosixPermissions:@0700} error:&error]
+-         && ra_firmware_stage(urls, stage, directory, azahar, selection, selected, files, &error);
++         && ra_firmware_stage(urls, stage, directory, azahar, selection, selected, files, issues, &error);
+       BOOL replace = NO;
+       if (ok)
+          for (NSString *destination in files)
+@@ -984,7 +1044,7 @@
+       if (!ok) [fm removeItemAtPath:stage error:nil];
+       dispatch_async(dispatch_get_main_queue(), ^{
+          void (^finish)(void) = ^{
+-            if (ok) [self confirmInstall:files fromStage:stage replace:replace];
++            if (ok) [self confirmInstall:files fromStage:stage replace:replace warning:ra_firmware_nand_report(issues)];
+             else
+             {
+                self.busy = NO;
+--- a/ui/drivers/cocoa/three_ds_firmware_page.m
++++ b/ui/drivers/cocoa/three_ds_firmware_page.m
+@@ -52,6 +52,7 @@
+ @property(nonatomic) rdf_panel_mode kind;
+ @property(nonatomic, copy) NSDictionary *status;                 /* file mode: ra_firmware_status() */
+ @property(nonatomic, copy) NSArray<NSDictionary *> *found;       /* install mode: {entry, replace} */
++@property(nonatomic, copy) NSString *nandWarning;
+ @property(nonatomic, copy) NSArray<NSString *> *skipped;         /* install mode: picked files that are no system file */
+ @property(nonatomic, retain) NSMutableIndexSet *off;              /* install mode: found rows tapped out */
+ @property(nonatomic, copy) NSArray<UIStackView *> *pickRows;    /* install mode: the found rows, by index */
+@@ -217,6 +218,7 @@
+          [list addArrangedSubview:row];
+       }
+       [self.stack addArrangedSubview:list];
++      if (self.nandWarning.length) [self hint:self.nandWarning];
+       UIButton *go = [self key:@" " symbol:nil action:@selector(install:)];
+       self.go = go;
+       self.pickRows = rows;
+@@ -302,7 +304,7 @@
+    [super viewDidDisappear:animated];
+    if (self.kind == RDF_PANEL_INSTALL && !self.done) [self.page dropPending];
+ }
+-- (void)dealloc { RARCH_RELEASE(_status); RARCH_RELEASE(_found); RARCH_RELEASE(_off); RARCH_RELEASE(_pickRows); RARCH_RELEASE(_skipped); RARCH_SUPER_DEALLOC(); }
++- (void)dealloc { RARCH_RELEASE(_status); RARCH_RELEASE(_found); RARCH_RELEASE(_off); RARCH_RELEASE(_pickRows); RARCH_RELEASE(_skipped); RARCH_RELEASE(_nandWarning); RARCH_SUPER_DEALLOC(); }
+ @end
+ 
+ @implementation RADeckFirmware
+@@ -598,8 +600,9 @@
+       NSString *stage = [NSTemporaryDirectory() stringByAppendingPathComponent:[@"firmware-" stringByAppendingString:NSUUID.UUID.UUIDString]];
+       NSMutableDictionary *files = [NSMutableDictionary dictionary];
+       NSError *error = nil;
++      NSMutableArray *issues = [NSMutableArray array];
+       BOOL ok = [fm createDirectoryAtPath:stage withIntermediateDirectories:NO attributes:@{NSFilePosixPermissions:@0700} error:&error]
+-         && ra_firmware_stage(urls, stage, directory, azahar, selection, selected, files, &error);
++         && ra_firmware_stage(urls, stage, directory, azahar, selection, selected, files, issues, &error);
+       NSMutableArray *found = [NSMutableArray array];
+       BOOL replace = NO;
+       if (ok)
+@@ -636,6 +639,7 @@
+             panel.kind = RDF_PANEL_INSTALL;
+             panel.found = found.count ? found : @[@{@"entry": @{@"title": CDLoc(@"fw.card.tag", @"System Files"), @"file": @""}, @"replace": @(replace)}];
+             panel.skipped = skipped;
++            panel.nandWarning = ra_firmware_nand_report(issues);
+             rgp_present_panel(self, panel);
+          };
+          if (picker && self.presentedViewController == picker) [self dismissViewControllerAnimated:YES completion:finish];   /* opened from Files: no picker, and dismissing would close home */
+--- a/ui/drivers/cocoa/three_ds_game_page.m
++++ b/ui/drivers/cocoa/three_ds_game_page.m
+@@ -1166,8 +1166,8 @@
+ + (CGFloat)heightForFolder:(BOOL)folder
+ {
+    (void)folder;
+-   /* statusCard(92) + gap(22) + header(18) + gap(8) + 2 rows(120) + bottom(8) */
+-   return 92.0 + 22.0 + 18.0 + 8.0 + 120.0 + 8.0;
++   /* statusCard(92) + gap(22) + header(18) + gap(8) + 4 rows(240) + bottom(8) */
++   return 92.0 + 22.0 + 18.0 + 8.0 + 240.0 + 8.0;
+ }
+ - (UIButton *)makeRowWithTitle:(NSString *)title subtitle:(NSString *)subtitle enabled:(BOOL)enabled divider:(BOOL)divider
+    dark:(BOOL)dark target:(id)target action:(SEL)action tag:(NSInteger)tag
+@@ -1263,8 +1263,11 @@
+    self.noteLbl.textColor = rd_sub();
+    self.secHeader.textColor = rd_sub();
+ 
+-   (void)backupSel; (void)restoreSel;
+    for (UIView *v in [self.actionsStack.arrangedSubviews copy]) [v removeFromSuperview];
++   [self.actionsStack addArrangedSubview:[self makeRowWithTitle:CDLoc(@"savemgr.action.backup", @"Create Backup")
++      subtitle:CDLoc(@"archive.title", @"Backup Archive") enabled:filled divider:YES dark:dark target:target action:backupSel tag:tag]];
++   [self.actionsStack addArrangedSubview:[self makeRowWithTitle:CDLoc(@"savemgr.slot.from_archive", @"Restore from Archive")
++      subtitle:title enabled:YES divider:YES dark:dark target:target action:restoreSel tag:tag]];
+    [self.actionsStack addArrangedSubview:[self makeRowWithTitle:(folder ? CDLoc(@"savemgr.ingame.export_folder", @"Export Folder") : CDLoc(@"savemgr.slot.to_file", @"Export to File"))
+       subtitle:CDLoc(@"savemgr.ingame.export_sub", @"Share to another device or PC")
+       enabled:filled divider:YES dark:dark target:target action:exportSel tag:tag]];
+@@ -1280,7 +1283,9 @@
+    NSCharacterSet *bad = [NSCharacterSet characterSetWithCharactersInString:@"/\\:*?\"<>|\r\n"];
+    clean = [[clean componentsSeparatedByCharactersInSet:bad] componentsJoinedByString:@" "];
+    clean = [clean stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+-   return clean.length ? clean : @"Game";
++   while ([clean lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > 180)
++      clean = [clean substringToIndex:[clean rangeOfComposedCharacterSequenceAtIndex:clean.length - 1].location];
++   return clean.length && ![clean hasPrefix:@"."] ? clean : @"Game";
+ }
+ static NSURL *rgp_stage_export_url(NSURL *src, NSString *exportName)
+ {
+@@ -1288,7 +1293,13 @@
+    NSFileManager *fm = NSFileManager.defaultManager;
+    if (![fm fileExistsAtPath:src.path]) return nil;
+    NSString *root = [NSTemporaryDirectory() stringByAppendingPathComponent:@"CartDeckExport"];
+-   [fm removeItemAtPath:root error:nil];
++   /* An open Files picker may still be reading another staged export. */
++   for (NSURL *old in [fm contentsOfDirectoryAtURL:[NSURL fileURLWithPath:root] includingPropertiesForKeys:@[NSURLCreationDateKey] options:0 error:nil])
++   {
++      NSDate *created = nil;
++      if ([old getResourceValue:&created forKey:NSURLCreationDateKey error:nil] && created.timeIntervalSinceNow < -86400)
++         [fm removeItemAtURL:old error:nil];
++   }
+    NSString *dir = [root stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
+    if (![fm createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil]) return nil;
+    NSURL *dst = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:exportName]];
+@@ -1356,6 +1367,88 @@
+    }
+    return YES;
+ }
++/* Raw saves have no trusted game identity. Only call after the user confirms
++ * the cartridge. Publishing a package never touches a live save. */
++static NSURL *rgp_package_external(NSURL *source, RAThreeDSSaveTarget *target, NSURL *archive, NSError **error)
++{
++   BOOL folder = [target.kind isEqual:@"azaharSave"];
++   BOOL state = [target.kind isEqual:@"state"];
++   NSFileManager *fm = NSFileManager.defaultManager;
++   NSURL *work = [fm.temporaryDirectory URLByAppendingPathComponent:NSUUID.UUID.UUIDString isDirectory:YES];
++   NSURL *payload = source;
++   struct stat st;
++   BOOL ok = source.isFileURL && ra_backup_stat(source, &st);
++   if (folder)
++   {
++      ok = ok && S_ISDIR(st.st_mode) && ![source.pathExtension.lowercaseString isEqual:ra_backup_extension]
++         && ![fm fileExistsAtPath:[source URLByAppendingPathComponent:@"manifest.json"].path]
++         && rgp_validate_3ds_save_folder(source, error);
++      NSURL *inner = [source URLByAppendingPathComponent:@"00000001"];
++      BOOL isDir = NO;
++      if (ok && [fm fileExistsAtPath:inner.path isDirectory:&isDir])
++         ok = isDir && rgp_validate_3ds_save_folder(inner, error);
++      else if (ok)
++      {
++         /* A raw 00000001 folder must be nested under data in the package. */
++         payload = work;
++         ok = [fm createDirectoryAtURL:work withIntermediateDirectories:NO attributes:nil error:error]
++            && [fm copyItemAtURL:source toURL:[work URLByAppendingPathComponent:@"00000001"] error:error];
++      }
++   }
++   else
++   {
++      ok = ok && S_ISREG(st.st_mode) && st.st_size > 0 && (uint64_t)st.st_size <= ra_backup_raw_max
++         && (state ? ra_backup_legacy_state_name(source.lastPathComponent)
++                   : [@[@"sav", @"srm", @"dsv"] containsObject:source.pathExtension.lowercaseString])
++         && ra_backup_raw_format(source, source.lastPathComponent, target);
++   }
++   NSURL *package = nil;
++   NSDictionary *inventory = ok ? ra_backup_inventory(payload) : nil;
++   NSString *digest = inventory ? ra_backup_cartridge_digest(target.romPath) : nil;
++   if (digest.length)
++      package = ra_backup_publish(payload, ra_backup_target_manifest(target, digest, inventory, @"import"),
++         nil, archive, error);
++   if (payload == work) [fm removeItemAtURL:work error:nil];
++   if (!package && !*error)
++      *error = ra_backup_error(RAThreeDSSaveBackupInvalid, CDLoc(@"backup.err.invalid_format", @"Incompatible save format or corrupted file."));
++   return package;
++}
++
++/* Reuse the verified restore transaction, including its pre-replacement
++ * snapshot, for a folder selected directly in the in-game save manager. */
++static NSURL *rgp_apply_3ds_folder(NSURL *url, RAThreeDSSaveTarget *target, BOOL overwrite, NSError **error)
++{
++   NSFileManager *fm = NSFileManager.defaultManager;
++   NSURL *work = [fm.temporaryDirectory URLByAppendingPathComponent:NSUUID.UUID.UUIDString isDirectory:YES];
++   BOOL scoped = [url startAccessingSecurityScopedResource];
++   BOOL existingPackage = [url.pathExtension.lowercaseString isEqual:ra_backup_extension];
++   NSURL *package = existingPackage ? url : rgp_package_external(url, target, work, error);
++   NSURL *dest = ra_backup_save_url(target);
++   BOOL empty = dest && [[fm contentsOfDirectoryAtPath:dest.path error:nil] isEqual:@[]];
++   NSURL *result = package ? ra_backup_restore_with_manifest(package, ra_backup_read_manifest(package),
++      target, NO, overwrite || empty, error) : nil;
++   if (scoped) [url stopAccessingSecurityScopedResource];
++   if (!existingPackage) [fm removeItemAtURL:work error:nil];
++   return result ? dest : nil;
++}
++
++static void rgp_export_backup_copy(UIViewController *page, NSDictionary *entry, NSString *title)
++{
++   NSString *base = rgp_safe_export_name(title ?: entry[@"gameName"]);
++   NSString *name = [NSString stringWithFormat:@"%@.cartbackup", base];
++   dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
++      NSURL *copy = rgp_stage_export_url(entry[@"url"], name);
++      dispatch_async(dispatch_get_main_queue(), ^{
++         if (!page.viewIfLoaded.window) return;
++         if (!copy) return ra_threeds_alert(page, CDLoc(@"savemgr.err.export_failed", @"Export Failed"),
++            CDLoc(@"savemgr.err.export_missing", @"Save data to export could not be found."));
++         UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForExportingURLs:@[copy] asCopy:YES];
++         [page presentViewController:picker animated:YES completion:nil];
++         RARCH_RELEASE(picker);
++      });
++   });
++}
++
+ /* Detect if picked file/folder name explicitly carries a different game's title */
+ static BOOL rgp_picked_name_mismatch(NSString *pickedName, NSString *gameName, BOOL isFolder)
+ {
+@@ -1418,7 +1511,7 @@
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(entriesChangedNote:) name:rgp_entries_changed_note object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(entriesChangedNote:) name:ra_threeds_save_slots_changed object:nil];
+ 
+-   NSString *displayName = ra_threeds_display_name(self.game[@"name"] ?: self.cartridge.lastPathComponent.stringByDeletingPathExtension);
++   NSString *displayName = ra_card_title(self.game) ?: ra_title_for_path(self.cartridge, nil);
+    self.titleLbl = ra_threeds_text(displayName, rd_font(17.0, UIFontWeightBold), rd_ink());
+    self.titleLbl.lineBreakMode = NSLineBreakByTruncatingTail;
+    [self.titleLbl setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+@@ -2212,7 +2305,7 @@
+ {
+    NSURL *src = ra_backup_save_url(target);
+    BOOL folder = [target.kind isEqualToString:@"azaharSave"];
+-   NSString *base = rgp_safe_export_name(self.game[@"name"] ?: target.gameName);
++   NSString *base = rgp_safe_export_name(ra_card_title(self.game) ?: ra_title_for_path(target.romPath, target.gameName));
+    NSString *exportName = nil;
+    if (folder)
+       exportName = [NSString stringWithFormat:@"%@ Save", base];
+@@ -2296,9 +2389,7 @@
+ }
+ - (void)exportPackage:(NSDictionary *)entry
+ {
+-   UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForExportingURLs:@[entry[@"url"]] asCopy:YES];
+-   [self presentViewController:picker animated:YES completion:nil];
+-   RARCH_RELEASE(picker);
++   rgp_export_backup_copy(self, entry, ra_card_title(self.game) ?: ra_title_for_path(self.cartridge, entry[@"gameName"]));
+ }
+ - (UIImage *)shotOf:(RAThreeDSSaveTarget *)target
+ {
+@@ -2354,49 +2445,7 @@
+          if (isFolder)
+          {
+             ra_backup_run(YES, ^NSURL *(NSError **error) {
+-               NSURL *dst = ra_backup_save_url(target);
+-               if (!dst)
+-               {
+-                  if (error) *error = ra_backup_error(RAThreeDSSaveBackupMissing, CDLoc(@"savemgr.ingame.err_3ds_path", @"Unable to locate the save path for this 3DS game."));
+-                  return nil;
+-               }
+-               BOOL scoped = [url startAccessingSecurityScopedResource];
+-               NSFileManager *fm = NSFileManager.defaultManager;
+-               NSURL *src = url;
+-               NSURL *payload = [url URLByAppendingPathComponent:@"payload"];
+-               BOOL isDir = NO;
+-               if ([fm fileExistsAtPath:payload.path isDirectory:&isDir] && isDir) src = payload;
+-               if (!rgp_validate_3ds_save_folder(src, error))
+-               {
+-                  if (scoped) [url stopAccessingSecurityScopedResource];
+-                  return nil;
+-               }
+-               NSURL *parent = dst.URLByDeletingLastPathComponent;
+-               NSURL *stage = [parent URLByAppendingPathComponent:[@".import-3ds-" stringByAppendingString:NSUUID.UUID.UUIDString]];
+-               BOOL ok = [fm createDirectoryAtURL:parent withIntermediateDirectories:YES attributes:nil error:error];
+-               if (ok)
+-               {
+-                  /* If user picked an inner 00000001 / raw save folder directly, wrap inside 00000001 */
+-                  NSURL *inner0001 = [src URLByAppendingPathComponent:@"00000001"];
+-                  BOOL has0001 = [fm fileExistsAtPath:inner0001.path isDirectory:&isDir] && isDir;
+-                  if (has0001)
+-                     ok = [fm copyItemAtURL:src toURL:stage error:error];
+-                  else
+-                  {
+-                     ok = [fm createDirectoryAtURL:stage withIntermediateDirectories:YES attributes:nil error:error];
+-                     if (ok) ok = [fm copyItemAtURL:src toURL:[stage URLByAppendingPathComponent:@"00000001"] error:error];
+-                  }
+-               }
+-               if (ok)
+-               {
+-                  if ([fm fileExistsAtPath:dst.path])
+-                     ok = [fm replaceItemAtURL:dst withItemAtURL:stage backupItemName:nil options:0 resultingItemURL:nil error:error];
+-                  else
+-                     ok = [fm moveItemAtURL:stage toURL:dst error:error];
+-               }
+-               if (!ok) [fm removeItemAtURL:stage error:nil];
+-               if (scoped) [url stopAccessingSecurityScopedResource];
+-               return ok ? dst : nil;
++               return rgp_apply_3ds_folder(url, target, overwrite, error);
+             }, [self completion:CDLoc(@"savemgr.toast.applied", @"Applied") detail:nil]);
+          }
+          else
+@@ -2406,7 +2455,8 @@
+          }
+       }];
+    };
+-   BOOL nameMismatch = rgp_picked_name_mismatch(url.lastPathComponent, self.game[@"name"] ?: target.gameName, isFolder);
++   BOOL nameMismatch = rgp_picked_name_mismatch(url.lastPathComponent, self.game[@"name"] ?: target.gameName, isFolder)
++      && rgp_picked_name_mismatch(url.lastPathComponent, ra_card_title(self.game) ?: target.gameName, isFolder);
+    void (^confirm)(void) = ^{
+       BOOL clock = [target.kind isEqual:@"rtc"];
+       if (!overwrite && !nameMismatch && !clock) { apply(); return; }
+@@ -2416,7 +2466,7 @@
+       if (nameMismatch)
+          [detail appendString:CDLoc(@"savemgr.overwrite.mismatch_detail", @"\n\nThe selected item name differs from this game. Confirm it belongs to the same game.")];
+       if (overwrite)
+-         [detail appendString:CDLoc(@"savemgr.overwrite.permanent_detail", @"\n\nThe existing in-game save will be replaced and cannot be undone.")];
++         [detail appendFormat:@"\n\n%@", CDLoc(@"savemgr.restore.msg_overwrite", @"The existing save is automatically backed up to the archive before overwriting.")];
+       UIAlertController *ask = [UIAlertController alertControllerWithTitle:title message:detail preferredStyle:UIAlertControllerStyleAlert];
+       if (overwrite)
+          [ask addAction:[UIAlertAction actionWithTitle:CDLoc(@"savemgr.overwrite.export_first", @"Export Current Save First") style:UIAlertActionStyleDefault handler:^(UIAlertAction *a) {
+@@ -3004,7 +3054,7 @@
+    if (core) [meta addObject:core];
+    self.game = card;
+    self.header.cart.game = card;
+-   self.header.name.text = ra_threeds_display_name(card[@"name"]);
++   self.header.name.text = ra_card_title(card);
+    self.header.meta.text = [meta componentsJoinedByString:@" · "];
+    self.header.play.text = rgp_play_line(self.cartridge);
+    [self.header setNeedsLayout];
+@@ -3059,7 +3109,7 @@
+       NSString *autoLang = ra_cart_default_3ds_language(self.cartridge);
+       NSUInteger autoIdx = autoLang ? [values indexOfObject:autoLang] : NSNotFound;
+       if (autoIdx < labels.count)
+-         defaultTitle = [NSString stringWithFormat:@"%@ (%@)", CDLoc(@"common.app_default", @"App Default"), labels[autoIdx]];
++         defaultTitle = [NSString stringWithFormat:@"%@ (%@)", CDLoc(@"common.auto", @"Auto"), labels[autoIdx]];
+    }
+    __weak RADeckGamePage *page = self;
+    NSMutableDictionary *rowDict = [NSMutableDictionary dictionaryWithDictionary:[self row:icon :title :selected < labels.count ? labels[selected] : defaultTitle
+@@ -3069,7 +3119,9 @@
+       NSString *message = ra_cart_language_key(key)
+          ? CDLoc(@"gamepage.msg.language", @"Applies on next launch for supported games. Existing save states may retain the previous language.")
+          : tag;
+-      if ([key isEqual:@"ppsspp_internal_resolution"])
++      if ([key isEqual:@"citra_language_value"])
++         message = [NSString stringWithFormat:@"%@ %@", CDLoc(@"gamepage.msg.auto_3ds", @"Auto uses the game’s region and your device language."), message];
++      else if ([key isEqual:@"ppsspp_internal_resolution"])
+          message = CDLoc(@"gamepage.msg.ppsspp_res", @"Applies on next launch. Software rendering always outputs at 1×.");
+       else if ([key isEqual:@"scale"])
+          message = CDLoc(@"gamepage.msg.scale", @"Original Aspect preserves proportions. Fill Screen may stretch the image. Integer Scale enlarges pixels evenly (2×, 3×, etc.).");
+--- a/ui/drivers/cocoa/three_ds_rom_icon.m
++++ b/ui/drivers/cocoa/three_ds_rom_icon.m
+@@ -95,7 +95,39 @@
+    return [title stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+ }
+ 
+-static UIImage *ra_threeds_rom_icon(NSString *path, NSString **title)
++/* DS banner and 3DS SMDH use the same first eight language slots. */
++static NSUInteger ra_rom_title_slot(NSString *language)
++{
++   NSString *tag = [language.lowercaseString stringByReplacingOccurrencesOfString:@"_" withString:@"-"];
++   if (!tag.length) return NSNotFound;
++   NSArray *parts = [tag componentsSeparatedByString:@"-"];
++   if ([parts.firstObject isEqual:@"zh"] && ![parts containsObject:@"hans"] &&
++       ([parts containsObject:@"hant"] || [parts containsObject:@"tw"] ||
++        [parts containsObject:@"hk"] || [parts containsObject:@"mo"])) return 11;
++   return [@[@"ja", @"en", @"fr", @"de", @"it", @"es", @"zh", @"ko", @"nl", @"pt", @"ru"] indexOfObject:parts.firstObject];
++}
++
++static NSString *ra_rom_label(NSString *raw, BOOL ds)
++{
++   if (!raw.length) return nil;
++   NSArray *lines = [raw componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet];
++   NSMutableArray *words = [NSMutableArray array];
++   for (NSString *line in lines)
++   {
++      NSString *part = [line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
++      if (part.length) [words addObject:part];
++   }
++   /* DS commonly stores title, subtitle, publisher on separate lines. */
++   if (ds && words.count >= 3) [words removeObjectsInRange:NSMakeRange(2, words.count - 2)];
++   else if (ds && words.count == 2 && [@[@"nintendo", @"任天堂", @"한국닌텐도", @"the pokémon company", @"sega", @"capcom", @"konami", @"bandai namco games"] containsObject:[words.lastObject lowercaseString]])
++      [words removeLastObject];
++   NSString *label = [words componentsJoinedByString:@" "];
++   if (!label.length || [label rangeOfCharacterFromSet:NSCharacterSet.controlCharacterSet].location != NSNotFound ||
++       [label rangeOfCharacterFromSet:NSCharacterSet.alphanumericCharacterSet].location == NSNotFound) return nil;
++   return label;
++}
++
++static UIImage *ra_rom_metadata(NSString *path, NSString **title, NSUInteger slot, BOOL decodeIcon)
+ {
+    NSString *extension = path.pathExtension.lowercaseString;
+    bool ds = [extension isEqualToString:@"nds"] || [extension isEqualToString:@"ds"];
+@@ -128,7 +160,8 @@
+       i = header[0] | ((unsigned)header[1] << 8);
+       if (i != 1 && i != 2 && i != 3 && i != 0x103)
+          goto done;
+-      if (title) *title = ra_rom_read_title(file, limit, offset + 0x340, 0x100);
++      unsigned slots = i == 1 ? 6 : i == 2 ? 7 : 8;
++      if (title && slot < slots) *title = ra_rom_read_title(file, limit, offset + 0x240 + slot * 0x100, 0x100);
+       offset += 0x20;
+    }
+    else
+@@ -167,9 +200,19 @@
+           || !ra_rom_read(file, limit, offset, header, 8)
+           || memcmp(header, "SMDH", 4) != 0)
+          goto done;
+-      if (title) *title = ra_rom_read_title(file, limit, offset + 0x208, 0x80);
++      if (title && slot < 12)
++      {
++         /* Prefer the localized cartridge label. Use the long name only
++          * for display when the short field is missing or invalid. */
++         uint64_t entry = offset + 8 + slot * 0x200;
++         NSString *name = ra_rom_read_title(file, limit, entry, 0x80);
++         if (!decodeIcon && !ra_rom_label(name, NO).length)
++            name = ra_rom_read_title(file, limit, entry + 0x80, 0x100);
++         *title = name;
++      }
+       offset += 0x24c0;
+    }
++   if (!decodeIcon) goto done;
+    encoded = (uint8_t *)malloc(size);
+    if (encoded && ra_rom_read(file, limit, offset, encoded, size))
+       result = ra_rom_decode_icon(encoded, ds);
+--- a/ui/drivers/cocoa/three_ds_rom_library.m
++++ b/ui/drivers/cocoa/three_ds_rom_library.m
+@@ -88,7 +88,7 @@
+ }
+ 
+ /* Bound the directory allocation before opening an untrusted ZIP. */
+-static BOOL ra_zip_directory(int fd, uint64_t size, BOOL *special)
++static BOOL ra_zip_directory_limit(int fd, uint64_t size, BOOL *special, uint32_t maxEntries)
+ {
+    size_t length = (size_t)MIN(size, (uint64_t)65557);
+    uint8_t *tail = malloc(length);
+@@ -128,7 +128,7 @@
+             directoryOffset = ra_import_le64(record + 48);
+             limit = offset;
+          }
+-         ok = count <= 4096 && directorySize <= 8 * 1024 * 1024
++         ok = count <= maxEntries && directorySize <= 8 * 1024 * 1024
+             && directoryOffset <= limit && directorySize <= limit - directoryOffset;
+          if (ok && special)
+          {
+@@ -149,6 +149,11 @@
+       }
+    free(tail);
+    return ok;
++}
++
++static BOOL ra_zip_directory(int fd, uint64_t size, BOOL *special)
++{
++   return ra_zip_directory_limit(fd, size, special, 4096);
+ }
+ 
+ static BOOL ra_import_zip_bounded(int fd, uint64_t size)
+--- a/ui/drivers/cocoa/three_ds_save_console.m
++++ b/ui/drivers/cocoa/three_ds_save_console.m
+@@ -509,7 +509,7 @@
+    BOOL fresh = mode == RDC_NEW || (mode == RDC_BOOTING && !latest);
+    self.cover.image = game[@"cover"];
+    self.cover.backgroundColor = ra_threeds_tile_color([game[@"tint"] unsignedIntegerValue]);
+-   self.name.text = ra_threeds_display_name(game[@"name"]);
++   self.name.text = ra_card_title(game);
+    self.system.text = [NSString stringWithFormat:@" %@ ", game[@"system"] ?: @""];
+    self.slotState.text = mode == RDC_PLAYING ? @"■ PAUSED" : mode == RDC_BOOTING ? @"▮ BOOTING" : @"● IN SLOT";
+    self.slotState.textColor = mode == RDC_PLAYING ? (self.theme.light ? ra_threeds_rgb(0xB7791F) : amber) : ra_threeds_rgb(self.theme.slot);
+--- a/ui/drivers/cocoa/three_ds_save_history.m
++++ b/ui/drivers/cocoa/three_ds_save_history.m
+@@ -87,9 +87,20 @@
+ - (NSString *)systemCode { return [self.deck current][@"system"] ?: @""; }
+ - (NSString *)gameTitle
+ {
+-   NSDictionary *cur = [self.deck current];
+-   NSString *raw = cur[@"name"] ?: self.deck.seatedPath.lastPathComponent.stringByDeletingPathExtension;
+-   return ra_threeds_display_name(raw) ?: @"";
++   return ra_card_title([self.deck current]) ?: ra_title_for_path(self.deck.seatedPath, nil) ?: @"";
++}
++- (void)backUpEntry:(NSDictionary *)entry cartridge:(NSString *)cart
++{
++   if (self.working || !cart.length || ![cart isEqual:self.deck.seatedPath]) return;
++   self.working = YES;
++   __weak RADeckSaveHistory *weakSelf = self;
++   ra_entries_backup(cart, entry, NO, ^(NSURL *result, NSError *error) {
++      RADeckSaveHistory *owner = weakSelf;
++      if (!owner) return;
++      owner.working = NO;
++      if (!result) return ra_threeds_alert(owner, CDLoc(@"savemgr.err.backup_failed", @"Backup Failed"), error.localizedDescription);
++      rgp_toast(owner, CDLoc(@"savemgr.toast.backed_up", @"Backed up to archive"));
++   });
+ }
+ - (NSArray<NSDictionary *> *)listFor:(NSInteger)tab
+ {
+@@ -534,6 +545,11 @@
+          __weak RADeckSaveHistory *weakSelf = self;
+          ra_threeds_choice_sheet(self, @"ellipsis.circle.fill", rd_ink(), CDLoc(@"common.more", @"More"), nil, @[
+             @{
++               @"title": CDLoc(@"savemgr.action.backup", @"Create Backup"),
++               @"icon": @"archivebox",
++               @"action": [^{ [weakSelf backUpEntry:entry cartridge:weakSelf.deck.seatedPath]; } copy]
++            },
++            @{
+                @"title": CDLoc(@"savehist.action.export_file", @"Export to File"),
+                @"icon": @"square.and.arrow.up",
+                @"action": [^{ if (weakSelf) ra_pad_show_touch_toast(weakSelf, nil); } copy]
+@@ -797,7 +813,11 @@
+       if (pinned) cell.slotMeta.text = [@"📌 " stringByAppendingString:cell.slotMeta.text];
+       [actions addObject:pin];
+    }
+-   [actions addObjectsFromArray:@[exp, remove]];
++   UIAction *backup = [UIAction actionWithTitle:CDLoc(@"savemgr.action.backup", @"Create Backup")
++      image:[UIImage systemImageNamed:@"archivebox"] identifier:nil handler:^(UIAction *a) {
++         [weakSelf backUpEntry:entry cartridge:cart];
++      }];
++   [actions addObjectsFromArray:@[backup, exp, remove]];
+    cell.more.menu = [UIMenu menuWithChildren:actions];
+    cell.accessibilityLabel = [NSString stringWithFormat:@"%@, %@", cell.when.text ?: @"", rdc_kind_word(entry)];
+    [cell setNeedsLayout];
+@@ -824,12 +844,20 @@
+    df.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+    df.dateFormat = @"yyyy-MM-dd HH-mm";
+    NSString *exportName = [NSString stringWithFormat:@"%@ - %@.state", base, [df stringFromDate:date]];
+-   NSURL *staged = rgp_stage_export_url([NSURL fileURLWithPath:filePath], exportName);
+-   NSURL *exportURL = staged ?: [NSURL fileURLWithPath:filePath];
+-   UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
+-      initForExportingURLs:@[exportURL] asCopy:YES];
+-   [self presentViewController:picker animated:YES completion:nil];
+-   RARCH_RELEASE(picker);
++   self.working = YES;
++   __weak RADeckSaveHistory *page = self;
++   dispatch_async(ra_entries_queue(), ^{
++      NSURL *staged = rgp_stage_export_url([NSURL fileURLWithPath:filePath], exportName);
++      dispatch_async(dispatch_get_main_queue(), ^{
++         RADeckSaveHistory *owner = page;
++         owner.working = NO;
++         if (!owner.viewIfLoaded.window) return;
++         if (!staged) return ra_threeds_alert(owner, CDLoc(@"savehist.err.export_title", @"Export Failed"), CDLoc(@"savehist.err.export_missing", @"Save file not found."));
++         UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForExportingURLs:@[staged] asCopy:YES];
++         [owner presentViewController:picker animated:YES completion:nil];
++         RARCH_RELEASE(picker);
++      });
++   });
+ }
+ - (void)confirmDelete:(NSDictionary *)entry
+ {
+--- a/ui/drivers/cocoa/three_ds_shader_studio.m
++++ b/ui/drivers/cocoa/three_ds_shader_studio.m
+@@ -894,7 +894,7 @@
+       if (!shot) return;
+       [seenPaths addObject:path];
+       double luma = rds_image_luma(shot);
+-      NSString *title = ra_threeds_display_name(path.lastPathComponent.stringByDeletingPathExtension);
++      NSString *title = ra_title_for_path(path, nil);
+       if (!title.length) title = sys ?: @"Game";
+       BOOL is3d = [@[@"3DS", @"PSP", @"N64", @"PS1", @"GameCube", @"Wii"] containsObject:sys];
+       NSDictionary *entry = @{
+@@ -2457,7 +2457,7 @@
+    UILabel *tLbl = ra_threeds_text(self.cartridge.length ? CDLoc(@"shader.nav.game_title", @"Visual Effects") : CDLoc(@"shader.title", @"Shaders"),
+       rd_font(15.5, UIFontWeightBold), rd_ink());
+    NSString *subStr = self.cartridge.length
+-      ? [NSString stringWithFormat:@"%@ · %@", ra_threeds_display_name(self.cartridge.lastPathComponent.stringByDeletingPathExtension), self.cartSystem ?: @"ROM"]
++      ? [NSString stringWithFormat:@"%@ · %@", ra_title_for_path(self.cartridge, nil), self.cartSystem ?: @"ROM"]
+       : CDLoc(@"shader.nav.app_sub", @"Defaults & Library");
+    UILabel *sLbl = ra_threeds_text(subStr, rd_font(11, UIFontWeightMedium), rd_sub());
+    [titleStack addArrangedSubview:tLbl];
+--- a/ui/drivers/cocoa/three_ds_sound_page.m
++++ b/ui/drivers/cocoa/three_ds_sound_page.m
+@@ -423,7 +423,7 @@
+ 
+    UIImageView *glyph = nil;
+    UIView *icBox = nil;
+-   NSString *sub = CDLocFmt(@"panel.only_this_game_fmt", @"%@ · This Game Only", ra_threeds_display_name(game[@"name"]) ?: CDLoc(@"panel.cart_fallback", @"Cartridge"));
++   NSString *sub = CDLocFmt(@"panel.only_this_game_fmt", @"%@ · This Game Only", ra_card_title(game) ?: CDLoc(@"panel.cart_fallback", @"Cartridge"));
+    UIView *head = rsd_sheet_header(@"speaker.wave.2.fill", uiAcc, dark, CDLoc(@"panel.vol.title", @"Volume"), sub, self, @selector(closeTapped), &glyph, &icBox);
+    self.iconGlyph = glyph;
+    self.iconBox = icBox;
+@@ -1263,7 +1263,7 @@
+    for (UIView *v in self.stack.arrangedSubviews) [v removeFromSuperview];
+    self.armed = nil;
+ 
+-   NSString *sub = CDLocFmt(@"panel.live_preview_fmt", @"%@ · Live Preview", ra_threeds_display_name(self.game[@"name"]) ?: CDLoc(@"panel.cart_fallback", @"Cartridge"));
++   NSString *sub = CDLocFmt(@"panel.live_preview_fmt", @"%@ · Live Preview", ra_card_title(self.game) ?: CDLoc(@"panel.cart_fallback", @"Cartridge"));
+    UIView *head = rsd_sheet_header(@"aspectratio.fill", uiAcc, dark, CDLoc(@"panel.screen.title", @"Orientation & Scale"), sub, self, @selector(closeTapped), nil, nil);
+    [self.stack addArrangedSubview:head];
+    [self.stack setCustomSpacing:12 afterView:head];
+@@ -3854,7 +3854,7 @@
+       ]];
+    }
+ 
+-   NSString *title = ra_threeds_display_name(self.game[@"name"]) ?: CDLoc(@"panel.cart_fallback", @"Cartridge");
++   NSString *title = ra_card_title(self.game) ?: CDLoc(@"panel.cart_fallback", @"Cartridge");
+    NSString *sys = self.game[@"system"] ?: @"";
+    NSString *srcStr = self.customCover ? CDLoc(@"cover.src.custom", @"Custom artwork") : (coverImg ? CDLoc(@"cover.src.auto", @"Matched artwork") : CDLoc(@"cover.src.default", @"Default label"));
+    UILabel *tLbl = ra_threeds_text(title, rd_font(15.0, UIFontWeightBold), rd_ink());
+--- a/ui/drivers/cocoa/three_ds_sync_page.m
++++ b/ui/drivers/cocoa/three_ds_sync_page.m
+@@ -21,7 +21,7 @@
+    static CFTimeInterval lastScan = 0;
+    if (!cache) cache = [[NSMutableDictionary alloc] init];
+    NSString *hit = cache[hash];
+-   if (hit) return hit;
++   if (hit) return ra_title_for_path(hit, nil);
+    CFTimeInterval now = CACurrentMediaTime();
+    if (now - lastScan > 2.0)
+    {
+@@ -37,13 +37,11 @@
+          CC_SHA256(kd.bytes, (CC_LONG)kd.length, digest);
+          NSMutableString *hex = [NSMutableString stringWithCapacity:64];
+          for (NSUInteger i = 0; i < sizeof(digest); i++) [hex appendFormat:@"%02x", digest[i]];
+-         NSString *base = p.lastPathComponent.stringByDeletingPathExtension;
+-         NSString *title = ra_threeds_display_name(base);
+-         if (title.length) cache[hex] = title;
++         if (p.length) cache[hex] = p;
+       }
+       hit = cache[hash];
+    }
+-   return hit;
++   return ra_title_for_path(hit, nil);
+ }
+ /* "states/Pokemon Ultra Moon.state2" → 포켓몬스터 울트라문 · "states/CartDeckEntries-v1/<hash>/auto.<us>.<uuid>..." → 게임 이름 */
+ static NSString *rds_conflict_game(NSString *path)
+--- a/ui/drivers/cocoa/three_ds_writer.m
++++ b/ui/drivers/cocoa/three_ds_writer.m
+@@ -1005,11 +1005,11 @@
+    NSString *documents = [RetroArch_iOS get].documentsDirectory;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+       NSMutableArray *entries = [NSMutableArray array];
+-      for (NSDictionary *game in ra_threeds_read_games(documents, @[], NULL))
++      for (NSDictionary *game in ra_title_cards(ra_threeds_read_games(documents, @[], NULL), documents, NSLocale.preferredLanguages.firstObject))
+       {
+          NSDictionary *attributes = [[NSFileManager defaultManager] attributesOfItemAtPath:game[@"path"] error:nil];
+          if (!attributes.fileModificationDate) continue;
+-         [entries addObject:@{@"name": game[@"name"], @"path": game[@"path"], @"date": attributes.fileModificationDate, @"size": @(attributes.fileSize),
++         [entries addObject:@{@"name": game[@"name"], @"label": ra_card_title(game), @"path": game[@"path"], @"date": attributes.fileModificationDate, @"size": @(attributes.fileSize),
+             @"system": cocoa_multisystem_system_name(game[@"path"]) ?: @"ROM"}];
+       }
+       [entries sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) { return [b[@"date"] compare:a[@"date"]]; }];
+@@ -1113,7 +1113,7 @@
+    {
+       NSDictionary *entry = entries[index];
+       NSString *size = [NSByteCountFormatter stringFromByteCount:[entry[@"size"] longLongValue] countStyle:NSByteCountFormatterCountStyleFile];
+-      UILabel *name = ra_threeds_text(entry[@"name"], rd_font(15, UIFontWeightSemibold), rd_ink());
++      UILabel *name = ra_threeds_text(entry[@"label"], rd_font(15, UIFontWeightSemibold), rd_ink());
+       UILabel *meta = ra_threeds_text([NSString stringWithFormat:@"%@ · %@", size, [format stringFromDate:entry[@"date"]]],
+          rd_font(12, UIFontWeightRegular), rd_sub());
+       UIStackView *texts = ra_threeds_stack(@[name, meta], YES, 2);
+@@ -1131,7 +1131,7 @@
+       [cell addSubview:row];
+       ra_threeds_pin(row, cell, UIEdgeInsetsMake(12, 0, 12, 0));
+       cell.isAccessibilityElement = YES;
+-      cell.accessibilityLabel = [NSString stringWithFormat:@"%@, %@, %@", entry[@"name"], entry[@"system"], meta.text];
++      cell.accessibilityLabel = [NSString stringWithFormat:@"%@, %@, %@", entry[@"label"], entry[@"system"], meta.text];
+       if (index) [self.recent addArrangedSubview:rd_hairline()];
+       [self.recent addArrangedSubview:cell];
+    }
