@@ -1,0 +1,3723 @@
+diff --git a/Makefile b/Makefile
+index 48c8d6b..1d7e064 100644
+--- a/Makefile
++++ b/Makefile
+@@ -154,7 +154,7 @@ else ifneq (,$(filter ios-arm64 tvos-arm64,$(platform)))
+    CXX     = c++ -arch arm64 -isysroot $(IOSSDK)
+    FLAGS   += $(MINVER_FLAG) -DIPHONEOS
+    LDFLAGS += $(MINVER_FLAG)
+-   LIBS += -framework CoreFoundation -framework Foundation -framework IOKit -lobjc -lresolv
++   LIBS += -framework CoreFoundation -framework Foundation -lobjc -lresolv
+ 
+ # Android (NDK clang)
+ else ifneq (,$(filter android-arm64 android-x86_64,$(platform)))
+diff --git a/Source/Core/Core/DSP/DSPHWInterface.cpp b/Source/Core/Core/DSP/DSPHWInterface.cpp
+index 72a36b4..77ba599 100644
+--- a/Source/Core/Core/DSP/DSPHWInterface.cpp
++++ b/Source/Core/Core/DSP/DSPHWInterface.cpp
+@@ -2,6 +2,8 @@
+ // Copyright 2004 Duddie & Tratax
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
++#include <cstdlib>
++
+ #include "Core/DSP/DSPCore.h"
+ 
+ #include <cstring>
+diff --git a/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.cpp b/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.cpp
+index d3484dd..7ed7688 100644
+--- a/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.cpp
++++ b/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.cpp
+@@ -374,7 +374,9 @@ s32 GCMemcardDirectory::Write(u32 dest_address, s32 length, const u8* src_addres
+     DEBUG_ASSERT_MSG(EXPANSIONINTERFACE, (dest_address + length) % Memcard::BLOCK_SIZE == 0,
+                      "Memcard directory Write Logic Error");
+   }
+-  if (m_last_block != block)
++  /* A read can populate the cache without marking the GCI dirty.
++   * Promote it once on the first write, including a partial page. */
++  if (m_last_block != block || (block >= 5 && !m_cached_write))
+   {
+     switch (block)
+     {
+@@ -566,6 +568,7 @@ inline s32 GCMemcardDirectory::SaveAreaRW(u32 block, bool writing)
+         }
+         m_last_block = block;
+         m_last_block_address = data->m_block;
++        m_cached_write = writing;
+         return m_last_block;
+       }
+     }
+@@ -673,6 +676,8 @@ void GCMemcardDirectory::PostFlushJob(const Memcard::GCIFile& save, bool retire)
+ 
+ void GCMemcardDirectory::QueueDirtySaves()
+ {
++  /* Once queued, another write to this same block needs a new job. */
++  m_cached_write = false;
+   for (u32 i = 0; i < m_num_saves; i++)
+   {
+     Memcard::GCIFile& save = m_saves[i];
+diff --git a/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.h b/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.h
+index 5e5008b..e14f6d6 100644
+--- a/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.h
++++ b/Source/Core/Core/HW/GCMemcard/GCMemcardDirectory.h
+@@ -83,6 +83,8 @@ private:
+   Memcard::BlockAlloc m_bat2;
+   Memcard::GCIFile m_saves[Memcard::DIRLEN];
+   u32 m_num_saves = 0;
++  /* Only meaningful for a cached save block, never serialized. */
++  bool m_cached_write = false;
+   // The saves' data, at the card blocks they use (Memcard::GCIFile).
+   Memcard::GCMBlock* m_blocks = nullptr;
+ 
+diff --git a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp
+index dd2a1e5..a3942fd 100644
+--- a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp
++++ b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.cpp
+@@ -3,8 +3,14 @@
+ 
+ #include "Core/PowerPC/CachedInterpreter/CachedInterpreter.h"
+ 
++#include <bit>
++#include <cmath>
++#include <cstddef>
++#include <cstdlib>
+ #include <utility>
+ 
++#include "Common/Assert.h"
++#include "Common/BitUtils.h"
+ #include "Common/CommonTypes.h"
+ #include "Common/Logging/Log.h"
+ #include "Core/ConfigManager.h"
+@@ -14,192 +20,2472 @@
+ #include "Core/HW/CPU.h"
+ #include "Core/Host.h"
+ #include "Core/PowerPC/Gekko.h"
++#include "Core/PowerPC/Interpreter/ExceptionUtils.h"
+ #include "Core/PowerPC/Interpreter/Interpreter.h"
++#include "Core/PowerPC/Interpreter/Interpreter_FPUtils.h"
+ #include "Core/PowerPC/Jit64Common/Jit64Constants.h"
++#include "Core/PowerPC/MMU.h"
+ #include "Core/PowerPC/PPCAnalyst.h"
+ #include "Core/PowerPC/PowerPC.h"
+ #include "Core/System.h"
+ 
++namespace
++{
++enum class FastOp : u8
++{
++  Poison = 0,
++  EndBlock,
++
++  // Pre-decoded integer immediate / ALU (8 bytes: FastOp8)
++  Li,         // gpr[d] = imm
++  Addi,       // gpr[d] = gpr[a] + imm (also handles addis RA!=0)
++  Ori,        // gpr[a] = gpr[d] | imm (also handles oris)
++  Xori,       // gpr[a] = gpr[d] ^ imm (also handles xoris)
++  AndiRc,     // gpr[a] = gpr[d] & imm; CR0 (also handles andis.)
++  Mr,         // gpr[a] = gpr[d] (orx with RS==RB && !Rc)
++  Or,         // gpr[a] = gpr[d] | gpr[b]
++  OrRc,       // gpr[a] = gpr[d] | gpr[b]; CR0
++  And,        // gpr[a] = gpr[d] & gpr[b]
++  AndRc,      // gpr[a] = gpr[d] & gpr[b]; CR0
++  Xor,        // gpr[a] = gpr[d] ^ gpr[b]
++  XorRc,      // gpr[a] = gpr[d] ^ gpr[b]; CR0
++  Nor,        // gpr[a] = ~(gpr[d] | gpr[b])
++  NorRc,
++  Andc,       // gpr[a] = gpr[d] & ~gpr[b]
++  AndcRc,
++  Add,        // gpr[d] = gpr[a] + gpr[b] (OE==0)
++  AddRc,
++  Subf,       // gpr[d] = gpr[b] - gpr[a] (OE==0)
++  SubfRc,
++  Mulli,      // gpr[d] = s32(gpr[a]) * s32(imm)
++  Mullw,      // gpr[d] = s32(gpr[a]) * s32(gpr[b]) (OE==0)
++  MullwRc,
++  Rlwinm,     // gpr[a] = rotl(gpr[d], b) & imm (imm = precomputed mask!)
++  RlwinmRc,
++  Rlwimi,     // gpr[a] = (gpr[a] & ~imm) | (rotl(gpr[d], b) & imm)
++  RlwimiRc,
++  Slw,        // gpr[a] = (gpr[b] & 0x20) ? 0 : (gpr[d] << (gpr[b] & 31))
++  SlwRc,
++  Srw,        // gpr[a] = (gpr[b] & 0x20) ? 0 : (gpr[d] >> (gpr[b] & 31))
++  SrwRc,
++  Srawi,      // gpr[a] = s32(gpr[d]) >> b; SetCarry(...)
++  SrawiRc,
++  Extsb,      // gpr[a] = s32(s8(gpr[d]))
++  ExtsbRc,
++  Extsh,      // gpr[a] = s32(s16(gpr[d]))
++  ExtshRc,
++  Cntlzw,     // gpr[a] = countl_zero(gpr[d])
++  CntlzwRc,
++
++  // Pre-decoded integer compares (8 bytes: FastOp8; a=CRFD, d=RA, b=RB, imm=SIMM/UIMM)
++  Cmpi,
++  Cmpli,
++  Cmp,
++  Cmpl,
++
++  // Fast SPR moves for LR / CTR (8 bytes: FastOp8)
++  Mflr,
++  Mtlr,
++  Mfctr,
++  Mtctr,
++
++  // Pre-decoded FastMem integer Load/Store (8 bytes: FastOp8; only when !jo.memcheck && !canEndBlock)
++  Lwz,        // ea = gpr[a] + imm
++  Lwz0,       // ea = imm
++  Lwzu,
++  Lwzx,       // ea = gpr[a] + gpr[b]
++  Lwzx0,      // ea = gpr[b]
++  Lwzux,
++  Lbz,
++  Lbz0,
++  Lbzu,
++  Lbzx,
++  Lbzx0,
++  Lhz,
++  Lhz0,
++  Lhzu,
++  Lhzx,
++  Lhzx0,
++  Lha,
++  Lha0,
++  Stw,
++  Stw0,
++  Stwu,
++  Stwx,
++  Stwx0,
++  Stwux,
++  Stb,
++  Stb0,
++  Stbu,
++  Stbx,
++  Stbx0,
++  Sth,
++  Sth0,
++  Sthu,
++  Sthx,
++  Sthx0,
++
++  // Pre-decoded FastMem FP Load/Store (8 bytes: FastOp8; only when !jo.memcheck && !canEndBlock)
++  Lfs,
++  Lfs0,
++  Lfsu,
++  Lfsx,
++  Lfsx0,
++  Lfd,
++  Lfd0,
++  Lfdu,
++  Lfdx,
++  Lfdx0,
++  Stfs,
++  Stfs0,
++  Stfsu,
++  Stfsx,
++  Stfsx0,
++  Stfd,
++  Stfd0,
++  Stfdu,
++  Stfdx,
++  Stfdx0,
++
++  // Pre-decoded Fast FP ALU (8 bytes: FastOp8; only when !m_fprf && !m_accurate_nans && !jo.fp_exceptions && !Rc)
++  Fmr,        // ps[d].SetPS0(ps[b].PS0AsU64())
++  Fneg,       // ps[d].SetPS0(ps[b].PS0AsU64() ^ sign)
++  Fabs,       // ps[d].SetPS0(ps[b].PS0AsU64() & ~sign)
++  Fadds,      // ps[d].Fill(float(ps[a] + ps[b]))
++  Fsubs,      // ps[d].Fill(float(ps[a] - ps[b]))
++  Fmuls,      // ps[d].Fill(float(ps[a] * Force25Bit(ps[b])))  (b = FC)
++  Fmadds,     // ps[d].Fill(float(fma(ps[a], Force25Bit(ps[imm]), ps[b])))
++  Fmsubs,     // ps[d].Fill(float(fma(ps[a], Force25Bit(ps[imm]), -ps[b])))
++  Fadd,       // ps[d].SetPS0(ps[a] + ps[b])
++  Fsub,       // ps[d].SetPS0(ps[a] - ps[b])
++  Fmul,       // ps[d].SetPS0(ps[a] * ps[b]) (b = FC)
++  Fmadd,      // ps[d].SetPS0(fma(ps[a], ps[imm], ps[b]))
++  Fmsub,      // ps[d].SetPS0(fma(ps[a], ps[imm], -ps[b]))
++  Fcmpu,      // CR[a] = cmp(ps[d], ps[b])
++
++  // Paired-Single fast ops (8 bytes: FastOp8)
++  PsMr,
++  PsMerge00,
++  PsMerge01,
++  PsMerge10,
++  PsMerge11,
++  PsAdd,
++  PsSub,
++  PsMul,
++  PsMadd,
++  PsMsub,
++  PsMuls0,
++  PsMuls1,
++  PsMadds0,
++  PsMadds1,
++
++  // Fused Branch + EndBlock (with direct block linking!)
++  BxEnd,
++  BcxSimpleEnd,
++  BcxEnd,
++  BlrEnd,
++  BctrEnd,
++
++  // Generic fallbacks and block control ops
++  FallbackNoPC,
++  FallbackWritePC,
++  FallbackCheckExcNoPC,
++  FallbackCheckExcWritePC,
++  CheckFPU,
++  CheckIdle,
++  HLEFunction,
++  WriteBrokenBlockNPC,
++};
++
++struct FastOp8
++{
++  FastOp op;
++  u8 d;
++  u8 a;
++  u8 b;
++  u32 imm;
++};
++static_assert(sizeof(FastOp8) == 8);
++
++struct EndBlockOp
++{
++  FastOp8 hdr;
++  u32 downcount;
++  u32 num_ls_fp;
++};
++static_assert(sizeof(EndBlockOp) == 16);
++
++struct BxEndOp
++{
++  FastOp8 hdr;  // d = LK
++  u32 downcount;
++  u32 num_ls_fp;
++  u32 target_pc;
++  u32 fallthrough_pc;
++  const u8* linked_target;
++};
++static_assert(sizeof(BxEndOp) == 32);
++
++struct BcxEndOp
++{
++  FastOp8 hdr;  // a = BI, b = expected bit (for Simple) or BO (for general); imm = inst.hex
++  u32 downcount;
++  u32 num_ls_fp;
++  u32 target_pc;
++  u32 fallthrough_pc;
++  const u8* linked_target;
++  const u8* linked_fallthrough;
++};
++static_assert(sizeof(BcxEndOp) == 40);
++
++struct IndBranchEndOp
++{
++  FastOp8 hdr;  // imm = inst.hex
++  u32 downcount;
++  u32 num_ls_fp;
++  u32 fallthrough_pc;
++  u32 pad;
++};
++static_assert(sizeof(IndBranchEndOp) == 24);
++
++struct FallbackOp
++{
++  FastOp8 hdr;  // imm = inst.hex
++  void (*func)(Interpreter&, UGeckoInstruction);
++};
++static_assert(sizeof(FallbackOp) == 16);
++
++struct FallbackWritePCOp
++{
++  FastOp8 hdr;  // imm = inst.hex
++  void (*func)(Interpreter&, UGeckoInstruction);
++  u32 current_pc;
++  u32 pad;
++};
++static_assert(sizeof(FallbackWritePCOp) == 24);
++
++struct FallbackExcOp
++{
++  FastOp8 hdr;  // imm = inst.hex
++  void (*func)(Interpreter&, UGeckoInstruction);
++  u32 current_pc;
++  u32 downcount;
++};
++static_assert(sizeof(FallbackExcOp) == 24);
++
++struct CheckFPUOp
++{
++  FastOp8 hdr;
++  u32 current_pc;
++  u32 downcount;
++};
++static_assert(sizeof(CheckFPUOp) == 16);
++
++struct CheckIdleOp
++{
++  FastOp8 hdr;
++  u32 idle_pc;
++  u32 pad;
++};
++static_assert(sizeof(CheckIdleOp) == 16);
++
++struct HLEFunctionOp
++{
++  FastOp8 hdr;
++  u32 current_pc;
++  u32 hook_index;
++};
++static_assert(sizeof(HLEFunctionOp) == 16);
++
++struct WriteBrokenBlockNPCOp
++{
++  FastOp8 hdr;
++  u32 current_pc;
++  u32 pad;
++};
++static_assert(sizeof(WriteBrokenBlockNPCOp) == 16);
++
++inline u32 PackLsFp(u32 num_load_stores, u32 num_fp_inst)
++{
++  return (num_load_stores & 0xFFFFu) | (num_fp_inst << 16);
++}
++
++inline void FastUpdateCR0(PowerPC::PowerPCState& ppc_state, u32 value)
++{
++  const s64 sign_extended = s64{s32(value)};
++  u64 cr_val = u64(sign_extended);
++  if (value == 0)
++    cr_val |= 1ULL << 63;
++
++  cr_val = (cr_val & ~(1ULL << PowerPC::CR_EMU_SO_BIT)) |
++           (u64{ppc_state.GetXER_SO()} << PowerPC::CR_EMU_SO_BIT);
++  ppc_state.cr.fields[0] = cr_val;
++}
++
++template <typename T>
++inline u32 FastIntCompare(PowerPC::PowerPCState& ppc_state, u8 crfd, T a, T b)
++{
++  u32 cr_field;
++  if (a < b)
++    cr_field = PowerPC::CR_LT;
++  else if (a > b)
++    cr_field = PowerPC::CR_GT;
++  else
++    cr_field = PowerPC::CR_EQ;
++
++  if (ppc_state.GetXER_SO())
++    cr_field |= PowerPC::CR_SO;
++
++  ppc_state.cr.SetField(crfd, cr_field);
++  return cr_field;
++}
++
++inline bool TryEncodeFastOp8(void (*fn)(Interpreter&, UGeckoInstruction), UGeckoInstruction inst,
++                             bool allow_loadstore, bool allow_fast_fp, FastOp8* out)
++{
++  if (fn == &Interpreter::addi)
++  {
++    const u32 imm = u32(inst.SIMM_16);
++    if (inst.RA)
++      *out = {FastOp::Addi, static_cast<u8>(inst.RD), static_cast<u8>(inst.RA), 0, imm};
++    else
++      *out = {FastOp::Li, static_cast<u8>(inst.RD), 0, 0, imm};
++    return true;
++  }
++  if (fn == &Interpreter::addis)
++  {
++    const u32 imm = u32(inst.SIMM_16 << 16);
++    if (inst.RA)
++      *out = {FastOp::Addi, static_cast<u8>(inst.RD), static_cast<u8>(inst.RA), 0, imm};
++    else
++      *out = {FastOp::Li, static_cast<u8>(inst.RD), 0, 0, imm};
++    return true;
++  }
++  if (fn == &Interpreter::ori)
++  {
++    *out = {FastOp::Ori, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0, inst.UIMM};
++    return true;
++  }
++  if (fn == &Interpreter::oris)
++  {
++    *out = {FastOp::Ori, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0,
++            u32{inst.UIMM} << 16};
++    return true;
++  }
++  if (fn == &Interpreter::xori)
++  {
++    *out = {FastOp::Xori, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0, inst.UIMM};
++    return true;
++  }
++  if (fn == &Interpreter::xoris)
++  {
++    *out = {FastOp::Xori, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0,
++            u32{inst.UIMM} << 16};
++    return true;
++  }
++  if (fn == &Interpreter::andi_rc)
++  {
++    *out = {FastOp::AndiRc, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0, inst.UIMM};
++    return true;
++  }
++  if (fn == &Interpreter::andis_rc)
++  {
++    *out = {FastOp::AndiRc, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0,
++            u32{inst.UIMM} << 16};
++    return true;
++  }
++  if (fn == &Interpreter::orx)
++  {
++    if (!inst.Rc && inst.RS == inst.RB)
++      *out = {FastOp::Mr, static_cast<u8>(inst.RS), static_cast<u8>(inst.RA), 0, 0};
++    else
++      *out = {inst.Rc ? FastOp::OrRc : FastOp::Or, static_cast<u8>(inst.RS),
++              static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::andx)
++  {
++    *out = {inst.Rc ? FastOp::AndRc : FastOp::And, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::xorx)
++  {
++    *out = {inst.Rc ? FastOp::XorRc : FastOp::Xor, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::norx)
++  {
++    *out = {inst.Rc ? FastOp::NorRc : FastOp::Nor, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::andcx)
++  {
++    *out = {inst.Rc ? FastOp::AndcRc : FastOp::Andc, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::addx && !inst.OE)
++  {
++    *out = {inst.Rc ? FastOp::AddRc : FastOp::Add, static_cast<u8>(inst.RD),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::subfx && !inst.OE)
++  {
++    *out = {inst.Rc ? FastOp::SubfRc : FastOp::Subf, static_cast<u8>(inst.RD),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::mulli)
++  {
++    *out = {FastOp::Mulli, static_cast<u8>(inst.RD), static_cast<u8>(inst.RA), 0,
++            u32(inst.SIMM_16)};
++    return true;
++  }
++  if (fn == &Interpreter::mullwx && !inst.OE)
++  {
++    *out = {inst.Rc ? FastOp::MullwRc : FastOp::Mullw, static_cast<u8>(inst.RD),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::rlwinmx)
++  {
++    *out = {inst.Rc ? FastOp::RlwinmRc : FastOp::Rlwinm, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.SH), MakeRotationMask(inst.MB, inst.ME)};
++    return true;
++  }
++  if (fn == &Interpreter::rlwimix)
++  {
++    *out = {inst.Rc ? FastOp::RlwimiRc : FastOp::Rlwimi, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.SH), MakeRotationMask(inst.MB, inst.ME)};
++    return true;
++  }
++  if (fn == &Interpreter::slwx)
++  {
++    *out = {inst.Rc ? FastOp::SlwRc : FastOp::Slw, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::srwx)
++  {
++    *out = {inst.Rc ? FastOp::SrwRc : FastOp::Srw, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::srawix)
++  {
++    *out = {inst.Rc ? FastOp::SrawiRc : FastOp::Srawi, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), static_cast<u8>(inst.SH), 0};
++    return true;
++  }
++  if (fn == &Interpreter::extsbx)
++  {
++    *out = {inst.Rc ? FastOp::ExtsbRc : FastOp::Extsb, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), 0, 0};
++    return true;
++  }
++  if (fn == &Interpreter::extshx)
++  {
++    *out = {inst.Rc ? FastOp::ExtshRc : FastOp::Extsh, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), 0, 0};
++    return true;
++  }
++  if (fn == &Interpreter::cntlzwx)
++  {
++    *out = {inst.Rc ? FastOp::CntlzwRc : FastOp::Cntlzw, static_cast<u8>(inst.RS),
++            static_cast<u8>(inst.RA), 0, 0};
++    return true;
++  }
++  if (fn == &Interpreter::cmpi)
++  {
++    *out = {FastOp::Cmpi, static_cast<u8>(inst.RA), static_cast<u8>(inst.CRFD), 0,
++            u32(inst.SIMM_16)};
++    return true;
++  }
++  if (fn == &Interpreter::cmpli)
++  {
++    *out = {FastOp::Cmpli, static_cast<u8>(inst.RA), static_cast<u8>(inst.CRFD), 0, inst.UIMM};
++    return true;
++  }
++  if (fn == &Interpreter::cmp)
++  {
++    *out = {FastOp::Cmp, static_cast<u8>(inst.RA), static_cast<u8>(inst.CRFD),
++            static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::cmpl)
++  {
++    *out = {FastOp::Cmpl, static_cast<u8>(inst.RA), static_cast<u8>(inst.CRFD),
++            static_cast<u8>(inst.RB), 0};
++    return true;
++  }
++  if (fn == &Interpreter::mfspr)
++  {
++    const u32 index = ((inst.SPR & 0x1F) << 5) | ((inst.SPR >> 5) & 0x1F);
++    if (index == SPR_LR)
++    {
++      *out = {FastOp::Mflr, static_cast<u8>(inst.RD), 0, 0, 0};
++      return true;
++    }
++    if (index == SPR_CTR)
++    {
++      *out = {FastOp::Mfctr, static_cast<u8>(inst.RD), 0, 0, 0};
++      return true;
++    }
++  }
++  if (fn == &Interpreter::mtspr)
++  {
++    const u32 index = (inst.SPRU << 5) | (inst.SPRL & 0x1F);
++    if (index == SPR_LR)
++    {
++      *out = {FastOp::Mtlr, static_cast<u8>(inst.RD), 0, 0, 0};
++      return true;
++    }
++    if (index == SPR_CTR)
++    {
++      *out = {FastOp::Mtctr, static_cast<u8>(inst.RD), 0, 0, 0};
++      return true;
++    }
++  }
++
++  if (allow_loadstore)
++  {
++    const u8 rd = static_cast<u8>(inst.RD);
++    const u8 ra = static_cast<u8>(inst.RA);
++    const u8 rb = static_cast<u8>(inst.RB);
++    const u32 simm = u32(inst.SIMM_16);
++    if (fn == &Interpreter::lwz)
++    {
++      *out = {ra ? FastOp::Lwz : FastOp::Lwz0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lwzu)
++    {
++      *out = {FastOp::Lwzu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lwzx)
++    {
++      *out = {ra ? FastOp::Lwzx : FastOp::Lwzx0, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::lwzux)
++    {
++      *out = {FastOp::Lwzux, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::lbz)
++    {
++      *out = {ra ? FastOp::Lbz : FastOp::Lbz0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lbzu)
++    {
++      *out = {FastOp::Lbzu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lbzx)
++    {
++      *out = {ra ? FastOp::Lbzx : FastOp::Lbzx0, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::lhz)
++    {
++      *out = {ra ? FastOp::Lhz : FastOp::Lhz0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lhzu)
++    {
++      *out = {FastOp::Lhzu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lhzx)
++    {
++      *out = {ra ? FastOp::Lhzx : FastOp::Lhzx0, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::lha)
++    {
++      *out = {ra ? FastOp::Lha : FastOp::Lha0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stw)
++    {
++      *out = {ra ? FastOp::Stw : FastOp::Stw0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stwu)
++    {
++      *out = {FastOp::Stwu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stwx)
++    {
++      *out = {ra ? FastOp::Stwx : FastOp::Stwx0, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::stwux)
++    {
++      *out = {FastOp::Stwux, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::stb)
++    {
++      *out = {ra ? FastOp::Stb : FastOp::Stb0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stbu)
++    {
++      *out = {FastOp::Stbu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stbx)
++    {
++      *out = {ra ? FastOp::Stbx : FastOp::Stbx0, rd, ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::sth)
++    {
++      *out = {ra ? FastOp::Sth : FastOp::Sth0, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::sthu)
++    {
++      *out = {FastOp::Sthu, rd, ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::sthx)
++    {
++      *out = {ra ? FastOp::Sthx : FastOp::Sthx0, rd, ra, rb, 0};
++      return true;
++    }
++    // FP Load/Store
++    if (fn == &Interpreter::lfs)
++    {
++      *out = {ra ? FastOp::Lfs : FastOp::Lfs0, static_cast<u8>(inst.FD), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lfsu)
++    {
++      *out = {FastOp::Lfsu, static_cast<u8>(inst.FD), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lfsx)
++    {
++      *out = {ra ? FastOp::Lfsx : FastOp::Lfsx0, static_cast<u8>(inst.FD), ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::lfd)
++    {
++      *out = {ra ? FastOp::Lfd : FastOp::Lfd0, static_cast<u8>(inst.FD), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lfdu)
++    {
++      *out = {FastOp::Lfdu, static_cast<u8>(inst.FD), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::lfdx)
++    {
++      *out = {ra ? FastOp::Lfdx : FastOp::Lfdx0, static_cast<u8>(inst.FD), ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::stfs)
++    {
++      *out = {ra ? FastOp::Stfs : FastOp::Stfs0, static_cast<u8>(inst.FS), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stfsu)
++    {
++      *out = {FastOp::Stfsu, static_cast<u8>(inst.FS), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stfsx)
++    {
++      *out = {ra ? FastOp::Stfsx : FastOp::Stfsx0, static_cast<u8>(inst.FS), ra, rb, 0};
++      return true;
++    }
++    if (fn == &Interpreter::stfd)
++    {
++      *out = {ra ? FastOp::Stfd : FastOp::Stfd0, static_cast<u8>(inst.FS), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stfdu)
++    {
++      *out = {FastOp::Stfdu, static_cast<u8>(inst.FS), ra, 0, simm};
++      return true;
++    }
++    if (fn == &Interpreter::stfdx)
++    {
++      *out = {ra ? FastOp::Stfdx : FastOp::Stfdx0, static_cast<u8>(inst.FS), ra, rb, 0};
++      return true;
++    }
++  }
++
++  // Non-FPSCR FP bit ops (always safe when !Rc)
++  if (!inst.Rc)
++  {
++    if (fn == &Interpreter::fmrx)
++    {
++      *out = {FastOp::Fmr, static_cast<u8>(inst.FD), 0, static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fnegx)
++    {
++      *out = {FastOp::Fneg, static_cast<u8>(inst.FD), 0, static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fabsx)
++    {
++      *out = {FastOp::Fabs, static_cast<u8>(inst.FD), 0, static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_mr)
++    {
++      *out = {FastOp::PsMr, static_cast<u8>(inst.FD), 0, static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_merge00)
++    {
++      *out = {FastOp::PsMerge00, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_merge01)
++    {
++      *out = {FastOp::PsMerge01, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_merge10)
++    {
++      *out = {FastOp::PsMerge10, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_merge11)
++    {
++      *out = {FastOp::PsMerge11, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++  }
++
++  if (allow_fast_fp && !inst.Rc)
++  {
++    if (fn == &Interpreter::faddsx)
++    {
++      *out = {FastOp::Fadds, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fsubsx)
++    {
++      *out = {FastOp::Fsubs, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fmulsx)
++    {
++      *out = {FastOp::Fmuls, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FC), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fmaddsx)
++    {
++      *out = {FastOp::Fmadds, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::fmsubsx)
++    {
++      *out = {FastOp::Fmsubs, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::faddx)
++    {
++      *out = {FastOp::Fadd, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fsubx)
++    {
++      *out = {FastOp::Fsub, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fmulx)
++    {
++      *out = {FastOp::Fmul, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FC), 0};
++      return true;
++    }
++    if (fn == &Interpreter::fmaddx)
++    {
++      *out = {FastOp::Fmadd, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::fmsubx)
++    {
++      *out = {FastOp::Fmsub, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::fcmpu)
++    {
++      *out = {FastOp::Fcmpu, static_cast<u8>(inst.FA), static_cast<u8>(inst.CRFD),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_add)
++    {
++      *out = {FastOp::PsAdd, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_sub)
++    {
++      *out = {FastOp::PsSub, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_mul)
++    {
++      *out = {FastOp::PsMul, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FC), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_madd)
++    {
++      *out = {FastOp::PsMadd, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::ps_msub)
++    {
++      *out = {FastOp::PsMsub, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::ps_muls0)
++    {
++      *out = {FastOp::PsMuls0, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FC), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_muls1)
++    {
++      *out = {FastOp::PsMuls1, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FC), 0};
++      return true;
++    }
++    if (fn == &Interpreter::ps_madds0)
++    {
++      *out = {FastOp::PsMadds0, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++    if (fn == &Interpreter::ps_madds1)
++    {
++      *out = {FastOp::PsMadds1, static_cast<u8>(inst.FD), static_cast<u8>(inst.FA),
++              static_cast<u8>(inst.FB), inst.FC};
++      return true;
++    }
++  }
++  return false;
++}
++}  // namespace
++
+ CachedInterpreter::CachedInterpreter(Core::System& system)
+     : JitBase(system, CPUCoreKind::CachedInterpreter), m_block_cache(*this)
+ {
+ }
+ 
+-CachedInterpreter::~CachedInterpreter() = default;
++CachedInterpreter::~CachedInterpreter() = default;
++
++void CachedInterpreter::Init()
++{
++  RefreshConfig();
++
++  AllocCodeSpace(CODE_SIZE);
++  ResetFreeMemoryRanges();
++
++  jo.enableBlocklink = true;
++
++  m_block_cache.Init();
++
++  code_block.m_stats = &js.st;
++  code_block.m_gpa = &js.gpa;
++  code_block.m_fpa = &js.fpa;
++}
++
++void CachedInterpreter::Shutdown()
++{
++  m_block_cache.Shutdown();
++}
++
++template <bool single_step>
++void CachedInterpreter::ExecuteLoop(const CPU::State* state_ptr)
++{
++  auto& ppc_state = m_ppc_state;
++  auto& mmu = m_mmu;
++  auto& interpreter = m_system.GetInterpreter();
++  auto& power_pc = m_system.GetPowerPC();
++  auto& core_timing = m_system.GetCoreTiming();
++  u8** const fast_entries = m_block_cache.GetEntryPoints();
++  JitBlock** const fast_fallback = m_block_cache.GetFastBlockMapFallback();
++
++  const auto lookup_block = [&]() -> const u8* {
++    const u32 pc = ppc_state.pc;
++    const u32 ff = ppc_state.feature_flags;
++    if (fast_entries)
++    {
++      if (const u8* entry = fast_entries[(static_cast<size_t>(ff) << 30) | (pc >> 2)]) [[likely]]
++        return entry;
++    }
++    else
++    {
++      JitBlock* const blk =
++          fast_fallback[(pc >> 2) & JitBaseBlockCache::FAST_BLOCK_MAP_FALLBACK_MASK];
++      if (blk && blk->effectiveAddress == pc && blk->feature_flags == ff) [[likely]]
++        return blk->normalEntry;
++    }
++    return m_block_cache.Dispatch();
++  };
++
++#if defined(__clang__) || defined(__GNUC__)
++  static const void* const dispatch_table[] = {
++      &&op_Poison,
++      &&op_EndBlock,
++      &&op_Li,
++      &&op_Addi,
++      &&op_Ori,
++      &&op_Xori,
++      &&op_AndiRc,
++      &&op_Mr,
++      &&op_Or,
++      &&op_OrRc,
++      &&op_And,
++      &&op_AndRc,
++      &&op_Xor,
++      &&op_XorRc,
++      &&op_Nor,
++      &&op_NorRc,
++      &&op_Andc,
++      &&op_AndcRc,
++      &&op_Add,
++      &&op_AddRc,
++      &&op_Subf,
++      &&op_SubfRc,
++      &&op_Mulli,
++      &&op_Mullw,
++      &&op_MullwRc,
++      &&op_Rlwinm,
++      &&op_RlwinmRc,
++      &&op_Rlwimi,
++      &&op_RlwimiRc,
++      &&op_Slw,
++      &&op_SlwRc,
++      &&op_Srw,
++      &&op_SrwRc,
++      &&op_Srawi,
++      &&op_SrawiRc,
++      &&op_Extsb,
++      &&op_ExtsbRc,
++      &&op_Extsh,
++      &&op_ExtshRc,
++      &&op_Cntlzw,
++      &&op_CntlzwRc,
++      &&op_Cmpi,
++      &&op_Cmpli,
++      &&op_Cmp,
++      &&op_Cmpl,
++      &&op_Mflr,
++      &&op_Mtlr,
++      &&op_Mfctr,
++      &&op_Mtctr,
++      &&op_Lwz,
++      &&op_Lwz0,
++      &&op_Lwzu,
++      &&op_Lwzx,
++      &&op_Lwzx0,
++      &&op_Lwzux,
++      &&op_Lbz,
++      &&op_Lbz0,
++      &&op_Lbzu,
++      &&op_Lbzx,
++      &&op_Lbzx0,
++      &&op_Lhz,
++      &&op_Lhz0,
++      &&op_Lhzu,
++      &&op_Lhzx,
++      &&op_Lhzx0,
++      &&op_Lha,
++      &&op_Lha0,
++      &&op_Stw,
++      &&op_Stw0,
++      &&op_Stwu,
++      &&op_Stwx,
++      &&op_Stwx0,
++      &&op_Stwux,
++      &&op_Stb,
++      &&op_Stb0,
++      &&op_Stbu,
++      &&op_Stbx,
++      &&op_Stbx0,
++      &&op_Sth,
++      &&op_Sth0,
++      &&op_Sthu,
++      &&op_Sthx,
++      &&op_Sthx0,
++      &&op_Lfs,
++      &&op_Lfs0,
++      &&op_Lfsu,
++      &&op_Lfsx,
++      &&op_Lfsx0,
++      &&op_Lfd,
++      &&op_Lfd0,
++      &&op_Lfdu,
++      &&op_Lfdx,
++      &&op_Lfdx0,
++      &&op_Stfs,
++      &&op_Stfs0,
++      &&op_Stfsu,
++      &&op_Stfsx,
++      &&op_Stfsx0,
++      &&op_Stfd,
++      &&op_Stfd0,
++      &&op_Stfdu,
++      &&op_Stfdx,
++      &&op_Stfdx0,
++      &&op_Fmr,
++      &&op_Fneg,
++      &&op_Fabs,
++      &&op_Fadds,
++      &&op_Fsubs,
++      &&op_Fmuls,
++      &&op_Fmadds,
++      &&op_Fmsubs,
++      &&op_Fadd,
++      &&op_Fsub,
++      &&op_Fmul,
++      &&op_Fmadd,
++      &&op_Fmsub,
++      &&op_Fcmpu,
++      &&op_PsMr,
++      &&op_PsMerge00,
++      &&op_PsMerge01,
++      &&op_PsMerge10,
++      &&op_PsMerge11,
++      &&op_PsAdd,
++      &&op_PsSub,
++      &&op_PsMul,
++      &&op_PsMadd,
++      &&op_PsMsub,
++      &&op_PsMuls0,
++      &&op_PsMuls1,
++      &&op_PsMadds0,
++      &&op_PsMadds1,
++      &&op_BxEnd,
++      &&op_BcxSimpleEnd,
++      &&op_BcxEnd,
++      &&op_BlrEnd,
++      &&op_BctrEnd,
++      &&op_FallbackNoPC,
++      &&op_FallbackWritePC,
++      &&op_FallbackCheckExcNoPC,
++      &&op_FallbackCheckExcWritePC,
++      &&op_CheckFPU,
++      &&op_CheckIdle,
++      &&op_HLEFunction,
++      &&op_WriteBrokenBlockNPC,
++  };
++#define DISPATCH()                                                                                 \
++  do                                                                                               \
++  {                                                                                                \
++    hdr = reinterpret_cast<const FastOp8*>(ip);                                                    \
++    goto* dispatch_table[static_cast<u8>(hdr->op)];                                                \
++  } while (0)
++#define NEXT_OP(bytes)                                                                             \
++  do                                                                                               \
++  {                                                                                                \
++    ip += (bytes);                                                                                 \
++    DISPATCH();                                                                                    \
++  } while (0)
++#else
++#error "Computed goto required"
++#endif
++
++  const u8* ip = nullptr;
++  const FastOp8* hdr = nullptr;
++  bool branch_taken = false;
++
++next_block:
++  ip = lookup_block();
++  if (!ip) [[unlikely]]
++  {
++    Jit(ppc_state.pc);
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running)
++      goto next_block;
++    return;
++  }
++  DISPATCH();
++
++op_Poison:
++  ASSERT_MSG(DYNA_REC, false,
++             "The Cached Interpreter reached a poisoned op. This should never happen!");
++  return;
++
++op_EndBlock:
++  {
++    const auto* op = reinterpret_cast<const EndBlockOp*>(ip);
++    ppc_state.pc = ppc_state.npc;
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
++      goto next_block;
++    return;
++  }
++
++op_Li:
++  ppc_state.gpr[hdr->d] = hdr->imm;
++  NEXT_OP(8);
++
++op_Addi:
++  ppc_state.gpr[hdr->d] = ppc_state.gpr[hdr->a] + hdr->imm;
++  NEXT_OP(8);
++
++op_Ori:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] | hdr->imm;
++  NEXT_OP(8);
++
++op_Xori:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] ^ hdr->imm;
++  NEXT_OP(8);
++
++op_AndiRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->d] & hdr->imm;
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Mr:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d];
++  NEXT_OP(8);
++
++op_Or:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] | ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_OrRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->d] | ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_And:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] & ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_AndRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->d] & ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Xor:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] ^ ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_XorRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->d] ^ ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Nor:
++  ppc_state.gpr[hdr->a] = ~(ppc_state.gpr[hdr->d] | ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_NorRc:
++  {
++    const u32 val = ~(ppc_state.gpr[hdr->d] | ppc_state.gpr[hdr->b]);
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Andc:
++  ppc_state.gpr[hdr->a] = ppc_state.gpr[hdr->d] & ~ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_AndcRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->d] & ~ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Add:
++  ppc_state.gpr[hdr->d] = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_AddRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->d] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Subf:
++  ppc_state.gpr[hdr->d] = ppc_state.gpr[hdr->b] - ppc_state.gpr[hdr->a];
++  NEXT_OP(8);
++
++op_SubfRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->b] - ppc_state.gpr[hdr->a];
++    ppc_state.gpr[hdr->d] = val;
++    FastUpdateCR0(ppc_state, val);
++    ip += sizeof(FastOp8);
++    hdr = reinterpret_cast<const FastOp8*>(ip);
++    if (hdr->op == FastOp::BcxSimpleEnd && hdr->a == 2)
++    {
++      branch_taken = ((val == 0) == hdr->b);
++      goto finish_simple_branch;
++    }
++    DISPATCH();
++  }
++
++// These forms keep the low 32 bits only (OE is handled separately).
++// Unsigned products give the same bits without signed C++ overflow.
++op_Mulli:
++  ppc_state.gpr[hdr->d] = ppc_state.gpr[hdr->a] * hdr->imm;
++  NEXT_OP(8);
++
++op_Mullw:
++  ppc_state.gpr[hdr->d] = ppc_state.gpr[hdr->a] * ppc_state.gpr[hdr->b];
++  NEXT_OP(8);
++
++op_MullwRc:
++  {
++    const u32 val = ppc_state.gpr[hdr->a] * ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->d] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Rlwinm:
++  ppc_state.gpr[hdr->a] = std::rotl(ppc_state.gpr[hdr->d], hdr->b) & hdr->imm;
++  NEXT_OP(8);
++
++op_RlwinmRc:
++  {
++    const u32 val = std::rotl(ppc_state.gpr[hdr->d], hdr->b) & hdr->imm;
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Rlwimi:
++  ppc_state.gpr[hdr->a] =
++      (ppc_state.gpr[hdr->a] & ~hdr->imm) | (std::rotl(ppc_state.gpr[hdr->d], hdr->b) & hdr->imm);
++  NEXT_OP(8);
++
++op_RlwimiRc:
++  {
++    const u32 val =
++        (ppc_state.gpr[hdr->a] & ~hdr->imm) | (std::rotl(ppc_state.gpr[hdr->d], hdr->b) & hdr->imm);
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Slw:
++  {
++    const u32 amount = ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = (amount & 0x20) ? 0 : (ppc_state.gpr[hdr->d] << (amount & 0x1f));
++    NEXT_OP(8);
++  }
++
++op_SlwRc:
++  {
++    const u32 amount = ppc_state.gpr[hdr->b];
++    const u32 val = (amount & 0x20) ? 0 : (ppc_state.gpr[hdr->d] << (amount & 0x1f));
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Srw:
++  {
++    const u32 amount = ppc_state.gpr[hdr->b];
++    ppc_state.gpr[hdr->a] = (amount & 0x20) ? 0 : (ppc_state.gpr[hdr->d] >> (amount & 0x1f));
++    NEXT_OP(8);
++  }
++
++op_SrwRc:
++  {
++    const u32 amount = ppc_state.gpr[hdr->b];
++    const u32 val = (amount & 0x20) ? 0 : (ppc_state.gpr[hdr->d] >> (amount & 0x1f));
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Srawi:
++  {
++    const u32 amount = hdr->b;
++    const s32 rrs = s32(ppc_state.gpr[hdr->d]);
++    ppc_state.gpr[hdr->a] = u32(rrs >> amount);
++    ppc_state.SetCarry(rrs < 0 && amount > 0 && (u32(rrs) << (32 - amount)) != 0);
++    NEXT_OP(8);
++  }
++
++op_SrawiRc:
++  {
++    const u32 amount = hdr->b;
++    const s32 rrs = s32(ppc_state.gpr[hdr->d]);
++    const u32 val = u32(rrs >> amount);
++    ppc_state.gpr[hdr->a] = val;
++    ppc_state.SetCarry(rrs < 0 && amount > 0 && (u32(rrs) << (32 - amount)) != 0);
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Extsb:
++  ppc_state.gpr[hdr->a] = u32(s32(s8(ppc_state.gpr[hdr->d])));
++  NEXT_OP(8);
++
++op_ExtsbRc:
++  {
++    const u32 val = u32(s32(s8(ppc_state.gpr[hdr->d])));
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Extsh:
++  ppc_state.gpr[hdr->a] = u32(s32(s16(ppc_state.gpr[hdr->d])));
++  NEXT_OP(8);
++
++op_ExtshRc:
++  {
++    const u32 val = u32(s32(s16(ppc_state.gpr[hdr->d])));
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Cntlzw:
++  ppc_state.gpr[hdr->a] = u32(std::countl_zero(ppc_state.gpr[hdr->d]));
++  NEXT_OP(8);
++
++op_CntlzwRc:
++  {
++    const u32 val = u32(std::countl_zero(ppc_state.gpr[hdr->d]));
++    ppc_state.gpr[hdr->a] = val;
++    FastUpdateCR0(ppc_state, val);
++    NEXT_OP(8);
++  }
++
++op_Cmpi:
++  {
++    // Forward a just-computed CR field only when the next decoded operation
++    // tests that field. Still commit it for both successors and save states.
++    const u8 field = hdr->a;
++    const u32 result = FastIntCompare<s32>(ppc_state, field,
++                                           static_cast<s32>(ppc_state.gpr[hdr->d]),
++                                           static_cast<s32>(hdr->imm));
++    ip += sizeof(FastOp8);
++    hdr = reinterpret_cast<const FastOp8*>(ip);
++    if (hdr->op == FastOp::BcxSimpleEnd && (hdr->a >> 2) == field)
++    {
++      branch_taken = (((result >> (3 - (hdr->a & 3))) & 1) == hdr->b);
++      goto finish_simple_branch;
++    }
++    DISPATCH();
++  }
++
++op_Cmpli:
++  FastIntCompare<u32>(ppc_state, hdr->a, ppc_state.gpr[hdr->d], hdr->imm);
++  NEXT_OP(8);
++
++op_Cmp:
++  FastIntCompare<s32>(ppc_state, hdr->a, static_cast<s32>(ppc_state.gpr[hdr->d]),
++                      static_cast<s32>(ppc_state.gpr[hdr->b]));
++  NEXT_OP(8);
++
++op_Cmpl:
++  FastIntCompare<u32>(ppc_state, hdr->a, ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Mflr:
++  ppc_state.gpr[hdr->d] = LR(ppc_state);
++  NEXT_OP(8);
++
++op_Mtlr:
++  LR(ppc_state) = ppc_state.gpr[hdr->d];
++  NEXT_OP(8);
++
++op_Mfctr:
++  ppc_state.gpr[hdr->d] = CTR(ppc_state);
++  NEXT_OP(8);
++
++op_Mtctr:
++  CTR(ppc_state) = ppc_state.gpr[hdr->d];
++  NEXT_OP(8);
++
++op_Lwz:
++  {
++    const u32 val = mmu.FastRead<u32>(ppc_state.gpr[hdr->a] + hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lwz0:
++  {
++    const u32 val = mmu.FastRead<u32>(hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lwzu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    const u32 val = mmu.FastRead<u32>(ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++    {
++      ppc_state.gpr[hdr->d] = val;
++      ppc_state.gpr[hdr->a] = ea;
++    }
++    NEXT_OP(8);
++  }
++
++op_Lwzx:
++  {
++    const u32 val = mmu.FastRead<u32>(ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lwzx0:
++  {
++    const u32 val = mmu.FastRead<u32>(ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lwzux:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    const u32 val = mmu.FastRead<u32>(ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++    {
++      ppc_state.gpr[hdr->d] = val;
++      ppc_state.gpr[hdr->a] = ea;
++    }
++    NEXT_OP(8);
++  }
++
++op_Lbz:
++  {
++    const u32 val = mmu.FastRead<u8>(ppc_state.gpr[hdr->a] + hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lbz0:
++  {
++    const u32 val = mmu.FastRead<u8>(hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lbzu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    const u32 val = mmu.FastRead<u8>(ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++    {
++      ppc_state.gpr[hdr->d] = val;
++      ppc_state.gpr[hdr->a] = ea;
++    }
++    NEXT_OP(8);
++  }
++
++op_Lbzx:
++  {
++    const u32 val = mmu.FastRead<u8>(ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lbzx0:
++  {
++    const u32 val = mmu.FastRead<u8>(ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lhz:
++  {
++    const u32 val = mmu.FastRead<u16>(ppc_state.gpr[hdr->a] + hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lhz0:
++  {
++    const u32 val = mmu.FastRead<u16>(hdr->imm);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lhzu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    const u32 val = mmu.FastRead<u16>(ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++    {
++      ppc_state.gpr[hdr->d] = val;
++      ppc_state.gpr[hdr->a] = ea;
++    }
++    NEXT_OP(8);
++  }
++
++op_Lhzx:
++  {
++    const u32 val = mmu.FastRead<u16>(ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lhzx0:
++  {
++    const u32 val = mmu.FastRead<u16>(ppc_state.gpr[hdr->b]);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lha:
++  {
++    const u32 val = u32(s32(s16(mmu.FastRead<u16>(ppc_state.gpr[hdr->a] + hdr->imm))));
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Lha0:
++  {
++    const u32 val = u32(s32(s16(mmu.FastRead<u16>(hdr->imm))));
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->d] = val;
++    NEXT_OP(8);
++  }
++
++op_Stw:
++  mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + hdr->imm);
++  NEXT_OP(8);
++
++op_Stw0:
++  mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], hdr->imm);
++  NEXT_OP(8);
++
++op_Stwu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->a] = ea;
++    NEXT_OP(8);
++  }
++
++op_Stwx:
++  mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Stwx0:
++  mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Stwux:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    mmu.FastWrite<u32>(ppc_state.gpr[hdr->d], ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->a] = ea;
++    NEXT_OP(8);
++  }
++
++op_Stb:
++  mmu.FastWrite<u8>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + hdr->imm);
++  NEXT_OP(8);
++
++op_Stb0:
++  mmu.FastWrite<u8>(ppc_state.gpr[hdr->d], hdr->imm);
++  NEXT_OP(8);
++
++op_Stbu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    mmu.FastWrite<u8>(ppc_state.gpr[hdr->d], ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->a] = ea;
++    NEXT_OP(8);
++  }
++
++op_Stbx:
++  mmu.FastWrite<u8>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Stbx0:
++  mmu.FastWrite<u8>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Sth:
++  mmu.FastWrite<u16>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + hdr->imm);
++  NEXT_OP(8);
++
++op_Sth0:
++  mmu.FastWrite<u16>(ppc_state.gpr[hdr->d], hdr->imm);
++  NEXT_OP(8);
++
++op_Sthu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    mmu.FastWrite<u16>(ppc_state.gpr[hdr->d], ea);
++    if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      ppc_state.gpr[hdr->a] = ea;
++    NEXT_OP(8);
++  }
++
++op_Sthx:
++  mmu.FastWrite<u16>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Sthx0:
++  mmu.FastWrite<u16>(ppc_state.gpr[hdr->d], ppc_state.gpr[hdr->b]);
++  NEXT_OP(8);
++
++op_Lfs:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u32 raw = mmu.FastRead<u32>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].Fill(ConvertToDouble(raw));
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfs0:
++  {
++    const u32 ea = hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u32 raw = mmu.FastRead<u32>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].Fill(ConvertToDouble(raw));
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfsu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u32 raw = mmu.FastRead<u32>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      {
++        ppc_state.ps[hdr->d].Fill(ConvertToDouble(raw));
++        ppc_state.gpr[hdr->a] = ea;
++      }
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfsx:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u32 raw = mmu.FastRead<u32>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].Fill(ConvertToDouble(raw));
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfsx0:
++  {
++    const u32 ea = ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u32 raw = mmu.FastRead<u32>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].Fill(ConvertToDouble(raw));
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfd:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u64 raw = mmu.FastRead<u64>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].SetPS0(raw);
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfd0:
++  {
++    const u32 ea = hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u64 raw = mmu.FastRead<u64>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].SetPS0(raw);
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Lfdu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u64 raw = mmu.FastRead<u64>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++      {
++        ppc_state.ps[hdr->d].SetPS0(raw);
++        ppc_state.gpr[hdr->a] = ea;
++      }
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
+ 
+-void CachedInterpreter::Init()
+-{
+-  RefreshConfig();
++op_Lfdx:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u64 raw = mmu.FastRead<u64>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].SetPS0(raw);
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
+ 
+-  AllocCodeSpace(CODE_SIZE);
+-  ResetFreeMemoryRanges();
++op_Lfdx0:
++  {
++    const u32 ea = ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      const u64 raw = mmu.FastRead<u64>(ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.ps[hdr->d].SetPS0(raw);
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
+ 
+-  jo.enableBlocklink = false;
++op_Stfs:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u32>(ConvertToSingle(ppc_state.ps[hdr->d].PS0AsU64()), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
+ 
+-  m_block_cache.Init();
++op_Stfs0:
++  {
++    const u32 ea = hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u32>(ConvertToSingle(ppc_state.ps[hdr->d].PS0AsU64()), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
+ 
+-  code_block.m_stats = &js.st;
+-  code_block.m_gpa = &js.gpa;
+-  code_block.m_fpa = &js.fpa;
+-}
++op_Stfsu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      mmu.FastWrite<u32>(ConvertToSingle(ppc_state.ps[hdr->d].PS0AsU64()), ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.gpr[hdr->a] = ea;
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
+ 
+-void CachedInterpreter::Shutdown()
+-{
+-  m_block_cache.Shutdown();
+-}
++op_Stfsx:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u32>(ConvertToSingle(ppc_state.ps[hdr->d].PS0AsU64()), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
+ 
+-void CachedInterpreter::ExecuteOneBlock()
+-{
+-  const u8* normal_entry = m_block_cache.Dispatch();
+-  if (!normal_entry)
++op_Stfsx0:
++  {
++    const u32 ea = ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u32>(ConvertToSingle(ppc_state.ps[hdr->d].PS0AsU64()), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
++
++op_Stfd:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u64>(ppc_state.ps[hdr->d].PS0AsU64(), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
++
++op_Stfd0:
++  {
++    const u32 ea = hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u64>(ppc_state.ps[hdr->d].PS0AsU64(), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
++
++op_Stfdu:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + hdr->imm;
++    if ((ea & 3u) == 0) [[likely]]
++    {
++      mmu.FastWrite<u64>(ppc_state.ps[hdr->d].PS0AsU64(), ea);
++      if (!(ppc_state.Exceptions & EXCEPTION_DSI)) [[likely]]
++        ppc_state.gpr[hdr->a] = ea;
++    }
++    else
++    {
++      GenerateAlignmentException(ppc_state, ea);
++    }
++    NEXT_OP(8);
++  }
++
++op_Stfdx:
++  {
++    const u32 ea = ppc_state.gpr[hdr->a] + ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u64>(ppc_state.ps[hdr->d].PS0AsU64(), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
++
++op_Stfdx0:
++  {
++    const u32 ea = ppc_state.gpr[hdr->b];
++    if ((ea & 3u) == 0) [[likely]]
++      mmu.FastWrite<u64>(ppc_state.ps[hdr->d].PS0AsU64(), ea);
++    else
++      GenerateAlignmentException(ppc_state, ea);
++    NEXT_OP(8);
++  }
++
++op_Fmr:
++  ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->b].PS0AsU64());
++  NEXT_OP(8);
++
++op_Fneg:
++  ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->b].PS0AsU64() ^ (UINT64_C(1) << 63));
++  NEXT_OP(8);
++
++op_Fabs:
++  {
++    static const volatile u64 kMagnitudeMask = ~(UINT64_C(1) << 63);
++    ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->b].PS0AsU64() & kMagnitudeMask);
++    NEXT_OP(8);
++  }
++
++op_Fadds:
++  {
++    const float res = ForceSingle(
++        ppc_state.fpscr, ppc_state.ps[hdr->a].PS0AsDouble() + ppc_state.ps[hdr->b].PS0AsDouble());
++    ppc_state.ps[hdr->d].Fill(res);
++    NEXT_OP(8);
++  }
++
++op_Fsubs:
++  {
++    const float res = ForceSingle(
++        ppc_state.fpscr, ppc_state.ps[hdr->a].PS0AsDouble() - ppc_state.ps[hdr->b].PS0AsDouble());
++    ppc_state.ps[hdr->d].Fill(res);
++    NEXT_OP(8);
++  }
++
++op_Fmuls:
++  {
++    const double c_val = Force25Bit(ppc_state.ps[hdr->b].PS0AsDouble());
++    const float res = ForceSingle(ppc_state.fpscr, ppc_state.ps[hdr->a].PS0AsDouble() * c_val);
++    ppc_state.ps[hdr->d].Fill(res);
++    NEXT_OP(8);
++  }
++
++op_Fmadds:
++  {
++    const double c_val = Force25Bit(ppc_state.ps[hdr->imm].PS0AsDouble());
++    const double v =
++        std::fma(ppc_state.ps[hdr->a].PS0AsDouble(), c_val, ppc_state.ps[hdr->b].PS0AsDouble());
++    ppc_state.ps[hdr->d].Fill(ForceSingle(ppc_state.fpscr, v));
++    NEXT_OP(8);
++  }
++
++op_Fmsubs:
++  {
++    const double c_val = Force25Bit(ppc_state.ps[hdr->imm].PS0AsDouble());
++    const double v =
++        std::fma(ppc_state.ps[hdr->a].PS0AsDouble(), c_val, -ppc_state.ps[hdr->b].PS0AsDouble());
++    ppc_state.ps[hdr->d].Fill(ForceSingle(ppc_state.fpscr, v));
++    NEXT_OP(8);
++  }
++
++op_Fadd:
++  ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->a].PS0AsDouble() +
++                              ppc_state.ps[hdr->b].PS0AsDouble());
++  NEXT_OP(8);
++
++op_Fsub:
++  ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->a].PS0AsDouble() -
++                              ppc_state.ps[hdr->b].PS0AsDouble());
++  NEXT_OP(8);
++
++op_Fmul:
++  ppc_state.ps[hdr->d].SetPS0(ppc_state.ps[hdr->a].PS0AsDouble() *
++                              ppc_state.ps[hdr->b].PS0AsDouble());
++  NEXT_OP(8);
++
++op_Fmadd:
++  ppc_state.ps[hdr->d].SetPS0(std::fma(ppc_state.ps[hdr->a].PS0AsDouble(),
++                                       ppc_state.ps[hdr->imm].PS0AsDouble(),
++                                       ppc_state.ps[hdr->b].PS0AsDouble()));
++  NEXT_OP(8);
++
++op_Fmsub:
++  ppc_state.ps[hdr->d].SetPS0(std::fma(ppc_state.ps[hdr->a].PS0AsDouble(),
++                                       ppc_state.ps[hdr->imm].PS0AsDouble(),
++                                       -ppc_state.ps[hdr->b].PS0AsDouble()));
++  NEXT_OP(8);
++
++op_Fcmpu:
++  {
++    const double fa = ppc_state.ps[hdr->d].PS0AsDouble();
++    const double fb = ppc_state.ps[hdr->b].PS0AsDouble();
++    u32 cr_field;
++    if (fa < fb)
++      cr_field = PowerPC::CR_LT;
++    else if (fa > fb)
++      cr_field = PowerPC::CR_GT;
++    else if (fa == fb)
++      cr_field = PowerPC::CR_EQ;
++    else
++      cr_field = PowerPC::CR_SO;
++    ppc_state.cr.SetField(hdr->a, cr_field);
++    NEXT_OP(8);
++  }
++
++op_PsMr:
++  ppc_state.ps[hdr->d] = ppc_state.ps[hdr->b];
++  NEXT_OP(8);
++
++op_PsMerge00:
++  ppc_state.ps[hdr->d].SetBoth(ppc_state.ps[hdr->a].PS0AsU64(), ppc_state.ps[hdr->b].PS0AsU64());
++  NEXT_OP(8);
++
++op_PsMerge01:
++  ppc_state.ps[hdr->d].SetBoth(ppc_state.ps[hdr->a].PS0AsU64(), ppc_state.ps[hdr->b].PS1AsU64());
++  NEXT_OP(8);
++
++op_PsMerge10:
++  ppc_state.ps[hdr->d].SetBoth(ppc_state.ps[hdr->a].PS1AsU64(), ppc_state.ps[hdr->b].PS0AsU64());
++  NEXT_OP(8);
++
++op_PsMerge11:
++  ppc_state.ps[hdr->d].SetBoth(ppc_state.ps[hdr->a].PS1AsU64(), ppc_state.ps[hdr->b].PS1AsU64());
++  NEXT_OP(8);
++
++op_PsAdd:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const float r0 = ForceSingle(ppc_state.fpscr, pa.PS0AsDouble() + pb.PS0AsDouble());
++    const float r1 = ForceSingle(ppc_state.fpscr, pa.PS1AsDouble() + pb.PS1AsDouble());
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsSub:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const float r0 = ForceSingle(ppc_state.fpscr, pa.PS0AsDouble() - pb.PS0AsDouble());
++    const float r1 = ForceSingle(ppc_state.fpscr, pa.PS1AsDouble() - pb.PS1AsDouble());
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMul:
+   {
+-    Jit(m_ppc_state.pc);
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pc = ppc_state.ps[hdr->b];
++    const float r0 = ForceSingle(ppc_state.fpscr, pa.PS0AsDouble() * Force25Bit(pc.PS0AsDouble()));
++    const float r1 = ForceSingle(ppc_state.fpscr, pa.PS1AsDouble() * Force25Bit(pc.PS1AsDouble()));
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMadd:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const auto& pc = ppc_state.ps[hdr->imm];
++    const float r0 = ForceSingle(
++        ppc_state.fpscr, std::fma(pa.PS0AsDouble(), Force25Bit(pc.PS0AsDouble()), pb.PS0AsDouble()));
++    const float r1 = ForceSingle(
++        ppc_state.fpscr, std::fma(pa.PS1AsDouble(), Force25Bit(pc.PS1AsDouble()), pb.PS1AsDouble()));
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMsub:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const auto& pc = ppc_state.ps[hdr->imm];
++    const float r0 = ForceSingle(
++        ppc_state.fpscr,
++        std::fma(pa.PS0AsDouble(), Force25Bit(pc.PS0AsDouble()), -pb.PS0AsDouble()));
++    const float r1 = ForceSingle(
++        ppc_state.fpscr,
++        std::fma(pa.PS1AsDouble(), Force25Bit(pc.PS1AsDouble()), -pb.PS1AsDouble()));
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMuls0:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const double c0 = Force25Bit(ppc_state.ps[hdr->b].PS0AsDouble());
++    const float r0 = ForceSingle(ppc_state.fpscr, pa.PS0AsDouble() * c0);
++    const float r1 = ForceSingle(ppc_state.fpscr, pa.PS1AsDouble() * c0);
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMuls1:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const double c1 = Force25Bit(ppc_state.ps[hdr->b].PS1AsDouble());
++    const float r0 = ForceSingle(ppc_state.fpscr, pa.PS0AsDouble() * c1);
++    const float r1 = ForceSingle(ppc_state.fpscr, pa.PS1AsDouble() * c1);
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMadds0:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const double c0 = Force25Bit(ppc_state.ps[hdr->imm].PS0AsDouble());
++    const float r0 = ForceSingle(ppc_state.fpscr, std::fma(pa.PS0AsDouble(), c0, pb.PS0AsDouble()));
++    const float r1 = ForceSingle(ppc_state.fpscr, std::fma(pa.PS1AsDouble(), c0, pb.PS1AsDouble()));
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_PsMadds1:
++  {
++    const auto& pa = ppc_state.ps[hdr->a];
++    const auto& pb = ppc_state.ps[hdr->b];
++    const double c1 = Force25Bit(ppc_state.ps[hdr->imm].PS1AsDouble());
++    const float r0 = ForceSingle(ppc_state.fpscr, std::fma(pa.PS0AsDouble(), c1, pb.PS0AsDouble()));
++    const float r1 = ForceSingle(ppc_state.fpscr, std::fma(pa.PS1AsDouble(), c1, pb.PS1AsDouble()));
++    ppc_state.ps[hdr->d].SetBoth(r0, r1);
++    NEXT_OP(8);
++  }
++
++op_BxEnd:
++  {
++    const auto* op = reinterpret_cast<const BxEndOp*>(ip);
++    if (op->hdr.d)
++      LR(ppc_state) = op->fallthrough_pc;
++    ppc_state.pc = ppc_state.npc = op->target_pc;
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
++    {
++      if (const u8* next = op->linked_target) [[likely]]
++      {
++        ip = next;
++        DISPATCH();
++      }
++      goto next_block;
++    }
+     return;
+   }
+ 
+-  auto& ppc_state = m_ppc_state;
+-  while (true)
++op_BcxSimpleEnd:
++  branch_taken = (ppc_state.cr.GetBit(hdr->a) == hdr->b);
++finish_simple_branch:
+   {
+-    const auto callback = *reinterpret_cast<const AnyCallback*>(normal_entry);
+-    const u8* payload = normal_entry + sizeof(callback);
+-    // Direct dispatch to the most commonly used callbacks for better performance
+-    if (callback == AnyCallbackCast(Interpret<false>)) [[likely]]
++    const auto* op = reinterpret_cast<const BcxEndOp*>(ip);
++    const bool taken = branch_taken;
++    ppc_state.pc = ppc_state.npc = taken ? op->target_pc : op->fallthrough_pc;
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
+     {
+-      Interpret<false>(ppc_state, *reinterpret_cast<const InterpretOperands*>(payload));
+-      normal_entry = payload + sizeof(InterpretOperands);
++      if (const u8* next = taken ? op->linked_target : op->linked_fallthrough) [[likely]]
++      {
++        ip = next;
++        DISPATCH();
++      }
++      goto next_block;
+     }
+-    else if (callback == AnyCallbackCast(Interpret<true>))
++    return;
++  }
++
++op_BcxEnd:
++  {
++    const auto* op = reinterpret_cast<const BcxEndOp*>(ip);
++    const UGeckoInstruction inst{op->hdr.imm};
++    if ((inst.BO & BO_DONT_DECREMENT_FLAG) == 0)
++      CTR(ppc_state)--;
++    const bool true_false = ((inst.BO >> 3) & 1) != 0;
++    const bool only_counter_check = ((inst.BO >> 4) & 1) != 0;
++    const bool only_condition_check = ((inst.BO >> 2) & 1) != 0;
++    const u32 ctr_check = ((CTR(ppc_state) != 0) ^ (inst.BO >> 1)) & 1;
++    const bool counter = only_condition_check || ctr_check != 0;
++    const bool condition = only_counter_check || (ppc_state.cr.GetBit(inst.BI) == u32(true_false));
++    const bool taken = counter && condition;
++    if (taken)
+     {
+-      Interpret<true>(ppc_state, *reinterpret_cast<const InterpretOperands*>(payload));
+-      normal_entry = payload + sizeof(InterpretOperands);
++      if (inst.LK)
++        LR(ppc_state) = op->fallthrough_pc;
++      ppc_state.pc = ppc_state.npc = op->target_pc;
+     }
+     else
+     {
+-      if (const auto distance = callback(ppc_state, payload))
+-        normal_entry += distance;
+-      else
+-        break;
++      ppc_state.pc = ppc_state.npc = op->fallthrough_pc;
++    }
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
++    {
++      if (const u8* next = taken ? op->linked_target : op->linked_fallthrough) [[likely]]
++      {
++        ip = next;
++        DISPATCH();
++      }
++      goto next_block;
+     }
++    return;
+   }
+-}
+ 
+-void CachedInterpreter::Run()
+-{
+-  auto& core_timing = m_system.GetCoreTiming();
++op_BlrEnd:
++  {
++    const auto* op = reinterpret_cast<const IndBranchEndOp*>(ip);
++    const UGeckoInstruction inst{op->hdr.imm};
++    if ((inst.BO_2 & BO_DONT_DECREMENT_FLAG) == 0)
++      CTR(ppc_state)--;
++    const u32 counter = ((inst.BO_2 >> 2) | ((CTR(ppc_state) != 0) ^ (inst.BO_2 >> 1))) & 1;
++    const u32 condition =
++        ((inst.BO_2 >> 4) | (ppc_state.cr.GetBit(inst.BI_2) == ((inst.BO_2 >> 3) & 1))) & 1;
++    if ((counter & condition) != 0)
++    {
++      const u32 dest = LR(ppc_state) & ~3u;
++      if (inst.LK_3)
++        LR(ppc_state) = op->fallthrough_pc;
++      ppc_state.pc = ppc_state.npc = dest;
++    }
++    else
++    {
++      ppc_state.pc = ppc_state.npc = op->fallthrough_pc;
++    }
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
++      goto next_block;
++    return;
++  }
+ 
+-  const CPU::State* state_ptr = m_system.GetCPU().GetStatePtr();
+-  while (*state_ptr == CPU::State::Running)
++op_BctrEnd:
+   {
+-    // Start new timing slice
+-    // NOTE: Exceptions may change PC
+-    core_timing.Advance();
++    const auto* op = reinterpret_cast<const IndBranchEndOp*>(ip);
++    const UGeckoInstruction inst{op->hdr.imm};
++    const u32 condition =
++        ((inst.BO_2 >> 4) | (ppc_state.cr.GetBit(inst.BI_2) == ((inst.BO_2 >> 3) & 1))) & 1;
++    if (condition != 0)
++    {
++      const u32 dest = CTR(ppc_state) & ~3u;
++      if (inst.LK_3)
++        LR(ppc_state) = op->fallthrough_pc;
++      ppc_state.pc = ppc_state.npc = dest;
++    }
++    else
++    {
++      ppc_state.pc = ppc_state.npc = op->fallthrough_pc;
++    }
++    ppc_state.downcount -= op->downcount;
++    if (ppc_state.feature_flags & FEATURE_FLAG_PERFMON) [[unlikely]]
++    {
++      PowerPC::UpdatePerformanceMonitor(op->downcount, op->num_ls_fp & 0xFFFFu, op->num_ls_fp >> 16,
++                                        ppc_state);
++    }
++    if constexpr (single_step)
++      return;
++    if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running) [[likely]]
++      goto next_block;
++    return;
++  }
++
++op_FallbackNoPC:
++  {
++    const auto* op = reinterpret_cast<const FallbackOp*>(ip);
++    op->func(interpreter, UGeckoInstruction{op->hdr.imm});
++    NEXT_OP(sizeof(FallbackOp));
++  }
++
++op_FallbackWritePC:
++  {
++    const auto* op = reinterpret_cast<const FallbackWritePCOp*>(ip);
++    ppc_state.pc = op->current_pc;
++    ppc_state.npc = op->current_pc + 4;
++    op->func(interpreter, UGeckoInstruction{op->hdr.imm});
++    NEXT_OP(sizeof(FallbackWritePCOp));
++  }
+ 
+-    do
++op_FallbackCheckExcNoPC:
++  {
++    const auto* op = reinterpret_cast<const FallbackExcOp*>(ip);
++    op->func(interpreter, UGeckoInstruction{op->hdr.imm});
++    if ((ppc_state.Exceptions & (EXCEPTION_DSI | EXCEPTION_PROGRAM)) != 0) [[unlikely]]
+     {
+-      ExecuteOneBlock();
+-    } while (m_ppc_state.downcount > 0 && *state_ptr == CPU::State::Running);
++      ppc_state.pc = op->current_pc;
++      ppc_state.downcount -= op->downcount;
++      power_pc.CheckExceptions();
++      if constexpr (single_step)
++        return;
++      if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running)
++        goto next_block;
++      return;
++    }
++    NEXT_OP(sizeof(FallbackExcOp));
+   }
+-}
+ 
+-void CachedInterpreter::SingleStep()
+-{
+-  // Enter new timing slice
+-  m_system.GetCoreTiming().Advance();
+-  ExecuteOneBlock();
+-}
++op_FallbackCheckExcWritePC:
++  {
++    const auto* op = reinterpret_cast<const FallbackExcOp*>(ip);
++    ppc_state.pc = op->current_pc;
++    ppc_state.npc = op->current_pc + 4;
++    op->func(interpreter, UGeckoInstruction{op->hdr.imm});
++    if ((ppc_state.Exceptions & (EXCEPTION_DSI | EXCEPTION_PROGRAM)) != 0) [[unlikely]]
++    {
++      ppc_state.pc = op->current_pc;
++      ppc_state.downcount -= op->downcount;
++      power_pc.CheckExceptions();
++      if constexpr (single_step)
++        return;
++      if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running)
++        goto next_block;
++      return;
++    }
++    NEXT_OP(sizeof(FallbackExcOp));
++  }
+ 
+-s32 CachedInterpreter::EndBlock(PowerPC::PowerPCState& ppc_state, const EndBlockOperands& operands)
+-{
+-  ppc_state.pc = ppc_state.npc;
+-  ppc_state.downcount -= operands.downcount;
+-  PowerPC::UpdatePerformanceMonitor(operands.downcount, operands.num_load_stores,
+-                                    operands.num_fp_inst, ppc_state);
+-  return 0;
+-}
++op_CheckFPU:
++  {
++    const auto* op = reinterpret_cast<const CheckFPUOp*>(ip);
++    if (!ppc_state.msr.FP) [[unlikely]]
++    {
++      ppc_state.pc = op->current_pc;
++      ppc_state.downcount -= op->downcount;
++      ppc_state.Exceptions |= EXCEPTION_FPU_UNAVAILABLE;
++      power_pc.CheckExceptions();
++      if constexpr (single_step)
++        return;
++      if (ppc_state.downcount > 0 && *state_ptr == CPU::State::Running)
++        goto next_block;
++      return;
++    }
++    NEXT_OP(sizeof(CheckFPUOp));
++  }
+ 
+-template <bool write_pc>
+-s32 CachedInterpreter::Interpret(PowerPC::PowerPCState& ppc_state,
+-                                 const InterpretOperands& operands)
+-{
+-  if constexpr (write_pc)
++op_CheckIdle:
+   {
+-    ppc_state.pc = operands.current_pc;
+-    ppc_state.npc = operands.current_pc + 4;
++    const auto* op = reinterpret_cast<const CheckIdleOp*>(ip);
++    if (ppc_state.npc == op->idle_pc)
++      core_timing.Idle();
++    NEXT_OP(sizeof(CheckIdleOp));
+   }
+-  operands.func(operands.interpreter, operands.inst);
+-  return sizeof(AnyCallback) + sizeof(operands);
+-}
+ 
+-template <bool write_pc>
+-s32 CachedInterpreter::InterpretAndCheckExceptions(
+-    PowerPC::PowerPCState& ppc_state, const InterpretAndCheckExceptionsOperands& operands)
+-{
+-  if constexpr (write_pc)
++op_HLEFunction:
+   {
+-    ppc_state.pc = operands.current_pc;
+-    ppc_state.npc = operands.current_pc + 4;
++    const auto* op = reinterpret_cast<const HLEFunctionOp*>(ip);
++    ppc_state.pc = op->current_pc;
++    HLE::Execute(op->current_pc, op->hook_index);
++    NEXT_OP(sizeof(HLEFunctionOp));
+   }
+-  operands.func(operands.interpreter, operands.inst);
+ 
+-  if ((ppc_state.Exceptions & (EXCEPTION_DSI | EXCEPTION_PROGRAM)) != 0)
++op_WriteBrokenBlockNPC:
+   {
+-    ppc_state.pc = operands.current_pc;
+-    ppc_state.downcount -= operands.downcount;
+-    operands.power_pc.CheckExceptions();
+-    return 0;
++    const auto* op = reinterpret_cast<const WriteBrokenBlockNPCOp*>(ip);
++    ppc_state.npc = op->current_pc;
++    NEXT_OP(sizeof(WriteBrokenBlockNPCOp));
+   }
+-  return sizeof(AnyCallback) + sizeof(operands);
+-}
+ 
+-s32 CachedInterpreter::HLEFunction(PowerPC::PowerPCState& ppc_state,
+-                                   const HLEFunctionOperands& operands)
+-{
+-  const auto& [system, current_pc, hook_index] = operands;
+-  ppc_state.pc = current_pc;
+-  HLE::Execute(current_pc, hook_index);
+-  return sizeof(AnyCallback) + sizeof(operands);
++#undef DISPATCH
++#undef NEXT_OP
+ }
+ 
+-s32 CachedInterpreter::WriteBrokenBlockNPC(PowerPC::PowerPCState& ppc_state,
+-                                           const WriteBrokenBlockNPCOperands& operands)
++void CachedInterpreter::Run()
+ {
+-  const auto& [current_pc] = operands;
+-  ppc_state.npc = current_pc;
+-  return sizeof(AnyCallback) + sizeof(operands);
+-}
++  auto& core_timing = m_system.GetCoreTiming();
+ 
+-s32 CachedInterpreter::CheckFPU(PowerPC::PowerPCState& ppc_state, const CheckHaltOperands& operands)
+-{
+-  const auto& [power_pc, current_pc, downcount] = operands;
+-  if (!ppc_state.msr.FP)
++  const CPU::State* state_ptr = m_system.GetCPU().GetStatePtr();
++  while (*state_ptr == CPU::State::Running)
+   {
+-    ppc_state.pc = current_pc;
+-    ppc_state.downcount -= downcount;
+-    ppc_state.Exceptions |= EXCEPTION_FPU_UNAVAILABLE;
+-    power_pc.CheckExceptions();
+-    return 0;
++    core_timing.Advance();
++
++    if (*state_ptr == CPU::State::Running)
++      ExecuteLoop<false>(state_ptr);
+   }
+-  return sizeof(AnyCallback) + sizeof(operands);
+ }
+ 
+-s32 CachedInterpreter::CheckIdle(PowerPC::PowerPCState& ppc_state,
+-                                 const CheckIdleOperands& operands)
++void CachedInterpreter::SingleStep()
+ {
+-  const auto& [core_timing, idle_pc] = operands;
+-  if (ppc_state.npc == idle_pc)
+-    core_timing.Idle();
+-  return sizeof(AnyCallback) + sizeof(operands);
++  m_system.GetCoreTiming().Advance();
++  ExecuteLoop<true>(m_system.GetCPU().GetStatePtr());
+ }
+ 
+ bool CachedInterpreter::HandleFunctionHooking(u32 address)
+ {
+-  // CachedInterpreter inherits from JitBase and is considered a JIT by relevant code.
+-  // (see JitInterface and how m_mode is set within PowerPC.cpp)
+   const auto result = HLE::TryReplaceFunction(m_ppc_symbol_db, address, PowerPC::CoreMode::JIT);
+   if (!result)
+     return false;
+ 
+-  Write(HLEFunction, {m_system, address, result.hook_index});
++  WriteOp(HLEFunctionOp{{FastOp::HLEFunction, 0, 0, 0, 0}, address, result.hook_index});
+ 
+   if (result.type != HLE::HookType::Replace)
+     return false;
+@@ -211,7 +2497,9 @@ bool CachedInterpreter::HandleFunctionHooking(u32 address)
+ 
+ void CachedInterpreter::WriteEndBlock()
+ {
+-  Write(EndBlock, {js.downcountAmount, js.numLoadStoreInst, js.numFloatingPointInst});
++  WriteOp(EndBlockOp{{FastOp::EndBlock, 0, 0, 0, 0},
++                     js.downcountAmount,
++                     PackLsFp(js.numLoadStoreInst, js.numFloatingPointInst)});
+ }
+ 
+ bool CachedInterpreter::SetEmitterStateToFreeCodeRegion()
+@@ -255,7 +2543,6 @@ void CachedInterpreter::Jit(u32 em_address, bool clear_cache_and_retry_on_failur
+   const u32 nextPC = analyzer.Analyze(em_address, &code_block, m_code_buffer, code_buffer_size);
+   if (code_block.m_memory_exception)
+   {
+-    // Address of instruction could not be translated
+     m_ppc_state.npc = nextPC;
+     m_ppc_state.Exceptions |= EXCEPTION_ISI;
+     m_system.GetPowerPC().CheckExceptions();
+@@ -270,17 +2557,13 @@ void CachedInterpreter::Jit(u32 em_address, bool clear_cache_and_retry_on_failur
+ 
+     if (DoJit(em_address, b, nextPC))
+     {
+-      // Record what memory region was used so we know what to free if this block gets invalidated.
+       b->near_end = GetWritableCodePtr();
+       b->far_begin = b->far_end = nullptr;
+ 
+-      // Mark the memory region that this code block uses in the free ranges.
+       if (b->near_begin != b->near_end)
+         m_free_ranges.erase(b->near_begin, b->near_end);
+ 
+       m_block_cache.FinalizeBlock(*b, jo.enableBlocklink, code_block, m_code_buffer);
+-
+-
+       return;
+     }
+   }
+@@ -308,9 +2591,19 @@ bool CachedInterpreter::DoJit(u32 em_address, JitBlock* b, u32 nextPC)
+   js.numFloatingPointInst = 0;
+   js.curBlock = b;
+ 
+-  auto& interpreter = m_system.GetInterpreter();
+-  auto& power_pc = m_system.GetPowerPC();
++  const bool allow_fast_fp = !m_fprf && !m_accurate_nans && !jo.fp_exceptions;
+ 
++  const auto add_link = [&](u8* slot_ptr, u32 exit_addr) {
++    if (jo.enableBlocklink && !HasWriteFailed())
++    {
++      JitBlock::LinkData link{};
++      link.exitPtrs = slot_ptr;
++      link.exitAddress = exit_addr;
++      link.linkStatus = false;
++      link.call = false;
++      b->linkData.push_back(link);
++    }
++  };
+ 
+   for (u32 i = 0; i < code_block.m_num_instructions; i++)
+   {
+@@ -332,39 +2625,111 @@ bool CachedInterpreter::DoJit(u32 em_address, JitBlock* b, u32 nextPC)
+     {
+       if (!js.firstFPInstructionFound && (op.opinfo->flags & FL_USE_FPU) != 0)
+       {
+-        Write(CheckFPU, {power_pc, js.compilerPC, js.downcountAmount});
++        WriteOp(CheckFPUOp{{FastOp::CheckFPU, 0, 0, 0, 0}, js.compilerPC, js.downcountAmount});
+         js.firstFPInstructionFound = true;
+       }
+ 
+-      // Instruction may cause a DSI Exception or Program Exception.
+-      if ((jo.memcheck && (op.opinfo->flags & FL_LOADSTORE) != 0) ||
+-          (!op.canEndBlock && ShouldHandleFPExceptionForInstruction(&op)))
++      const auto fn = Interpreter::GetInterpreterOp(op.inst);
++      const bool check_exc = (jo.memcheck && (op.opinfo->flags & FL_LOADSTORE) != 0) ||
++                             (!op.canEndBlock && ShouldHandleFPExceptionForInstruction(&op));
++
++      bool fused_end = false;
++      if (check_exc)
++      {
++        WriteOp(FallbackExcOp{
++            {op.canEndBlock ? FastOp::FallbackCheckExcWritePC : FastOp::FallbackCheckExcNoPC, 0, 0,
++             0, op.inst.hex},
++            fn,
++            js.compilerPC,
++            js.downcountAmount});
++      }
++      else if (op.canEndBlock && !op.branchIsIdleLoop &&
++               (fn == &Interpreter::bx || fn == &Interpreter::bcx || fn == &Interpreter::bclrx ||
++                fn == &Interpreter::bcctrx))
+       {
+-        const InterpretAndCheckExceptionsOperands operands = {
+-            {interpreter, Interpreter::GetInterpreterOp(op.inst), js.compilerPC, op.inst},
+-            power_pc,
+-            js.downcountAmount};
+-        Write(op.canEndBlock ? CallbackCast(InterpretAndCheckExceptions<true>) :
+-                               CallbackCast(InterpretAndCheckExceptions<false>),
+-              operands);
++        const u32 fallthrough = js.compilerPC + 4;
++        const u32 ls_fp = PackLsFp(js.numLoadStoreInst, js.numFloatingPointInst);
++        u8* const op_base = GetWritableCodePtr();
++        if (fn == &Interpreter::bx)
++        {
++          u32 target = u32(SignExt26(op.inst.LI << 2));
++          if (!op.inst.AA)
++            target += js.compilerPC;
++          WriteOp(BxEndOp{{FastOp::BxEnd, static_cast<u8>(op.inst.LK), 0, 0, 0},
++                          js.downcountAmount,
++                          ls_fp,
++                          target,
++                          fallthrough,
++                          nullptr});
++          add_link(op_base + offsetof(BxEndOp, linked_target), target);
++        }
++        else if (fn == &Interpreter::bcx)
++        {
++          u32 target = u32(SignExt16(s16(op.inst.BD << 2)));
++          if (!op.inst.AA)
++            target += js.compilerPC;
++          const bool simple = ((op.inst.BO & 0x14) == 0x04) && !op.inst.LK;
++          WriteOp(BcxEndOp{{simple ? FastOp::BcxSimpleEnd : FastOp::BcxEnd, 0,
++                            static_cast<u8>(op.inst.BI),
++                            static_cast<u8>((op.inst.BO >> 3) & 1u), op.inst.hex},
++                           js.downcountAmount,
++                           ls_fp,
++                           target,
++                           fallthrough,
++                           nullptr,
++                           nullptr});
++          add_link(op_base + offsetof(BcxEndOp, linked_target), target);
++          add_link(op_base + offsetof(BcxEndOp, linked_fallthrough), fallthrough);
++        }
++        else if (fn == &Interpreter::bclrx)
++        {
++          WriteOp(IndBranchEndOp{{FastOp::BlrEnd, 0, 0, 0, op.inst.hex},
++                                 js.downcountAmount,
++                                 ls_fp,
++                                 fallthrough,
++                                 0});
++        }
++        else
++        {
++          WriteOp(IndBranchEndOp{{FastOp::BctrEnd, 0, 0, 0, op.inst.hex},
++                                 js.downcountAmount,
++                                 ls_fp,
++                                 fallthrough,
++                                 0});
++        }
++        fused_end = true;
+       }
+       else
+       {
+-        const InterpretOperands operands = {interpreter, Interpreter::GetInterpreterOp(op.inst),
+-                                            js.compilerPC, op.inst};
+-        Write(op.canEndBlock ? CallbackCast(Interpret<true>) : CallbackCast(Interpret<false>),
+-              operands);
++        FastOp8 fast{};
++        if (!op.canEndBlock && TryEncodeFastOp8(fn, op.inst, !jo.memcheck, allow_fast_fp, &fast))
++        {
++          WriteOp(fast);
++        }
++        else if (op.canEndBlock)
++        {
++          WriteOp(
++              FallbackWritePCOp{{FastOp::FallbackWritePC, 0, 0, 0, op.inst.hex}, fn, js.compilerPC,
++                                0});
++        }
++        else
++        {
++          WriteOp(FallbackOp{{FastOp::FallbackNoPC, 0, 0, 0, op.inst.hex}, fn});
++        }
+       }
+ 
+-      if (op.branchIsIdleLoop)
+-        Write(CheckIdle, {m_system.GetCoreTiming(), js.blockStart});
+-      if (op.canEndBlock)
+-        WriteEndBlock();
++      if (!fused_end)
++      {
++        if (op.branchIsIdleLoop)
++          WriteOp(CheckIdleOp{{FastOp::CheckIdle, 0, 0, 0, 0}, js.blockStart, 0});
++        if (op.canEndBlock)
++          WriteEndBlock();
++      }
+     }
+   }
+   if (code_block.m_broken)
+   {
+-    Write(WriteBrokenBlockNPC, {nextPC});
++    WriteOp(WriteBrokenBlockNPCOp{{FastOp::WriteBrokenBlockNPC, 0, 0, 0, 0}, nextPC, 0});
+     WriteEndBlock();
+   }
+ 
+@@ -384,4 +2749,3 @@ void CachedInterpreter::ClearCache()
+   ResetFreeMemoryRanges();
+   RefreshConfig();
+ }
+-
+diff --git a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.h b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.h
+index 20a76ac..a4a5841 100644
+--- a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.h
++++ b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreter.h
+@@ -12,10 +12,6 @@
+ #include "Core/PowerPC/JitCommon/JitBase.h"
+ #include "Core/PowerPC/PPCAnalyst.h"
+ 
+-namespace CoreTiming
+-{
+-class CoreTimingManager;
+-}
+ namespace CPU
+ {
+ enum class State;
+@@ -50,7 +46,8 @@ public:
+   const CommonAsmRoutinesBase* GetAsmRoutines() { return nullptr; }
+ 
+ private:
+-  void ExecuteOneBlock();
++  template <bool single_step>
++  void ExecuteLoop(const CPU::State* state_ptr);
+ 
+   bool HandleFunctionHooking(u32 address);
+   void WriteEndBlock();
+@@ -62,75 +59,6 @@ private:
+   void FreeRanges();
+   void ResetFreeMemoryRanges();
+ 
+-
+-  struct EndBlockOperands;
+-  struct InterpretOperands;
+-  struct InterpretAndCheckExceptionsOperands;
+-  struct HLEFunctionOperands;
+-  struct WriteBrokenBlockNPCOperands;
+-  struct CheckHaltOperands;
+-  struct CheckIdleOperands;
+-
+-  static s32 EndBlock(PowerPC::PowerPCState& ppc_state, const EndBlockOperands& operands);
+-  template <bool write_pc>
+-  static s32 Interpret(PowerPC::PowerPCState& ppc_state, const InterpretOperands& operands);
+-  template <bool write_pc>
+-  static s32 InterpretAndCheckExceptions(PowerPC::PowerPCState& ppc_state,
+-                                         const InterpretAndCheckExceptionsOperands& operands);
+-  static s32 HLEFunction(PowerPC::PowerPCState& ppc_state, const HLEFunctionOperands& operands);
+-  static s32 WriteBrokenBlockNPC(PowerPC::PowerPCState& ppc_state,
+-                                 const WriteBrokenBlockNPCOperands& operands);
+-  static s32 CheckFPU(PowerPC::PowerPCState& ppc_state, const CheckHaltOperands& operands);
+-  static s32 CheckIdle(PowerPC::PowerPCState& ppc_state, const CheckIdleOperands& operands);
+-
+   FreeRangeSet m_free_ranges;
+   CachedInterpreterBlockCache m_block_cache;
+ };
+-
+-struct CachedInterpreter::EndBlockOperands
+-{
+-  u32 downcount;
+-  u32 num_load_stores;
+-  u32 num_fp_inst;
+-  u32 : 32;
+-};
+-
+-struct CachedInterpreter::InterpretOperands
+-{
+-  Interpreter& interpreter;
+-  void (*func)(Interpreter&, UGeckoInstruction);  // Interpreter::Instruction
+-  u32 current_pc;
+-  UGeckoInstruction inst;
+-};
+-
+-struct CachedInterpreter::InterpretAndCheckExceptionsOperands : InterpretOperands
+-{
+-  PowerPC::PowerPCManager& power_pc;
+-  u32 downcount;
+-};
+-
+-struct CachedInterpreter::HLEFunctionOperands
+-{
+-  Core::System& system;
+-  u32 current_pc;
+-  u32 hook_index;
+-};
+-
+-struct CachedInterpreter::WriteBrokenBlockNPCOperands
+-{
+-  u32 current_pc;
+-  u32 : 32;
+-};
+-
+-struct CachedInterpreter::CheckHaltOperands
+-{
+-  PowerPC::PowerPCManager& power_pc;
+-  u32 current_pc;
+-  u32 downcount;
+-};
+-
+-struct CachedInterpreter::CheckIdleOperands
+-{
+-  CoreTiming::CoreTimingManager& core_timing;
+-  u32 idle_pc;
+-};
+diff --git a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterBlockCache.cpp b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterBlockCache.cpp
+index 1fe263e..5d31606 100644
+--- a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterBlockCache.cpp
++++ b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterBlockCache.cpp
+@@ -1,6 +1,8 @@
+ // Copyright 2024 Dolphin Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
++#include <cstring>
++
+ #include "Core/PowerPC/CachedInterpreter/CachedInterpreterBlockCache.h"
+ 
+ #include "Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h"
+@@ -39,10 +41,12 @@ void CachedInterpreterBlockCache::ClearRangesToFree()
+ void CachedInterpreterBlockCache::WriteLinkBlock(const JitBlock::LinkData& source,
+                                                  const JitBlock* dest)
+ {
++  const u8* target = dest ? dest->normalEntry : nullptr;
++  std::memcpy(source.exitPtrs, &target, sizeof(target));
+ }
+ 
+ void CachedInterpreterBlockCache::WriteDestroyBlock(const JitBlock& block)
+ {
+   CachedInterpreterEmitter emitter(block.normalEntry, block.near_end);
+-  emitter.Write(CachedInterpreterEmitter::PoisonCallback);
++  emitter.WritePoison();
+ }
+diff --git a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.cpp b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.cpp
+index 458052d..e440ea0 100644
+--- a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.cpp
++++ b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.cpp
+@@ -3,42 +3,30 @@
+ 
+ #include "Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h"
+ 
+-#include <algorithm>
+ #include <cstring>
+ 
+ #include "Common/Assert.h"
+ 
+-void CachedInterpreterEmitter::Write(AnyCallback callback, const void* operands, std::size_t size)
++void CachedInterpreterEmitter::WriteBytes(const void* data, std::size_t size)
+ {
+-  DEBUG_ASSERT(reinterpret_cast<std::uintptr_t>(m_code) % alignof(AnyCallback) == 0);
+-  if (m_code + sizeof(callback) + size >= m_code_end)
++  DEBUG_ASSERT(reinterpret_cast<std::uintptr_t>(m_code) % 8 == 0);
++  DEBUG_ASSERT(size % 8 == 0);
++  if (m_code + size > m_code_end)
+   {
+     m_write_failed = true;
+     return;
+   }
+-  std::memcpy(m_code, &callback, sizeof(callback));
+-  m_code += sizeof(callback);
+-  if (size == 0)
+-    return;
+-  std::memcpy(m_code, operands, size);
++  std::memcpy(m_code, data, size);
+   m_code += size;
+ }
+ 
+-s32 CachedInterpreterEmitter::PoisonCallback(PowerPC::PowerPCState& ppc_state, const void* operands)
+-{
+-  ASSERT_MSG(DYNA_REC, false,
+-             "The Cached Interpreter reached a poisoned callback. This should never happen!");
+-  return 0;
+-}
+-
+ void CachedInterpreterEmitter::PoisonCode(u8* region, size_t region_size,
+                                           ptrdiff_t /*writable_region_diff*/, size_t size)
+ {
+-  DEBUG_ASSERT(reinterpret_cast<std::uintptr_t>(region) % alignof(AnyCallback) == 0);
+-  DEBUG_ASSERT(region_size % sizeof(AnyCallback) == 0);
+-  size = (size + sizeof(AnyCallback) - 1) / sizeof(AnyCallback) * sizeof(AnyCallback);
++  DEBUG_ASSERT(reinterpret_cast<std::uintptr_t>(region) % 8 == 0);
++  DEBUG_ASSERT(region_size % 8 == 0);
++  size = (size + 7) & ~static_cast<size_t>(7);
+   if (size > region_size)
+     size = region_size;
+-  std::fill(reinterpret_cast<AnyCallback*>(region), reinterpret_cast<AnyCallback*>(region + size),
+-            AnyCallbackCast(PoisonCallback));
++  std::memset(region, 0, size);
+ }
+diff --git a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h
+index 31356be..e27f8b1 100644
+--- a/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h
++++ b/Source/Core/Core/PowerPC/CachedInterpreter/CachedInterpreterEmitter.h
+@@ -3,60 +3,36 @@
+ 
+ #pragma once
+ 
+-#include <bit>
+ #include <cstddef>
++#include <cstring>
+ #include <type_traits>
+ 
+ #include "Common/CodeBlock.h"
+ #include "Common/CommonTypes.h"
+ 
+-namespace PowerPC
+-{
+-struct PowerPCState;
+-}
+-
+ class CachedInterpreterEmitter
+ {
+ public:
+-  // Every callback in the first size bytes of the region one that should never run
++  // Every op in the first size bytes of the region is set to Poison (0), which should never run.
+   static void PoisonCode(u8* region, size_t region_size, ptrdiff_t writable_region_diff,
+                          size_t size);
+ 
+-protected:
+-  // The return value of most callbacks is the distance in memory to the next callback.
+-  // If a callback returns 0, the block will be exited. The return value is signed to
+-  // support block-linking. 32-bit return values seem to perform better than 64-bit ones.
+-  template <class Operands>
+-  using Callback = s32 (*)(PowerPC::PowerPCState& ppc_state, const Operands& operands);
+-  using AnyCallback = s32 (*)(PowerPC::PowerPCState& ppc_state, const void* operands);
++  CachedInterpreterEmitter() = default;
++  explicit CachedInterpreterEmitter(u8* begin, u8* end) : m_code(begin), m_code_end(end) {}
+ 
+-  template <class Operands>
+-  static consteval Callback<Operands> CallbackCast(Callback<Operands> callback)
+-  {
+-    return callback;
+-  }
+-  template <class Operands>
+-  static AnyCallback AnyCallbackCast(Callback<Operands> callback)
++  template <class Op>
++  void WriteOp(const Op& op)
+   {
+-    return std::bit_cast<AnyCallback>(callback);
++    static_assert(std::is_trivially_copyable_v<Op> && std::is_trivially_destructible_v<Op> &&
++                  sizeof(Op) % 8 == 0);
++    WriteBytes(&op, sizeof(Op));
+   }
+-  static consteval AnyCallback AnyCallbackCast(AnyCallback callback) { return callback; }
+ 
+-public:
+-  CachedInterpreterEmitter() = default;
+-  explicit CachedInterpreterEmitter(u8* begin, u8* end) : m_code(begin), m_code_end(end) {}
+-
+-  template <class Operands>
+-  void Write(Callback<Operands> callback, const Operands& operands)
++  void WritePoison()
+   {
+-    // I would use std::is_trivial_v, but almost every operands struct uses
+-    // references instead of pointers to make the callback functions nicer.
+-    static_assert(
+-        std::is_trivially_copyable_v<Operands> && std::is_trivially_destructible_v<Operands> &&
+-        alignof(Operands) <= alignof(AnyCallback) && sizeof(Operands) % alignof(AnyCallback) == 0);
+-    Write(AnyCallbackCast(callback), &operands, sizeof(Operands));
++    const u64 zero = 0;
++    WriteBytes(&zero, sizeof(zero));
+   }
+-  void Write(AnyCallback callback) { Write(callback, nullptr, 0); }
+ 
+   const u8* GetCodePtr() const { return m_code; }
+   u8* GetWritableCodePtr() { return m_code; }
+@@ -76,12 +52,10 @@ public:
+   ptrdiff_t GetWritableRegionDiff() { return 0; }
+   void SetWritableRegionDiff(ptrdiff_t diff) {}
+ 
+-  static s32 PoisonCallback(PowerPC::PowerPCState& ppc_state, const void* operands);
+-
+ private:
+-  void Write(AnyCallback callback, const void* operands, std::size_t size);
++  void WriteBytes(const void* data, std::size_t size);
+ 
+-  // Pointer to memory where code will be emitted to.
++  // Pointer to memory where bytecode will be emitted to.
+   u8* m_code = nullptr;
+   // Pointer past the end of the memory region we're allowed to emit to.
+   // Writes that would reach this memory are refused and will set the m_write_failed flag instead.
+diff --git a/Source/Core/Core/PowerPC/Interpreter/Interpreter_Paired.cpp b/Source/Core/Core/PowerPC/Interpreter/Interpreter_Paired.cpp
+index 0e0a0ee..f4494c8 100644
+--- a/Source/Core/Core/PowerPC/Interpreter/Interpreter_Paired.cpp
++++ b/Source/Core/Core/PowerPC/Interpreter/Interpreter_Paired.cpp
+@@ -59,11 +59,13 @@ void Interpreter::ps_nabs(Interpreter& interpreter, UGeckoInstruction inst)
+ 
+ void Interpreter::ps_abs(Interpreter& interpreter, UGeckoInstruction inst)
+ {
++  // Clang can synthesize an immediate sign mask with FNEG on a NaN, which depends on FPCR.AH.
++  static const volatile u64 magnitude_mask = ~(UINT64_C(1) << 63);
+   auto& ppc_state = interpreter.m_ppc_state;
+   const auto& b = ppc_state.ps[inst.FB];
++  const u64 mask = magnitude_mask;
+ 
+-  ppc_state.ps[inst.FD].SetBoth(b.PS0AsU64() & ~(UINT64_C(1) << 63),
+-                                b.PS1AsU64() & ~(UINT64_C(1) << 63));
++  ppc_state.ps[inst.FD].SetBoth(b.PS0AsU64() & mask, b.PS1AsU64() & mask);
+ 
+   if (inst.Rc)
+     ppc_state.UpdateCR1();
+diff --git a/Source/Core/Core/PowerPC/JitInterface.cpp b/Source/Core/Core/PowerPC/JitInterface.cpp
+index 9007a67..5103e61 100644
+--- a/Source/Core/Core/PowerPC/JitInterface.cpp
++++ b/Source/Core/Core/PowerPC/JitInterface.cpp
+@@ -44,6 +44,8 @@ void JitInterface::DoState(PointerWrap& p)
+ CPUCoreBase* JitInterface::InitJitCore(PowerPC::CPUCore core)
+ {
+   DestroyJit();
++  if (core == PowerPC::CPUCore::JIT64 || core == PowerPC::CPUCore::JITARM64)
++    core = PowerPC::CPUCore::CachedInterpreter;
+   switch (core)
+   {
+ #ifdef _M_X86_64
+diff --git a/Source/Core/Core/PowerPC/MMU.cpp b/Source/Core/Core/PowerPC/MMU.cpp
+index ef8e608..515253d 100644
+--- a/Source/Core/Core/PowerPC/MMU.cpp
++++ b/Source/Core/Core/PowerPC/MMU.cpp
+@@ -108,6 +108,7 @@ void MMU::DoPageTable(PointerWrap& p, PageTableCopy* table)
+ void MMU::Reset()
+ {
+   ClearPageTable();
++  UpdateFastBatTables();
+ }
+ 
+ void MMU::DoState(PointerWrap& p, bool sr_changed)
+@@ -237,6 +238,21 @@ T MMU::ReadFromHardware(u32 em_address)
+   static_assert(flag == XCheckTLBFlag::NoException || flag == XCheckTLBFlag::Read ||
+                 flag == XCheckTLBFlag::OpcodeNoException);
+ 
++  if constexpr (flag == XCheckTLBFlag::Read && !never_translate)
++  {
++    if (u8* const* table = m_active_fast_read) [[likely]]
++    {
++      const u32 offset = em_address & (BAT_PAGE_SIZE - 1);
++      if (u8* base = table[em_address >> BAT_INDEX_SHIFT];
++          base && offset <= BAT_PAGE_SIZE - sizeof(T)) [[likely]]
++      {
++        T value;
++        std::memcpy(&value, base + offset, sizeof(T));
++        return bswap(value);
++      }
++    }
++  }
++
+   const u32 em_address_start_page = em_address & ~HW_PAGE_MASK;
+   const u32 em_address_end_page = (em_address + sizeof(T) - 1) & ~HW_PAGE_MASK;
+   if (em_address_start_page != em_address_end_page)
+@@ -366,6 +382,21 @@ void MMU::WriteToHardware(u32 em_address, const u32 data, const u32 size)
+ 
+   DEBUG_ASSERT(size <= 4);
+ 
++  if constexpr (flag == XCheckTLBFlag::Write && !never_translate)
++  {
++    if (u8* const* table = m_active_fast_write) [[likely]]
++    {
++      const u32 offset = em_address & (BAT_PAGE_SIZE - 1);
++      if (u8* base = table[em_address >> BAT_INDEX_SHIFT];
++          base && offset <= BAT_PAGE_SIZE - size) [[likely]]
++      {
++        const u32 swapped_data = Common::swap32(std::rotr(data, size * 8));
++        std::memcpy(base + offset, &swapped_data, size);
++        return;
++      }
++    }
++  }
++
+   const u32 em_address_start_page = em_address & ~HW_PAGE_MASK;
+   const u32 em_address_end_page = (em_address + size - 1) & ~HW_PAGE_MASK;
+   if (em_address_start_page != em_address_end_page)
+@@ -627,6 +658,17 @@ template void MMU::Write<u32>(const u32 var, const u32 address);
+ template <>
+ void MMU::Write<u64>(const u64 var, const u32 address)
+ {
++  if (u8* const* table = m_active_fast_write) [[likely]]
++  {
++    const u32 offset = address & (BAT_PAGE_SIZE - 1);
++    if (u8* base = table[address >> BAT_INDEX_SHIFT];
++        base && offset <= BAT_PAGE_SIZE - sizeof(u64)) [[likely]]
++    {
++      const u64 swapped = Common::swap64(var);
++      std::memcpy(base + offset, &swapped, sizeof(u64));
++      return;
++    }
++  }
+   WriteToHardware<XCheckTLBFlag::Write>(address, static_cast<u32>(var >> 32), 4);
+   WriteToHardware<XCheckTLBFlag::Write>(address + sizeof(u32), static_cast<u32>(var), 4);
+ }
+@@ -1892,9 +1934,53 @@ void MMU::DBATUpdated()
+ #endif
+ 
+   // IsOptimizable*Address and dcbz depends on the BAT mapping, so we need a flush here.
++  UpdateFastBatTables();
+   m_system.GetJitInterface().ClearSafe();
+ }
+ 
++void MMU::UpdateFastBatTables()
++{
++  u8* const ram = m_memory.GetRAM();
++  const u32 ram_mask = m_memory.GetRamMask();
++  u8* const exram = m_memory.GetEXRAM();
++  const u32 exram_size_real = m_memory.GetExRamSizeReal();
++  u8* const fake_vmem = m_memory.GetFakeVMEM();
++  const u32 fake_vmem_mask = m_memory.GetFakeVMemMask();
++
++  for (u32 i = 0; i < BAT_PAGE_COUNT; ++i)
++  {
++    const u32 entry = m_dbat_table[i];
++    u8* host = nullptr;
++    if ((entry & BAT_MAPPED_BIT) != 0)
++    {
++      const u32 pa = entry & BAT_RESULT_MASK;
++      if (ram && (pa & 0xF8000000) == 0x00000000)
++      {
++        host = ram + (pa & ram_mask);
++      }
++      else if (exram && (pa >> 28) == 0x1 &&
++               (pa & 0x0FFFFFFF) + BAT_PAGE_SIZE <= exram_size_real)
++      {
++        host = exram + (pa & 0x0FFFFFFF);
++      }
++      else if (fake_vmem && (pa & 0xFE000000) == 0x7E000000)
++      {
++        host = fake_vmem + (pa & fake_vmem_mask);
++      }
++    }
++    m_dbat_fast_read[i] = host;
++    m_dbat_fast_write[i] = ((entry & BAT_WI_BIT) == 0) ? host : nullptr;
++  }
++  UpdateFastBatActive();
++}
++
++void MMU::UpdateFastBatActive()
++{
++  const bool fast = !m_ppc_state.m_enable_dcache && m_ppc_state.msr.DR != 0;
++  m_active_fast_read = fast ? m_dbat_fast_read : nullptr;
++  m_active_fast_write = fast ? m_dbat_fast_write : nullptr;
++}
++
+ void MMU::IBATUpdated()
+ {
+   memset(m_ibat_table, 0, sizeof(m_ibat_table));
+diff --git a/Source/Core/Core/PowerPC/MMU.h b/Source/Core/Core/PowerPC/MMU.h
+index c6ba738..2b3b003 100644
+--- a/Source/Core/Core/PowerPC/MMU.h
++++ b/Source/Core/Core/PowerPC/MMU.h
+@@ -5,12 +5,14 @@
+ 
+ #include <array>
+ #include <cstddef>
++#include <cstring>
+ #include <string>
+ #include <vector>
+ 
+ #include "Common/AddressMap.h"
+ #include "Common/BitField.h"
+ #include "Common/CommonTypes.h"
++#include "Common/Swap.h"
+ #include "Common/TypeUtils.h"
+ 
+ class PointerWrap;
+@@ -147,6 +149,67 @@ public:
+   template <std::unsigned_integral T>
+   void Write(Common::MakeAtLeastU32<T> var, u32 address);
+ 
++  // Software fastmem helpers using pre-resolved host pointers for DBAT-mapped RAM.
++  template <std::unsigned_integral T>
++  inline T FastRead(u32 em_address)
++  {
++    if (u8* const* table = m_active_fast_read) [[likely]]
++    {
++      const u32 offset = em_address & (BAT_PAGE_SIZE - 1);
++      if (u8* base = table[em_address >> BAT_INDEX_SHIFT];
++          base && offset <= BAT_PAGE_SIZE - sizeof(T)) [[likely]]
++      {
++        T value;
++        std::memcpy(&value, base + offset, sizeof(T));
++        if constexpr (sizeof(T) == 2)
++          return Common::swap16(value);
++        else if constexpr (sizeof(T) == 4)
++          return Common::swap32(value);
++        else if constexpr (sizeof(T) == 8)
++          return Common::swap64(value);
++        else
++          return value;
++      }
++    }
++    return Read<T>(em_address);
++  }
++
++  template <std::unsigned_integral T>
++  inline void FastWrite(Common::MakeAtLeastU32<T> var, u32 em_address)
++  {
++    if (u8* const* table = m_active_fast_write) [[likely]]
++    {
++      const u32 offset = em_address & (BAT_PAGE_SIZE - 1);
++      if (u8* base = table[em_address >> BAT_INDEX_SHIFT];
++          base && offset <= BAT_PAGE_SIZE - sizeof(T)) [[likely]]
++      {
++        if constexpr (sizeof(T) == 1)
++        {
++          base[offset] = static_cast<u8>(var);
++        }
++        else if constexpr (sizeof(T) == 2)
++        {
++          const u16 swapped = Common::swap16(static_cast<u16>(var));
++          std::memcpy(base + offset, &swapped, sizeof(u16));
++        }
++        else if constexpr (sizeof(T) == 4)
++        {
++          const u32 swapped = Common::swap32(static_cast<u32>(var));
++          std::memcpy(base + offset, &swapped, sizeof(u32));
++        }
++        else if constexpr (sizeof(T) == 8)
++        {
++          const u64 swapped = Common::swap64(static_cast<u64>(var));
++          std::memcpy(base + offset, &swapped, sizeof(u64));
++        }
++        return;
++      }
++    }
++    Write<T>(var, em_address);
++  }
++
++  void UpdateFastBatActive();
++
+   void Write_U16_Swap(u32 var, u32 address);
+   void Write_U32_Swap(u32 var, u32 address);
+   void Write_U64_Swap(u64 var, u32 address);
+@@ -252,6 +315,7 @@ private:
+ 
+   void UpdateBATs(BatTable& bat_table, u32 base_spr);
+   void UpdateFakeMMUBat(BatTable& bat_table, u32 start_addr);
++  void UpdateFastBatTables();
+ 
+   template <XCheckTLBFlag flag, std::unsigned_integral T, bool never_translate = false>
+   T ReadFromHardware(u32 em_address);
+@@ -301,8 +365,12 @@ private:
+   u32 m_num_removed_mappings = 0;
+   u32 m_removed_mappings_capacity = 0;
+ 
+-  BatTable m_ibat_table;
+-  BatTable m_dbat_table;
++  BatTable m_ibat_table{};
++  BatTable m_dbat_table{};
++  u8* m_dbat_fast_read[BAT_PAGE_COUNT]{};
++  u8* m_dbat_fast_write[BAT_PAGE_COUNT]{};
++  u8* const* m_active_fast_read = nullptr;
++  u8* const* m_active_fast_write = nullptr;
+ };
+ 
+ void ClearDCacheLineFromJit(MMU& mmu, u32 address);
+diff --git a/Source/Core/Core/PowerPC/PowerPC.cpp b/Source/Core/Core/PowerPC/PowerPC.cpp
+index dfd424c..b3877d0 100644
+--- a/Source/Core/Core/PowerPC/PowerPC.cpp
++++ b/Source/Core/Core/PowerPC/PowerPC.cpp
+@@ -31,26 +31,6 @@
+ 
+ namespace PowerPC
+ {
+-double PairedSingle::PS0AsDouble() const
+-{
+-  return std::bit_cast<double>(ps0);
+-}
+-
+-double PairedSingle::PS1AsDouble() const
+-{
+-  return std::bit_cast<double>(ps1);
+-}
+-
+-void PairedSingle::SetPS0(double value)
+-{
+-  ps0 = std::bit_cast<u64>(value);
+-}
+-
+-void PairedSingle::SetPS1(double value)
+-{
+-  ps1 = std::bit_cast<u64>(value);
+-}
+-
+ static void InvalidateCacheThreadSafe(Core::System& system, u64 userdata, s64 cyclesLate)
+ {
+   system.GetPPCState().iCache.Invalidate(system.GetMemory(), system.GetJitInterface(),
+@@ -189,6 +169,7 @@ void PowerPCManager::ResetRegisters()
+ 
+   // MSR should be 0x40, but we don't emulate BS1, so it would never be turned off :}
+   m_ppc_state.msr.Hex = 0;
++  mmu.UpdateFastBatActive();
+   m_ppc_state.spr[SPR_DEC] = 0xFFFFFFFF;
+   system_timers.DecrementerSet();
+ 
+@@ -245,6 +226,7 @@ void PowerPCManager::RefreshConfig()
+     INFO_LOG(POWERPC, "Flushing data cache");
+     m_ppc_state.dCache.FlushAll(m_system.GetMemory());
+   }
++  m_system.GetMMU().UpdateFastBatActive();
+ }
+ 
+ void PowerPCManager::Init(CPUCore cpu_core)
+@@ -625,6 +607,7 @@ void PowerPCManager::MSRUpdated()
+   if (m_ppc_state.msr.DR && m_ppc_state.pagetable_update_pending)
+     m_system.GetMMU().PageTableUpdated();
+ 
++  m_system.GetMMU().UpdateFastBatActive();
+   m_system.GetJitInterface().UpdateMembase();
+ }
+ 
+diff --git a/Source/Core/Core/PowerPC/PowerPC.h b/Source/Core/Core/PowerPC/PowerPC.h
+index 22e1710..8bba9dc 100644
+--- a/Source/Core/Core/PowerPC/PowerPC.h
++++ b/Source/Core/Core/PowerPC/PowerPC.h
+@@ -4,6 +4,7 @@
+ #pragma once
+ 
+ #include <array>
++#include <bit>
+ #include <cstddef>
+ #include <type_traits>
+ #include <vector>
+@@ -77,14 +78,14 @@ struct PairedSingle
+   u32 PS0AsU32() const { return static_cast<u32>(ps0); }
+   u32 PS1AsU32() const { return static_cast<u32>(ps1); }
+ 
+-  double PS0AsDouble() const;
+-  double PS1AsDouble() const;
++  double PS0AsDouble() const { return std::bit_cast<double>(ps0); }
++  double PS1AsDouble() const { return std::bit_cast<double>(ps1); }
+ 
+   void SetPS0(u64 value) { ps0 = value; }
+-  void SetPS0(double value);
++  void SetPS0(double value) { ps0 = std::bit_cast<u64>(value); }
+ 
+   void SetPS1(u64 value) { ps1 = value; }
+-  void SetPS1(double value);
++  void SetPS1(double value) { ps1 = std::bit_cast<u64>(value); }
+ 
+   void SetBoth(u64 lhs, u64 rhs)
+   {
+diff --git a/Source/Core/DiscIO/CompressedBlob.cpp b/Source/Core/DiscIO/CompressedBlob.cpp
+index 61d569e..192065c 100644
+--- a/Source/Core/DiscIO/CompressedBlob.cpp
++++ b/Source/Core/DiscIO/CompressedBlob.cpp
+@@ -251,7 +251,7 @@ bool CompressedBlobReader::ValidateBlockPointers() const
+   size_t invalid_pointers = m_header.num_blocks - valid_pointers;
+ 
+   if (invalid_pointers > 0)
+-    ERROR_LOG(DISCIO, "GCZ file has %" PRIu64 " invalid block pointers", invalid_pointers);
++    ERROR_LOG(DISCIO, "GCZ file has %zu invalid block pointers", invalid_pointers);
+ 
+   return invalid_pointers == 0;
+ }
+diff --git a/Source/Core/DiscIO/VolumeWii.cpp b/Source/Core/DiscIO/VolumeWii.cpp
+index 2509ad5..04162cf 100644
+--- a/Source/Core/DiscIO/VolumeWii.cpp
++++ b/Source/Core/DiscIO/VolumeWii.cpp
+@@ -46,6 +46,7 @@ VolumeWii::VolumeWii(BlobReader* reader)
+   u32 count = 0;
+   u32 capacity = 0;
+ 
++  const u64 disc_size = m_reader->GetDataSize();
+   for (u32 partition_group = 0; partition_group < 4; ++partition_group)
+   {
+     u32 number_of_partitions;
+@@ -57,6 +58,10 @@ VolumeWii::VolumeWii(BlobReader* reader)
+                                &partition_table_offset))
+       continue;
+ 
++    if (number_of_partitions > 128 || partition_table_offset > disc_size ||
++        number_of_partitions * 8 > disc_size - partition_table_offset)
++      continue;
++
+     for (u32 i = 0; i < number_of_partitions; i++)
+     {
+       u64 partition_offset;
+@@ -64,6 +69,10 @@ VolumeWii::VolumeWii(BlobReader* reader)
+                                  &partition_offset))
+         continue;
+ 
++      if (partition_offset < 0x40020 || partition_offset > disc_size ||
++          disc_size - partition_offset < 0x2c0)
++        continue;
++
+       u32 partition_type;
+       if (!m_reader->ReadSwapped<u32>(partition_table_offset + (i * 8) + 4, &partition_type))
+         continue;
+diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
+index 7e17a96..a8bfdd4 100644
+--- a/Source/Core/DolphinLibretro/Boot.cpp
++++ b/Source/Core/DolphinLibretro/Boot.cpp
+@@ -499,14 +499,14 @@ bool retro_load_game(const struct retro_game_info* game)
+ #endif
+ 
+   UICommon::SetUserDirectory(user_dir);
+-  /* Shader caches live in the system directory whatever the save directory is: they belong to
+-   * the core and the host's GPU, not to a game's saves. */
++  /* Shader and UID caches live in the system directory whatever the save directory is:
++   * they belong to the core and the host's GPU, not to a game's saves. */
+   if (system_dir && *system_dir)
+   {
+-    const std::string shader_dir = std::string(system_dir) + DIR_SEP "dolphin-emu" DIR_SEP
+-                                   "User" DIR_SEP "Cache" DIR_SEP "Shaders" DIR_SEP;
+-    File::CreateFullPath(shader_dir);
+-    File::SetUserPath(D_SHADERCACHE_IDX, shader_dir);
++    const std::string cache_dir =
++        std::string(system_dir) + DIR_SEP "dolphin-emu" DIR_SEP "User" DIR_SEP "Cache" DIR_SEP;
++    File::CreateFullPath(cache_dir);
++    File::SetUserPath(D_CACHE_IDX, cache_dir);
+   }
+   UICommon::CreateDirectories();
+   UICommon::Init();
+@@ -713,8 +713,13 @@ bool retro_load_game(const struct retro_game_info* game)
+   Config::SetBase(Config::GFX_WAIT_FOR_SHADERS_BEFORE_STARTING,
+     Libretro::GetOption<bool>(gfx_settings::WAIT_FOR_SHADERS, /*def=*/false));
+ 
++#if defined(__APPLE__) && defined(IPHONEOS)
++  Config::SetBase(Config::GFX_SHADER_CACHE,
++    Libretro::GetOption<bool>(gfx_settings::SHADER_CACHE, /*def=*/true) && !Common::is_uwp());
++#else
+   Config::SetBase(Config::GFX_SHADER_CACHE,
+     Libretro::GetOption<bool>(gfx_settings::SHADER_CACHE, /*def=*/false) && !Common::is_uwp());
++#endif
+ 
+   Config::SetBase(Config::GFX_MODS_ENABLE,
+     Libretro::GetOption<bool>(gfx_settings::MODS_ENABLE, /*def=*/false));
+@@ -824,34 +829,12 @@ bool retro_load_game(const struct retro_game_info* game)
+ 
+   SConfig::GetInstance().bBootToPause = true;
+ 
+-#ifdef IPHONEOS
+-  bool can_jit = false;
+-  {
+-    struct retro_exec_mem_alloc probe = {};
+-    probe.version = 1;
+-    probe.size = 0;
+-    if (Libretro::environ_cb(RETRO_ENVIRONMENT_EXEC_MEM_ALLOC, &probe))
+-    {
+-      if (probe.mode != RETRO_EXEC_MEM_MODE_UNAVAILABLE)
+-        can_jit = true;
+-    }
+-    else if (!Libretro::environ_cb(RETRO_ENVIRONMENT_GET_JIT_CAPABLE, &can_jit))
+-      can_jit = false;
+-  }
+-  if (!can_jit)
+-  {
+-    auto current = Config::Get(Config::MAIN_CPU_CORE);
+-    if (current == PowerPC::CPUCore::JIT64 ||
+-        current == PowerPC::CPUCore::JITARM64)
+-    {
+-      Config::SetBase(Config::MAIN_CPU_CORE, PowerPC::CPUCore::CachedInterpreter);
+-    }
+-
+-    Config::SetBase(Config::GFX_VERTEX_LOADER_TYPE, VertexLoaderType::Software);
+-
+-    Core::DisplayMessage("CPU: Just in time compiler disabled as unavailable on your system");
+-  }
+-#endif
++  Config::SetBase(Config::MAIN_CPU_CORE, PowerPC::CPUCore::CachedInterpreter);
++  Config::SetBase(Config::MAIN_FASTMEM, false);
++  Config::SetBase(Config::MAIN_DSP_JIT, false);
++  Config::SetBase(Config::MAIN_DSP_HLE, true);
++  Config::SetBase(Config::MAIN_SKIP_IPL, true);
++  Config::SetBase(Config::GFX_VERTEX_LOADER_TYPE, VertexLoaderType::Software);
+   NOTICE_LOG(BOOT, "CPU Core: %s",
+              Libretro::Options::CPUCoreToString(Config::Get(Config::MAIN_CPU_CORE)));
+   NOTICE_LOG(BOOT, "Fastmem enabled = %s", (Config::Get(Config::MAIN_FASTMEM)) ? "Yes" : "No");
+diff --git a/Source/Core/DolphinLibretro/Common/Options.cpp b/Source/Core/DolphinLibretro/Common/Options.cpp
+index cb3f690..c8de500 100644
+--- a/Source/Core/DolphinLibretro/Common/Options.cpp
++++ b/Source/Core/DolphinLibretro/Common/Options.cpp
+@@ -1,3 +1,7 @@
++#ifdef __APPLE__
++#include <TargetConditionals.h>
++#endif
++
+ 
+ #include <compat/strl.h>
+ #include <libretro.h>
+@@ -46,20 +50,8 @@ static const struct retro_core_option_v2_category option_cats[] = {
+      "standlone."},
+     {NULL, NULL, NULL}};
+ 
+-#if defined(_M_X86_64)
+-  #define CPU_CORE_DEFAULT "1" // PowerPC::CPUCore::JIT64
+-  #define CPU_CORE_JIT_ENTRY { "1", "JIT64 (Recommended)" },
+-#elif defined(_M_ARM_32)
+-  #define CPU_CORE_DEFAULT "5"  // PowerPC::CPUCore::CachedInterpreter
+-  #define CPU_CORE_JIT_ENTRY
+-//  #define CPU_CORE_JIT_ENTRY { "3", "JITARM (Recommended)" }, // PowerPC::CPUCore::JITARM
+-#elif defined(_M_ARM_64)
+-  #define CPU_CORE_DEFAULT "4" // PowerPC::CPUCore::JITARM64
+-  #define CPU_CORE_JIT_ENTRY { "4", "JITARM64 (Recommended)" },
+-#else
+-  #define CPU_CORE_DEFAULT "5" // PowerPC::CPUCore::CachedInterpreter
+-  #define CPU_CORE_JIT_ENTRY
+-#endif
++#define CPU_CORE_DEFAULT "5" // PowerPC::CPUCore::CachedInterpreter
++#define CPU_CORE_JIT_ENTRY
+ 
+ #define STR_HELPER(x) #x
+ #define STR(x) STR_HELPER(x)
+@@ -592,7 +584,11 @@ static struct retro_core_option_v2_definition option_defs[] = {
+      nullptr,
+      CATEGORY_GFX_SETTINGS,
+      {{"disabled", nullptr}, {"enabled", nullptr}, {nullptr, nullptr}},
++#if defined(__APPLE__) && TARGET_OS_IOS
++     "enabled"},
++#else
+      "disabled"},
++#endif
+     {Libretro::Options::gfx_settings::ANTI_ALIASING,
+      "Graphics > Settings > Anti-Aliasing",
+      "Anti-Aliasing",
+@@ -917,7 +913,11 @@ static struct retro_core_option_v2_definition option_defs[] = {
+       {"real", "Real WiiMote"},
+       {"gamecube", "GameCube Controller"},
+       {nullptr, nullptr}},
++#if defined(__APPLE__) && TARGET_OS_IOS
++     "nunchuk"},
++#else
+      "frontend"},
++#endif
+     {Libretro::Options::wiimote::HOTKEY_SIDEWAYS_TOGGLE,
+      "WiiMote Sideways > Toggle Button",
+      "Sideways Toggle Button",
+@@ -972,7 +972,11 @@ static struct retro_core_option_v2_definition option_defs[] = {
+       {"1", "Right Stick controls pointer (absolute)"},
+       {"2", "Mouse controls pointer"},
+       {nullptr, nullptr}},
++#if defined(__APPLE__) && TARGET_OS_IOS
++     "0"},
++#else
+      "1"},
++#endif
+     {Libretro::Options::wiimote::IR_OFFSET,
+      "Wiimote IR > Wiimote IR Vertical Offset",
+      "Wiimote IR Vertical Offset",
+diff --git a/Source/Core/VideoCommon/GraphicsModSystem/Runtime/Actions/SkipAction.h b/Source/Core/VideoCommon/GraphicsModSystem/Runtime/Actions/SkipAction.h
+index df39780..b551a5f 100644
+--- a/Source/Core/VideoCommon/GraphicsModSystem/Runtime/Actions/SkipAction.h
++++ b/Source/Core/VideoCommon/GraphicsModSystem/Runtime/Actions/SkipAction.h
+@@ -3,6 +3,8 @@
+ 
+ #pragma once
+ 
++#include <string_view>
++
+ #include "VideoCommon/GraphicsModSystem/Runtime/GraphicsModAction.h"
+ 
+ class SkipAction final : public GraphicsModAction
