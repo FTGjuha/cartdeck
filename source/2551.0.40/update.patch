@@ -1,0 +1,342 @@
+--- a/pkg/apple/threeds-skin-src/dc-buttons.swift.inc
++++ b/pkg/apple/threeds-skin-src/dc-buttons.swift.inc
+@@ -58,6 +58,16 @@
+     pbrDrawImage(ctx,im,64,48)
+     pbrLabel("START",cx:32,cy:20.5,size:7.8,weight:.bold,color:dcInk)
+ }
+-for (name, sp) in sprites where name.hasPrefix("cd-dc-") {
++sprite("cd-wf-dc-start.png",64,48) { ctx,_ in
++    let p = CGMutablePath()
++    p.move(to: CGPoint(x: 32.0, y: 8.75))
++    p.addArc(tangent1End: CGPoint(x: 62.0, y: 8.75), tangent2End: CGPoint(x: 32.0, y: 47.52), radius: 5.15)
++    p.addArc(tangent1End: CGPoint(x: 32.0, y: 47.52), tangent2End: CGPoint(x: 2.0, y: 8.75), radius: 5.15)
++    p.addArc(tangent1End: CGPoint(x: 2.0, y: 8.75), tangent2End: CGPoint(x: 62.0, y: 8.75), radius: 5.15)
++    p.closeSubpath()
++    wfGlowStroke(ctx, p, color: wfLine, width: 1.3, fillAlpha: 0.14)
++    pbrLabel("START", cx: 32.0, cy: 20.5, size: 7.8, weight: .semibold, color: wfInk)
++}
++for (name, sp) in sprites where name.hasPrefix("cd-dc-") || name == "cd-wf-dc-start.png" {
+     render(name,sp.w,sp.h){ctx in sp.draw(ctx,false)}
+ }
+--- a/pkg/apple/threeds-touch/dreamcast-full-cover-touch.cfg
++++ b/pkg/apple/threeds-touch/dreamcast-full-cover-touch.cfg
+@@ -16,7 +16,7 @@
+ overlay0_desc2 = "r2,0.82265,0.54706,radial,0.09165,0.02475"
+ overlay0_desc2_overlay = "cd-wf-r.png"
+ overlay0_desc3 = "start,0.75391,0.87348,radial,0.05237,0.02700"
+-overlay0_desc3_overlay = "cd-wf-start.png"
++overlay0_desc3_overlay = "cd-wf-dc-start.png"
+ overlay0_desc4 = "nul,0.21663,0.67278,radial,0.09165,0.06299"
+ overlay0_desc4_overlay = "cd-wf-circle-well.png"
+ overlay0_desc4_alpha_mod = 1.0
+@@ -71,7 +71,7 @@
+ overlay1_desc2 = "r2,0.89173,0.43921,radial,0.06112,0.03494"
+ overlay1_desc2_overlay = "cd-wf-r.png"
+ overlay1_desc3 = "start,0.92229,0.86769,radial,0.03274,0.03494"
+-overlay1_desc3_overlay = "cd-wf-start.png"
++overlay1_desc3_overlay = "cd-wf-dc-start.png"
+ overlay1_desc4 = "nul,0.10827,0.60259,radial,0.05894,0.08575"
+ overlay1_desc4_overlay = "cd-wf-circle-well.png"
+ overlay1_desc4_alpha_mod = 1.0
+--- a/pkg/apple/threeds-touch/dreamcast-full-duo-flex-touch.cfg
++++ b/pkg/apple/threeds-touch/dreamcast-full-duo-flex-touch.cfg
+@@ -16,7 +16,7 @@
+ overlay0_desc2 = "r2,0.83648,0.56625,radial,0.08830,0.02440"
+ overlay0_desc2_overlay = "cd-wf-r.png"
+ overlay0_desc3 = "start,0.77026,0.88190,radial,0.05046,0.02662"
+-overlay0_desc3_overlay = "cd-wf-start.png"
++overlay0_desc3_overlay = "cd-wf-dc-start.png"
+ overlay0_desc4 = "nul,0.20136,0.68782,radial,0.08830,0.06211"
+ overlay0_desc4_overlay = "cd-wf-circle-well.png"
+ overlay0_desc4_alpha_mod = 1.0
+@@ -71,7 +71,7 @@
+ overlay1_desc2 = "r2,0.91400,0.60214,radial,0.05537,0.03093"
+ overlay1_desc2_overlay = "cd-wf-r.png"
+ overlay1_desc3 = "start,0.81987,0.87329,radial,0.03164,0.03374"
+-overlay1_desc3_overlay = "cd-wf-start.png"
++overlay1_desc3_overlay = "cd-wf-dc-start.png"
+ overlay1_desc4 = "nul,0.16234,0.70657,radial,0.05537,0.07872"
+ overlay1_desc4_overlay = "cd-wf-circle-well.png"
+ overlay1_desc4_alpha_mod = 1.0
+--- a/pkg/apple/threeds-touch/dreamcast-full-duo-touch.cfg
++++ b/pkg/apple/threeds-touch/dreamcast-full-duo-touch.cfg
+@@ -16,7 +16,7 @@
+ overlay0_desc2 = "r2,0.83648,0.56625,radial,0.08830,0.02440"
+ overlay0_desc2_overlay = "cd-wf-r.png"
+ overlay0_desc3 = "start,0.77026,0.88190,radial,0.05046,0.02662"
+-overlay0_desc3_overlay = "cd-wf-start.png"
++overlay0_desc3_overlay = "cd-wf-dc-start.png"
+ overlay0_desc4 = "nul,0.20136,0.68782,radial,0.08830,0.06211"
+ overlay0_desc4_overlay = "cd-wf-circle-well.png"
+ overlay0_desc4_alpha_mod = 1.0
+@@ -71,7 +71,7 @@
+ overlay1_desc2 = "r2,0.89944,0.34394,radial,0.06292,0.03514"
+ overlay1_desc2_overlay = "cd-wf-r.png"
+ overlay1_desc3 = "start,0.93090,0.84446,radial,0.03371,0.03514"
+-overlay1_desc3_overlay = "cd-wf-start.png"
++overlay1_desc3_overlay = "cd-wf-dc-start.png"
+ overlay1_desc4 = "nul,0.10056,0.53478,radial,0.06067,0.08626"
+ overlay1_desc4_overlay = "cd-wf-circle-well.png"
+ overlay1_desc4_alpha_mod = 1.0
+--- a/pkg/apple/threeds-touch/dreamcast-full-se-touch.cfg
++++ b/pkg/apple/threeds-touch/dreamcast-full-se-touch.cfg
+@@ -16,7 +16,7 @@
+ overlay0_desc2 = "r2,0.81408,0.52954,radial,0.11882,0.02625"
+ overlay0_desc2_overlay = "cd-wf-r.png"
+ overlay0_desc3 = "start,0.72496,0.87573,radial,0.06790,0.02863"
+-overlay0_desc3_overlay = "cd-wf-start.png"
++overlay0_desc3_overlay = "cd-wf-dc-start.png"
+ overlay0_desc4 = "nul,0.23685,0.66287,radial,0.11882,0.06680"
+ overlay0_desc4_overlay = "cd-wf-circle-well.png"
+ overlay0_desc4_alpha_mod = 1.0
+@@ -71,7 +71,7 @@
+ overlay1_desc2 = "r2,0.88897,0.12663,radial,0.07052,0.04928"
+ overlay1_desc2_overlay = "cd-wf-r.png"
+ overlay1_desc3 = "start,0.92423,0.79629,radial,0.03778,0.04928"
+-overlay1_desc3_overlay = "cd-wf-start.png"
++overlay1_desc3_overlay = "cd-wf-dc-start.png"
+ overlay1_desc4 = "nul,0.11103,0.38197,radial,0.06801,0.12096"
+ overlay1_desc4_overlay = "cd-wf-circle-well.png"
+ overlay1_desc4_alpha_mod = 1.0
+--- a/pkg/apple/threeds-touch/dreamcast-full-touch.cfg
++++ b/pkg/apple/threeds-touch/dreamcast-full-touch.cfg
+@@ -15,7 +15,7 @@
+ overlay0_desc2 = "r2,0.815920,0.535469,radial,0.139303,0.025172"
+ overlay0_desc2_overlay = "cd-wf-r.png"
+ overlay0_desc3 = "start,0.711443,0.874142,radial,0.079602,0.027460"
+-overlay0_desc3_overlay = "cd-wf-start.png"
++overlay0_desc3_overlay = "cd-wf-dc-start.png"
+ overlay0_desc4 = "nul,0.243781,0.665904,radial,0.139303,0.064073"
+ overlay0_desc4_overlay = "cd-wf-circle-well.png"
+ overlay0_desc4_alpha_mod = 1.0
+@@ -68,7 +68,7 @@
+ overlay1_desc2 = "r2,0.878719,0.114428,radial,0.064073,0.054726"
+ overlay1_desc2_overlay = "cd-wf-r.png"
+ overlay1_desc3 = "start,0.910755,0.805970,radial,0.034325,0.054726"
+-overlay1_desc3_overlay = "cd-wf-start.png"
++overlay1_desc3_overlay = "cd-wf-dc-start.png"
+ overlay1_desc4 = "nul,0.121281,0.378109,radial,0.061785,0.134328"
+ overlay1_desc4_overlay = "cd-wf-circle-well.png"
+ overlay1_desc4_alpha_mod = 1.0
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -4595,6 +4595,80 @@
+          rdk_fill(c, rdk_rr(CGRectMake(18.0, subRowY - 1.2, 12.0, 2.4), 1.2), gCol);
+          rdk_fill(c, rdk_rr(CGRectMake(34.0, subRowY - 1.2, 12.0, 2.4), 1.2), gCol);
+       }
++      else if ([sys isEqualToString:@"Dreamcast"])
++      {
++         /* Dreamcast: glowing signature orange inverted-triangle LED + label on top, 4-color ABXY micro-dots below */
++         UIColor *dcOrange = ra_threeds_rgb(0xF26522);
++         CGMutablePathRef tri = CGPathCreateMutable();
++         CGPathMoveToPoint(tri, NULL, 17.4, topRowY - 2.6);
++         CGPathAddLineToPoint(tri, NULL, 24.4, topRowY - 2.6);
++         CGPathAddLineToPoint(tri, NULL, 20.9, topRowY + 3.0);
++         CGPathCloseSubpath(tri);
++         CGContextSaveGState(c);
++         CGContextSetShadowWithColor(c, CGSizeZero, 3.8, [dcOrange colorWithAlphaComponent:0.65].CGColor);
++         rdk_fill(c, tri, dcOrange);
++         CGContextRestoreGState(c);
++         CGPathRelease(tri);
++         CGSize ts = [sys sizeWithAttributes:attrs];
++         [sys drawAtPoint:CGPointMake(28.5, topRowY - ts.height * 0.5) withAttributes:attrs];
++         uint32_t dcDots[] = {0x2FA454, 0xE4B828, 0x2E74D8, 0xD83C38};
++         for (int i = 0; i < 4; i++)
++         {
++            CGRect dr = CGRectMake(18.0 + i * 7.2, subRowY - 2.1, 4.2, 4.2);
++            rdk_fill(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(dr, NULL)), ra_threeds_rgb(dcDots[i]));
++         }
++      }
++      else if ([sys isEqualToString:@"GG"])
++      {
++         /* Game Gear: crimson power LED + label on top, 3 slanted RGB stripes below */
++         UIColor *ggRed = ra_threeds_rgb(0xE8454A);
++         CGRect lr = CGRectMake(18.0, topRowY - 2.4, 4.8, 4.8);
++         CGContextSaveGState(c);
++         CGContextSetShadowWithColor(c, CGSizeZero, 3.5, [ggRed colorWithAlphaComponent:0.60].CGColor);
++         rdk_fill(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(lr, NULL)), ggRed);
++         CGContextRestoreGState(c);
++         CGSize ts = [sys sizeWithAttributes:attrs];
++         [sys drawAtPoint:CGPointMake(28.0, topRowY - ts.height * 0.5) withAttributes:attrs];
++         uint32_t ggCols[] = {0xE04646, 0x2FA454, 0x2E74D8};
++         for (int i = 0; i < 3; i++)
++         {
++            CGContextSaveGState(c);
++            CGContextTranslateCTM(c, 22.0 + i * 10.2, subRowY);
++            CGContextConcatCTM(c, CGAffineTransformMake(1.0, 0.0, -0.36, 1.0, 0.0, 0.0));
++            rdk_fill(c, rdk_rr(CGRectMake(-4.0, -1.6, 8.0, 3.2), 1.6), ra_threeds_rgb(ggCols[i]));
++            CGContextRestoreGState(c);
++         }
++      }
++      else if ([sys isEqualToString:@"PS1"])
++      {
++         /* PS1: crisp label on top, 4-color controller-palette micro-dots below */
++         CGSize ts = [sys sizeWithAttributes:attrs];
++         [sys drawAtPoint:CGPointMake(18.0, topRowY - ts.height * 0.5) withAttributes:attrs];
++         uint32_t psDots[] = {0x38B6A8, 0xE85B6C, 0x6E82F5, 0xD868B8};
++         for (int i = 0; i < 4; i++)
++         {
++            CGRect dr = CGRectMake(18.0 + i * 7.2, subRowY - 2.1, 4.2, 4.2);
++            rdk_fill(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(dr, NULL)), ra_threeds_rgb(psDots[i]));
++         }
++      }
++      else if ([sys isEqualToString:@"PSP"])
++      {
++         /* PSP: satin-silver status dot + label on top, metallic UMD trim accent bar below */
++         UIColor *pspDot = darkUI ? ra_threeds_rgb(0xE2E8F2) : ra_threeds_rgb(0x8892A4);
++         CGRect lr = CGRectMake(18.0, topRowY - 2.3, 4.6, 4.6);
++         CGContextSaveGState(c);
++         if (darkUI) CGContextSetShadowWithColor(c, CGSizeZero, 3.6, [pspDot colorWithAlphaComponent:0.65].CGColor);
++         rdk_fill(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(lr, NULL)), pspDot);
++         CGContextRestoreGState(c);
++         CGSize ts = [sys sizeWithAttributes:attrs];
++         [sys drawAtPoint:CGPointMake(28.0, topRowY - ts.height * 0.5) withAttributes:attrs];
++         CGRect umdBar = CGRectMake(18.0, subRowY - 1.3, 26.0, 2.6);
++         CGFloat uLocs[] = {0.0, 0.5, 1.0};
++         NSArray *uCols = darkUI
++            ? @[ra_threeds_rgb(0x7A8396), ra_threeds_rgb(0xEEF2FA), ra_threeds_rgb(0x7A8396)]
++            : @[ra_threeds_rgb(0x8F98A8), ra_threeds_rgb(0xD8DFEC), ra_threeds_rgb(0x8F98A8)];
++         rdk_grad(c, rdk_rr(umdBar, 1.3), uCols, uLocs, CGPointMake(umdBar.origin.x, 0), CGPointMake(CGRectGetMaxX(umdBar), 0));
++      }
+       else
+       {
+          /* Other consoles: per-console signature micro-dot + system name + subtle 3-dot machined detail */
+@@ -4656,15 +4730,49 @@
+    else switch (self.family)
+    {
+       case RDK_GB:
+-         rdk_shell_lit(c, b, 0xC9C7C3, 8, 17, YES, 0.22, self.auraPrimary, self.auraSecondary);
+-         rdk_notch_on(c, [self mouthRect], NO);
++      {
++         BOOL isGG  = [self.system isEqualToString:@"GG"];
++         BOOL isGBC = [self.system isEqualToString:@"GBC"];
++         uint32_t gbShell = isGG ? 0x26282E : isGBC ? 0x3E3866 : 0xC9C7C3;
++         darkShell = (isGG || isGBC);
++         rdk_shell_lit(c, b, gbShell, 8, 17, YES, darkShell ? 0.16 : 0.22, self.auraPrimary, self.auraSecondary);
++         rdk_notch_on(c, [self mouthRect], darkShell);
+          if (!seated)
+          {
+-            rdk_text(@"◀ OFF · ON ▶", ra_threeds_pixel_font(7, NO), ra_threeds_rgb(0x5A5960), CGPointMake(48, 22), 0.8);
+-            rdk_text(@"CART·DECK", ra_threeds_pixel_font(7, YES), ra_threeds_rgb(0x2E3A86), CGPointMake(w / 2 + 34, 25), 2);
+-            rdk_text(@"POWER", tiny, ra_threeds_rgb(0x5A5960), CGPointMake(w - 34.5, 34), 1);
++            uint32_t lblHex = isGG ? 0x9BA2B2 : isGBC ? 0xC4BFE0 : 0x5A5960;
++            rdk_text(@"◀ OFF · ON ▶", ra_threeds_pixel_font(7, NO), ra_threeds_rgb(lblHex), CGPointMake(48, 22), 0.8);
++            if (isGG)
++            {
++               /* Game Gear signature 3-color slanted RGB stripes (zero trademark text) */
++               uint32_t ggCols[] = {0xE04646, 0x2FA454, 0x2E74D8};
++               CGFloat cx0 = w * 0.5 - 18.0;
++               for (int i = 0; i < 3; i++)
++               {
++                  CGContextSaveGState(c);
++                  CGContextTranslateCTM(c, cx0 + i * 18.0, 27.0);
++                  CGContextConcatCTM(c, CGAffineTransformMake(1.0, 0.0, -0.38, 1.0, 0.0, 0.0));
++                  rdk_fill(c, rdk_rr(CGRectMake(-6.5, -2.6, 13.0, 5.2), 2.6), ra_threeds_rgb(ggCols[i]));
++                  rdk_stroke(c, rdk_rr(CGRectMake(-6.5, -2.6, 13.0, 5.2), 2.6), rdk(0xFFFFFF, 0.22), 0.55);
++                  CGContextRestoreGState(c);
++               }
++            }
++            else if (isGBC)
++            {
++               /* Game Boy Color deep indigo-purple deck with subtle COLOR + 5-dot spectrum accent */
++               rdk_text(@"COLOR", ra_threeds_pixel_font(7, YES), ra_threeds_rgb(0xE8E4F8), CGPointMake(w * 0.5 + 10.0, 24.5), 2.2);
++               uint32_t spec[] = {0xE04646, 0xF29A38, 0xE8C538, 0x3BAE64, 0x3E7BE6};
++               for (int i = 0; i < 5; i++)
++                  rdk_fill(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(
++                     CGRectMake(w * 0.5 - 4.0 + i * 6.8, 32.0, 3.4, 3.4), NULL)), ra_threeds_rgb(spec[i]));
++            }
++            else
++            {
++               rdk_text(@"CART·DECK", ra_threeds_pixel_font(7, YES), ra_threeds_rgb(0x2E3A86), CGPointMake(w / 2 + 34, 25), 2);
++            }
++            rdk_text(@"POWER", tiny, ra_threeds_rgb(lblHex), CGPointMake(w - 34.5, 34), 1);
+          }
+          break;
++      }
+       case RDK_GBA:
+          rdk_shell_lit(c, b, 0xBFC8D8, 18, 17, YES, 0.26, self.auraPrimary, self.auraSecondary);   /* Glacier: frosted clear blue-grey */
+          if (!seated)
+@@ -4745,8 +4853,73 @@
+             rdk_fill(c, rdk_rr(CGRectInset(m, -1, -1), m.size.height / 2 + 1), ra_threeds_rgb(0x5AB8F0));
+             CGContextRestoreGState(c);
+          }
++         else if ([sys isEqualToString:@"Dreamcast"] && !seated)
++         {
++            /* Dreamcast Option A: subtle circular GD-ROM lid arc, twin side contours & cooling vents, POWER/OPEN micro-emboss,
++             * and central inverted-triangle recessed bezel with signature warm orange LED (#F26522). */
++            CGContextSaveGState(c);
++            CGContextAddPath(c, rdk_shape(b, rdk_toy ? 18 : 10, rdk_toy ? 26 : 17));
++            CGContextClip(c);
++            CGRect lidArc = CGRectMake(w * 0.5 - 112.0, -43.0, 224.0, 75.0);
++            CGPathRef arcP = (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(lidArc, NULL));
++            rdk_stroke(c, (CGPathRef)CFAutorelease(CGPathCreateWithEllipseInRect(CGRectOffset(lidArc, 0, 0.9), NULL)), rdk(0xFFFFFF, 0.68), 1.0);
++            rdk_stroke(c, arcP, rdk(0x1E1C18, 0.12), 1.0);
++            for (int side = 0; side < 2; side++)
++            {
++               BOOL leftSide = (side == 0);
++               CGMutablePathRef seam = CGPathCreateMutable();
++               CGFloat sx0 = leftSide ? 21.0 : w - 21.0;
++               CGFloat sx1 = leftSide ? 66.0 : w - 66.0;
++               CGFloat sy0 = 8.0, sy1 = 37.0, sr = 12.0;
++               CGPathMoveToPoint(seam, NULL, sx1, sy0);
++               CGPathAddArcToPoint(seam, NULL, sx1, sy1, sx0, sy1, sr);
++               CGPathAddLineToPoint(seam, NULL, sx0, sy1);
++               CGContextSaveGState(c);
++               CGContextTranslateCTM(c, 0, 0.9);
++               rdk_stroke(c, seam, rdk(0xFFFFFF, 0.60), 0.95);
++               CGContextRestoreGState(c);
++               rdk_stroke(c, seam, rdk(0x1E1C18, 0.10), 0.95);
++               CGPathRelease(seam);
++            }
++            for (int side = 0; side < 2; side++)
++            {
++               CGFloat vx0 = (side == 0) ? 23.0 : (w - 23.0 - 11.4);
++               for (int i = 0; i < 3; i++)
++               {
++                  CGRect vr = CGRectMake(vx0 + i * 4.8, 13.0, 1.8, 8.8);
++                  rdk_fill(c, rdk_rr(CGRectOffset(vr, 0.6, 0), 0.9), rdk(0xFFFFFF, 0.58));
++                  rdk_fill(c, rdk_rr(vr, 0.9), rdk(0x191816, 0.20));
++               }
++            }
++            rdk_text(@"POWER", ra_threeds_pixel_font(5.8, YES), rdk(0x44403A, 0.52), CGPointMake(36.0, 29.5), 0.9);
++            rdk_text(@"OPEN",  ra_threeds_pixel_font(5.8, YES), rdk(0x44403A, 0.52), CGPointMake(w - 36.0, 29.5), 0.9);
++            CGContextRestoreGState(c);
++            CGFloat lx = w * 0.5, ly = 29.2;
++            CGMutablePathRef outerTri = CGPathCreateMutable();
++            CGPathMoveToPoint(outerTri, NULL, lx - 6.6, ly - 4.4);
++            CGPathAddLineToPoint(outerTri, NULL, lx + 6.6, ly - 4.4);
++            CGPathAddLineToPoint(outerTri, NULL, lx, ly + 5.6);
++            CGPathCloseSubpath(outerTri);
++            CGContextSaveGState(c);
++            CGContextSetLineJoin(c, kCGLineJoinRound);
++            rdk_fill(c, outerTri, rdk(0x000000, 0.24));
++            rdk_stroke(c, outerTri, rdk(0xFFFFFF, 0.66), 0.85);
++            CGContextRestoreGState(c);
++            CGPathRelease(outerTri);
++
++            CGMutablePathRef innerTri = CGPathCreateMutable();
++            CGPathMoveToPoint(innerTri, NULL, lx - 4.2, ly - 3.0);
++            CGPathAddLineToPoint(innerTri, NULL, lx + 4.2, ly - 3.0);
++            CGPathAddLineToPoint(innerTri, NULL, lx, ly + 3.6);
++            CGPathCloseSubpath(innerTri);
++            CGContextSaveGState(c);
++            CGContextSetShadowWithColor(c, CGSizeZero, 4.5, rdk(0xF26522, 0.92).CGColor);
++            rdk_fill(c, innerTri, ra_threeds_rgb(0xF26522));
++            CGContextRestoreGState(c);
++            CGPathRelease(innerTri);
++         }
+          rdk_mouth_on(c, m, 3.5, 0.22, darkShell);
+-         if (!seated && ![sys isEqualToString:@"Wii"])
++         if (!seated && ![sys isEqualToString:@"Wii"] && ![sys isEqualToString:@"Dreamcast"])
+             rdk_text(@"BUSY", tiny, ra_threeds_rgb(darkShell ? 0x8E8F97 : 0x8A8984), CGPointMake(w / 2 + 26, 29), 1);
+          break;
+       }
+@@ -4805,7 +4978,7 @@
+          break;
+       }
+    }
+-   if (rdk_toy)
++   if (rdk_toy && !(!seated && [self.system isEqualToString:@"Dreamcast"]))
+    {
+       /* recessed socket bezel around the power LED (compact inside the DS hinge barrel so it never clips the edge) */
+       BOOL dsHingeLed = (!seated && [self.system isEqualToString:@"DS"]);
