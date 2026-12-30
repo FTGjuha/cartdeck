@@ -12,6 +12,10 @@ Official support, privacy policy, and open-source notices for **CartDeck** on iO
 
 ## iOS source / iOS 소스
 
+[1.0.5 (2551.0.39) · Dreamcast and frontend](source/2551.0.39/) · [1.0.4 (2551.0.22) · GameCube and Wii](source/2551.0.22/)
+
+Use the versioned instructions and earlier overlays together with the release assets below. 버전별 빌드 안내에 따라 이전 변경분과 아래 릴리스의 원본 소스를 함께 받으세요.
+
 [Download CartDeck 2550.13.1 and 2551.0.7 sources](https://github.com/FTGjuha/cartdeck/releases/tag/ios-source-2550.13.1-2551.0.7) · [Licenses](source/LICENSES.md) · [Build](source/BUILD.md) · [Checksums](source/SHA256SUMS)
 
 Choose the named release assets for source, not the automatic repository ZIP. See the build guide for asset substitutions and [historical FFmpeg scripts](source/ffmpeg-2550.13.1/README.md).
