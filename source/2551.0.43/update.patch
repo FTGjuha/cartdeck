@@ -1,0 +1,1592 @@
+--- a/input/drivers/cocoa_input.m
++++ b/input/drivers/cocoa_input.m
+@@ -510,6 +510,19 @@
+             &vp, screen_x, screen_y,
+             &touch->fixed_pos, &touch->full_pos);
+    }
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   if (cocoa_dc_pointer_active())
++   {
++      bool touching=false;
++      for (i=0;i<apple->touch_count && i<MAX_TOUCHES;i++)
++      {
++         uint32_t pos=apple->touches[i].fixed_pos;
++         if (COCOA_POS_X(pos)!=INT16_MIN && COCOA_POS_Y(pos)!=INT16_MIN)
++         { touching=true; break; }
++      }
++      cocoa_dc_mouse_poll(touching);
++   }
++#endif
+ }
+ 
+ static int16_t cocoa_lightgun_aiming_state(
+@@ -1209,7 +1222,10 @@
+    cocoa_input_data_t *apple = cocoa_input_current();
+    if (!apple)
+       return;
+-   apple->touches[0].screen_pos = COCOA_POS_PACK(x, y);
++   /* A hover can arrive between a direct touch and its next poll.
++    * Preserve the actual first finger, including while dragging. */
++   if (!apple->touch_count)
++      apple->touches[0].screen_pos = COCOA_POS_PACK(x, y);
+    apple->window_pos          = COCOA_POS_PACK(x, y);
+ }
+ 
+--- a/input/input_driver.c
++++ b/input/input_driver.c
+@@ -20141,6 +20141,13 @@
+             result = input_rotation_axis(turns, id, result, 0);
+       }
+    }
++
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   /* Apply after overlay emulation but before menu hold-back and recording.
++    * Never feed a synthetic mouse contact into the touch overlay itself. */
++   if (!port && !idx && (device==RETRO_DEVICE_POINTER || device==RETRO_DEVICE_MOUSE))
++      result=cocoa_dc_read_mouse(device,id,result);
++#endif
+ 
+    /* buttons and keys held back since the menu closed, until let go;
+     * and the enabler's game buttons (Hotkey Enable Tap Delay) */
+--- a/pkg/apple/iOS/Info.plist
++++ b/pkg/apple/iOS/Info.plist
+@@ -2,6 +2,8 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
++	<key>UIApplicationSupportsIndirectInputEvents</key>
++	<true/>
+ 	<key>CADisableMinimumFrameDurationOnPhone</key>
+ 	<true/>
+ 	<key>CartDeckICloudSigningProfile</key>
+--- a/pkg/apple/iOS/ca.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ca.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Inicia el joc i posa’l en pausa per crear una sala.";
+ "mp.join.before" = "Entra a la sala abans d’iniciar el joc.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Controls del jugador 1";
++"dc.input.gun" = "Pistola de llum";
++"dc.input.help" = "S’aplica al proper inici. Toca la pantalla o fes clic amb el botó esquerre per disparar. Toca amb dos dits o fes clic amb el botó dret per recarregar. Tria el ratolí només si el joc l’admet.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Tipus de cable";
++"coreopt.reicast_enable_dsp.title" = "DSP d’àudio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtratge anisotròpic";
+--- a/pkg/apple/iOS/cs.lproj/Localizable.strings
++++ b/pkg/apple/iOS/cs.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Spusťte hru a pozastavte ji, pak vytvořte místnost.";
+ "mp.join.before" = "Připojte se před spuštěním hry.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Ovládání hráče 1";
++"dc.input.gun" = "Světelná pistole";
++"dc.input.help" = "Platí od příštího spuštění. Střílejte klepnutím nebo levým tlačítkem myši. Přebíjejte klepnutím dvěma prsty nebo pravým tlačítkem. Myš vyberte jen u her, které ji podporují.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Typ kabelu";
++"coreopt.reicast_enable_dsp.title" = "Zvukový DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anizotropní filtrování";
+--- a/pkg/apple/iOS/da.lproj/Localizable.strings
++++ b/pkg/apple/iOS/da.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Start spillet, og sæt det på pause for at oprette et rum.";
+ "mp.join.before" = "Deltag, før du starter spillet.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Styring for spiller 1";
++"dc.input.gun" = "Lyspistol";
++"dc.input.help" = "Gælder fra næste start. Tryk eller venstreklik for at skyde. Tryk med to fingre eller højreklik for at genlade. Vælg kun mus, hvis spillet understøtter det.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kabeltype";
++"coreopt.reicast_enable_dsp.title" = "Lyd-DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotropisk filtrering";
+--- a/pkg/apple/iOS/de.lproj/Localizable.strings
++++ b/pkg/apple/iOS/de.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Starte das Spiel und pausiere es, um einen Raum zu erstellen.";
+ "mp.join.before" = "Tritt vor dem Spielstart bei.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Eingabe für Spieler 1";
++"dc.input.gun" = "Lightgun";
++"dc.input.help" = "Gilt ab dem nächsten Start. Lightgun: Tippen oder Linksklick zum Schießen, mit zwei Fingern tippen oder rechts klicken zum Nachladen. Maus nur für Spiele mit Mausunterstützung wählen.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kabeltyp";
++"coreopt.reicast_enable_dsp.title" = "Audio-DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotrope Filterung";
+--- a/pkg/apple/iOS/el.lproj/Localizable.strings
++++ b/pkg/apple/iOS/el.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Ξεκινήστε το παιχνίδι και κάντε παύση για να δημιουργήσετε δωμάτιο.";
+ "mp.join.before" = "Μπείτε στο δωμάτιο πριν ξεκινήσετε το παιχνίδι.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Χειρισμός παίκτη 1";
++"dc.input.gun" = "Φωτεινό πιστόλι";
++"dc.input.help" = "Ισχύει από την επόμενη εκκίνηση. Πατήστε ή κάντε αριστερό κλικ για βολή. Πατήστε με δύο δάχτυλα ή κάντε δεξί κλικ για επαναγέμιση. Επιλέξτε ποντίκι μόνο αν το υποστηρίζει το παιχνίδι.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Τύπος καλωδίου";
++"coreopt.reicast_enable_dsp.title" = "DSP ήχου";
++"coreopt.reicast_anisotropic_filtering.title" = "Ανισότροπο φιλτράρισμα";
+--- a/pkg/apple/iOS/en.lproj/Localizable.strings
++++ b/pkg/apple/iOS/en.lproj/Localizable.strings
+@@ -3097,3 +3097,13 @@
+ 
+ "mp.host.pause" = "Start the game, then pause it to create a room.";
+ "mp.join.before" = "Join before starting the game.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Player 1 Input";
++"dc.input.gun" = "Light Gun";
++"dc.input.help" = "Applies on next launch. Light Gun: tap or left-click to shoot. Use two fingers or right-click to reload. Mouse is for games with native mouse support.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Cable Type";
++"coreopt.reicast_enable_dsp.title" = "Audio DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotropic Filtering";
+--- a/pkg/apple/iOS/es.lproj/Localizable.strings
++++ b/pkg/apple/iOS/es.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Inicia el juego y ponlo en pausa para crear una sala.";
+ "mp.join.before" = "Únete antes de iniciar el juego.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Controles del jugador 1";
++"dc.input.gun" = "Pistola de luz";
++"dc.input.help" = "Se aplica al reiniciar el juego. Con la pistola, toca o haz clic izquierdo para disparar. Toca con dos dedos o haz clic derecho para recargar. Elige el ratón solo si el juego lo admite.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Tipo de cable";
++"coreopt.reicast_enable_dsp.title" = "DSP de audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtrado anisotrópico";
+--- a/pkg/apple/iOS/fi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fi.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Käynnistä peli ja keskeytä se luodaksesi huoneen.";
+ "mp.join.before" = "Liity ennen pelin käynnistämistä.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Pelaajan 1 ohjaus";
++"dc.input.gun" = "Valopistooli";
++"dc.input.help" = "Voimassa seuraavasta käynnistyksestä. Ammu napauttamalla tai hiiren vasemmalla painikkeella. Lataa napauttamalla kahdella sormella tai hiiren oikealla painikkeella. Valitse hiiri vain sitä tukevissa peleissä.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kaapelityyppi";
++"coreopt.reicast_enable_dsp.title" = "Äänen DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotrooppinen suodatus";
+--- a/pkg/apple/iOS/fr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fr.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Lancez le jeu et mettez-le en pause pour créer un salon.";
+ "mp.join.before" = "Rejoignez le salon avant de lancer le jeu.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Commandes du joueur 1";
++"dc.input.gun" = "Pistolet optique";
++"dc.input.help" = "Au prochain lancement. Avec le pistolet, touchez l’écran ou faites un clic gauche pour tirer. Touchez avec deux doigts ou faites un clic droit pour recharger. Choisissez la souris uniquement pour les jeux compatibles.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Type de câble";
++"coreopt.reicast_enable_dsp.title" = "DSP audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtrage anisotrope";
+--- a/pkg/apple/iOS/hi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hi.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "रूम बनाने के लिए गेम शुरू करें और उसे पॉज़ करें।";
+ "mp.join.before" = "गेम शुरू करने से पहले रूम में शामिल हों।";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "खिलाड़ी 1 का नियंत्रण";
++"dc.input.gun" = "लाइट गन";
++"dc.input.help" = "अगली बार गेम खोलने पर लागू होगा। गोली चलाने के लिए टैप करें या बायाँ क्लिक करें। फिर से लोड करने के लिए दो उँगलियों से टैप करें या दायाँ क्लिक करें। माउस तभी चुनें जब गेम में इसका समर्थन हो।";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "केबल का प्रकार";
++"coreopt.reicast_enable_dsp.title" = "ऑडियो DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "एनिसोट्रॉपिक फ़िल्टरिंग";
+--- a/pkg/apple/iOS/hr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hr.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Pokrenite igru pa je pauzirajte da biste stvorili sobu.";
+ "mp.join.before" = "Pridružite se prije pokretanja igre.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Kontrole igrača 1";
++"dc.input.gun" = "Svjetlosni pištolj";
++"dc.input.help" = "Primjenjuje se pri sljedećem pokretanju. Dodirnite zaslon ili kliknite lijevom tipkom za pucanje. Za ponovno punjenje dodirnite dvama prstima ili kliknite desnom tipkom. Miš odaberite samo ako ga igra podržava.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Vrsta kabela";
++"coreopt.reicast_enable_dsp.title" = "Zvučni DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anizotropno filtriranje";
+--- a/pkg/apple/iOS/hu.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hu.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Szoba létrehozásához indítsd el, majd szüneteltesd a játékot.";
+ "mp.join.before" = "A játék indítása előtt csatlakozz.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "1. játékos irányítása";
++"dc.input.gun" = "Fénypisztoly";
++"dc.input.help" = "A következő indítástól érvényes. Lövéshez koppints vagy kattints a bal gombbal. Újratöltéshez koppints két ujjal vagy kattints a jobb gombbal. Csak akkor válassz egeret, ha a játék támogatja.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kábel típusa";
++"coreopt.reicast_enable_dsp.title" = "Hangfeldolgozó (DSP)";
++"coreopt.reicast_anisotropic_filtering.title" = "Anizotropikus szűrés";
+--- a/pkg/apple/iOS/id.lproj/Localizable.strings
++++ b/pkg/apple/iOS/id.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Mulai game lalu jeda untuk membuat ruang.";
+ "mp.join.before" = "Gabung sebelum memulai game.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Kontrol pemain 1";
++"dc.input.gun" = "Pistol cahaya";
++"dc.input.help" = "Berlaku saat game dibuka lagi. Ketuk atau klik kiri untuk menembak. Ketuk dengan dua jari atau klik kanan untuk mengisi ulang. Pilih mouse hanya jika game mendukungnya.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Jenis kabel";
++"coreopt.reicast_enable_dsp.title" = "DSP audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Pemfilteran anisotropik";
+--- a/pkg/apple/iOS/it.lproj/Localizable.strings
++++ b/pkg/apple/iOS/it.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Avvia il gioco e mettilo in pausa per creare una stanza.";
+ "mp.join.before" = "Entra nella stanza prima di avviare il gioco.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Comandi giocatore 1";
++"dc.input.gun" = "Pistola ottica";
++"dc.input.help" = "Dal prossimo avvio. Con la pistola, tocca o fai clic sinistro per sparare. Tocca con due dita o fai clic destro per ricaricare. Seleziona il mouse solo se il gioco lo supporta.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Tipo di cavo";
++"coreopt.reicast_enable_dsp.title" = "DSP audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtro anisotropico";
+--- a/pkg/apple/iOS/ja.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ja.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "ゲームを起動して一時停止すると、ルームを作成できます。";
+ "mp.join.before" = "ゲームを起動する前に参加してください。";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "1Pの入力機器";
++"dc.input.gun" = "光線銃";
++"dc.input.help" = "次回起動時に適用されます。光線銃ではタップか左クリックで発射、2本指のタップか右クリックでリロードします。マウスは対応ゲームでのみ選択してください。";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "ケーブルの種類";
++"coreopt.reicast_enable_dsp.title" = "オーディオ DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "異方性フィルタリング";
+--- a/pkg/apple/iOS/ko.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ko.lproj/Localizable.strings
+@@ -3097,3 +3097,13 @@
+ 
+ "mp.host.pause" = "게임을 실행한 뒤 일시정지하면 방을 만들 수 있어요.";
+ "mp.join.before" = "게임을 실행하기 전에 방에 참가하세요.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "1P 입력 방식";
++"dc.input.gun" = "라이트건";
++"dc.input.help" = "다음 실행부터 적용됩니다. 라이트건은 한 손가락 터치 또는 왼쪽 클릭으로 발사하고, 두 손가락 터치 또는 오른쪽 클릭으로 재장전합니다. 마우스는 게임 자체가 마우스를 지원할 때 선택하세요.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "영상 케이블";
++"coreopt.reicast_enable_dsp.title" = "오디오 DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "이방성 필터링";
+--- a/pkg/apple/iOS/ms.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ms.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Mulakan permainan dan jeda untuk mencipta bilik.";
+ "mp.join.before" = "Sertai bilik sebelum memulakan permainan.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Kawalan pemain 1";
++"dc.input.gun" = "Pistol cahaya";
++"dc.input.help" = "Berkuat kuasa apabila permainan dibuka semula. Ketik atau klik kiri untuk menembak. Ketik dengan dua jari atau klik kanan untuk mengisi semula peluru. Pilih tetikus hanya jika permainan menyokongnya.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Jenis kabel";
++"coreopt.reicast_enable_dsp.title" = "DSP audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Penapisan anisotropik";
+--- a/pkg/apple/iOS/nb.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nb.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Start spillet og sett det på pause for å opprette et rom.";
+ "mp.join.before" = "Bli med før du starter spillet.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Styring for spiller 1";
++"dc.input.gun" = "Lyspistol";
++"dc.input.help" = "Gjelder fra neste oppstart. Trykk eller venstreklikk for å skyte. Trykk med to fingre eller høyreklikk for å lade på nytt. Velg mus bare hvis spillet støtter det.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kabeltype";
++"coreopt.reicast_enable_dsp.title" = "Lyd-DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotropisk filtrering";
+--- a/pkg/apple/iOS/nl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nl.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Start het spel en pauzeer het om een kamer te maken.";
+ "mp.join.before" = "Doe mee voordat je het spel start.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Besturing speler 1";
++"dc.input.gun" = "Lichtpistool";
++"dc.input.help" = "Vanaf de volgende start. Tik of klik links om te schieten. Tik met twee vingers of klik rechts om te herladen. Kies de muis alleen als de game muisbesturing ondersteunt.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kabeltype";
++"coreopt.reicast_enable_dsp.title" = "Audio-DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotrope filtering";
+--- a/pkg/apple/iOS/pl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pl.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Uruchom grę i wstrzymaj ją, aby utworzyć pokój.";
+ "mp.join.before" = "Dołącz przed uruchomieniem gry.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Sterowanie gracza 1";
++"dc.input.gun" = "Pistolet świetlny";
++"dc.input.help" = "Od następnego uruchomienia. Strzał z pistoletu wymaga stuknięcia lub kliknięcia lewym przyciskiem. Aby przeładować, stuknij dwoma palcami lub kliknij prawym przyciskiem. Wybierz mysz tylko w grach, które ją obsługują.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Typ kabla";
++"coreopt.reicast_enable_dsp.title" = "Procesor dźwięku DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtrowanie anizotropowe";
+--- a/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Inicie o jogo e pause para criar uma sala.";
+ "mp.join.before" = "Entre na sala antes de iniciar o jogo.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Controles do jogador 1";
++"dc.input.gun" = "Pistola de luz";
++"dc.input.help" = "Válido na próxima inicialização. Com a pistola, toque ou clique com o botão esquerdo para atirar. Toque com dois dedos ou clique com o botão direito para recarregar. Escolha o mouse apenas se o jogo for compatível.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Tipo de cabo";
++"coreopt.reicast_enable_dsp.title" = "DSP de áudio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtragem anisotrópica";
+--- a/pkg/apple/iOS/ro.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ro.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Pornește jocul și pune-l pe pauză pentru a crea o cameră.";
+ "mp.join.before" = "Intră în cameră înainte de a porni jocul.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Comenzi jucător 1";
++"dc.input.gun" = "Pistol optic";
++"dc.input.help" = "Se aplică la următoarea pornire. Atinge ecranul sau fă clic stânga pentru a trage. Atinge cu două degete sau fă clic dreapta pentru a reîncărca. Alege mouse-ul doar dacă jocul îl acceptă.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Tip de cablu";
++"coreopt.reicast_enable_dsp.title" = "DSP audio";
++"coreopt.reicast_anisotropic_filtering.title" = "Filtrare anizotropă";
+--- a/pkg/apple/iOS/ru.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ru.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Запустите игру и поставьте её на паузу, чтобы создать комнату.";
+ "mp.join.before" = "Войдите в комнату до запуска игры.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Управление игрока 1";
++"dc.input.gun" = "Световой пистолет";
++"dc.input.help" = "Со следующего запуска. Для выстрела коснитесь экрана или нажмите левую кнопку мыши. Для перезарядки коснитесь двумя пальцами или нажмите правую кнопку. Мышь выбирайте только в играх с её поддержкой.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Тип кабеля";
++"coreopt.reicast_enable_dsp.title" = "Звуковой DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Анизотропная фильтрация";
+--- a/pkg/apple/iOS/sk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sk.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Spustite hru a pozastavte ju, potom vytvorte miestnosť.";
+ "mp.join.before" = "Pripojte sa pred spustením hry.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Ovládanie hráča 1";
++"dc.input.gun" = "Svetelná pištoľ";
++"dc.input.help" = "Platí od ďalšieho spustenia. Strieľajte ťuknutím alebo ľavým tlačidlom myši. Na nabitie ťuknite dvoma prstami alebo kliknite pravým tlačidlom. Myš vyberte len v hrách, ktoré ju podporujú.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Typ kábla";
++"coreopt.reicast_enable_dsp.title" = "Zvukový DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anizotropné filtrovanie";
+--- a/pkg/apple/iOS/sv.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sv.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Starta spelet och pausa det för att skapa ett rum.";
+ "mp.join.before" = "Gå med innan du startar spelet.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Styrning för spelare 1";
++"dc.input.gun" = "Ljuspistol";
++"dc.input.help" = "Gäller från nästa start. Tryck eller vänsterklicka för att skjuta. Tryck med två fingrar eller högerklicka för att ladda om. Välj mus bara om spelet har stöd för det.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kabeltyp";
++"coreopt.reicast_enable_dsp.title" = "Ljud-DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Anisotropisk filtrering";
+--- a/pkg/apple/iOS/th.lproj/Localizable.strings
++++ b/pkg/apple/iOS/th.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "เริ่มเกมแล้วหยุดชั่วคราวเพื่อสร้างห้อง";
+ "mp.join.before" = "เข้าร่วมห้องก่อนเริ่มเกม";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "การควบคุมผู้เล่น 1";
++"dc.input.gun" = "ปืนแสง";
++"dc.input.help" = "มีผลเมื่อเปิดเกมครั้งถัดไป แตะหรือคลิกซ้ายเพื่อยิง แตะด้วยสองนิ้วหรือคลิกขวาเพื่อบรรจุกระสุนใหม่ เลือกเมาส์เฉพาะเกมที่รองรับเมาส์เท่านั้น";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "ประเภทสายสัญญาณ";
++"coreopt.reicast_enable_dsp.title" = "DSP เสียง";
++"coreopt.reicast_anisotropic_filtering.title" = "การกรองแบบแอนไอโซทรอปิก";
+--- a/pkg/apple/iOS/tr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/tr.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Oda oluşturmak için oyunu başlatıp duraklatın.";
+ "mp.join.before" = "Oyunu başlatmadan önce odaya katılın.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "1. oyuncu girişi";
++"dc.input.gun" = "Işık tabancası";
++"dc.input.help" = "Bir sonraki açılışta uygulanır. Ateş etmek için dokunun veya sol tıklayın. Yeniden doldurmak için iki parmakla dokunun veya sağ tıklayın. Fareyi yalnızca fare destekleyen oyunlarda seçin.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Kablo türü";
++"coreopt.reicast_enable_dsp.title" = "Ses DSP’si";
++"coreopt.reicast_anisotropic_filtering.title" = "Anizotropik filtreleme";
+--- a/pkg/apple/iOS/uk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/uk.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Запустіть гру та призупиніть її, щоб створити кімнату.";
+ "mp.join.before" = "Приєднайтеся до запуску гри.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Керування гравця 1";
++"dc.input.gun" = "Світловий пістолет";
++"dc.input.help" = "З наступного запуску. Для пострілу торкніться екрана або натисніть ліву кнопку миші. Для перезаряджання торкніться двома пальцями або натисніть праву кнопку. Вибирайте мишу лише для ігор, що її підтримують.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Тип кабелю";
++"coreopt.reicast_enable_dsp.title" = "Звуковий DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "Анізотропна фільтрація";
+--- a/pkg/apple/iOS/vi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/vi.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "Bắt đầu rồi tạm dừng trò chơi để tạo phòng.";
+ "mp.join.before" = "Tham gia phòng trước khi bắt đầu trò chơi.";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "Điều khiển người chơi 1";
++"dc.input.gun" = "Súng quang";
++"dc.input.help" = "Áp dụng từ lần mở game tiếp theo. Chạm hoặc nhấp chuột trái để bắn. Chạm bằng hai ngón tay hoặc nhấp chuột phải để nạp đạn. Chỉ chọn chuột nếu game hỗ trợ.";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "Loại cáp";
++"coreopt.reicast_enable_dsp.title" = "DSP âm thanh";
++"coreopt.reicast_anisotropic_filtering.title" = "Lọc bất đẳng hướng";
+--- a/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "启动游戏后暂停，即可创建房间。";
+ "mp.join.before" = "请在启动游戏前加入房间。";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "玩家 1 输入设备";
++"dc.input.gun" = "光枪";
++"dc.input.help" = "下次启动时生效。光枪模式下，轻点或单击左键射击，双指轻点或单击右键装弹。仅当游戏本身支持鼠标时才选择鼠标。";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "视频线类型";
++"coreopt.reicast_enable_dsp.title" = "音频 DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "各向异性过滤";
+--- a/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
+@@ -3093,3 +3093,13 @@
+ 
+ "mp.host.pause" = "啟動遊戲後暫停，即可建立房間。";
+ "mp.join.before" = "請在啟動遊戲前加入房間。";
++
++/* Dreamcast pointer */
++"dc.input.p1" = "玩家 1 輸入裝置";
++"dc.input.gun" = "光線槍";
++"dc.input.help" = "下次啟動時生效。光線槍模式下，點一下或按滑鼠左鍵射擊，雙指點一下或按右鍵裝彈。只有遊戲本身支援滑鼠時才選擇滑鼠。";
++
++/* Dreamcast core options */
++"coreopt.reicast_cable_type.title" = "視訊線類型";
++"coreopt.reicast_enable_dsp.title" = "音訊 DSP";
++"coreopt.reicast_anisotropic_filtering.title" = "非等向性過濾";
+--- /dev/null
++++ b/ui/drivers/cocoa/cartdeck_mouse.h
+@@ -0,0 +1,145 @@
++#ifndef CARTDECK_MOUSE_H
++#define CARTDECK_MOUSE_H
++#include <stdint.h>
++#include <stdbool.h>
++#include <math.h>
++#include <libretro.h>
++
++/* Flycast uses a Pointer as its touch light gun. A hovering pointer has a
++ * count of one without PRESSED. Two contacts + PRESSED fire off screen.
++ * Keep that device fixed while mice come and go (no Maple/VMU reconnect). */
++enum cd_mouse_mode { CD_MOUSE_OFF, CD_MOUSE_GUN, CD_MOUSE_NATIVE };
++static inline unsigned cd_mouse_choose(bool eligible, bool identified, bool pad1,
++      bool force_pad, bool gun, bool mouse)
++{
++   if (!eligible || force_pad) return CD_MOUSE_OFF;
++   if (mouse) return CD_MOUSE_NATIVE;
++   return gun || (identified && !pad1) ? CD_MOUSE_GUN : CD_MOUSE_OFF;
++}
++
++typedef struct {
++   double x, y, dx, dy;
++   unsigned held, pending, prev, ignored;
++   int wheel;
++   bool aimed;
++} cd_motion;
++
++static inline void cd_motion_reset(cd_motion *m)
++{
++   *m = (cd_motion){ .x=.5, .y=.5 };
++}
++
++static inline double cd_limit(double x, double a, double b)
++{
++   return x<a ? a : x>b ? b : x;
++}
++
++/* Same rectangle for pointing into the game and displaying the crosshair.
++ * The render view can be in points while the viewport uses pixels. */
++typedef struct { double x,y,w,h; } cd_mouse_rect;
++static inline cd_mouse_rect cd_motion_rect(double vw, double vh, double fw, double fh,
++      double left, double top, double width, double height)
++{
++   if (!(vw>0 && vh>0 && fw>0 && fh>0 && width>0 && height>0))
++      return (cd_mouse_rect){0};
++   return (cd_mouse_rect){left*vw/fw,top*vh/fh,width*vw/fw,height*vh/fh};
++}
++static inline bool cd_motion_absolute(cd_motion *m, cd_mouse_rect rect, double x, double y)
++{
++   if (!(rect.w>0 && rect.h>0 && x>=rect.x && y>=rect.y
++            && x<rect.x+rect.w && y<rect.y+rect.h)) return false;
++   m->x=(x-rect.x)/rect.w;
++   m->y=(y-rect.y)/rect.h;
++   m->dx=m->dy=0;
++   m->aimed=true;
++   return true;
++}
++
++static inline void cd_motion_move(cd_motion *m, double dx, double dy)
++{
++   if (!isfinite(dx) || !isfinite(dy) || (!dx && !dy)) return;
++   m->dx=cd_limit(m->dx+dx,-32767,32767);
++   m->dy=cd_limit(m->dy+dy,-32767,32767);
++   m->aimed=true;
++}
++
++static inline void cd_motion_button(cd_motion *m, unsigned button, bool down)
++{
++   if (button>2) return;
++   unsigned bit=1u<<button;
++   if (!down) { m->held &= ~bit; m->ignored &= ~bit; return; }
++   if ((m->held|m->ignored)&bit) return;
++   m->held |= bit;
++   m->pending |= bit;
++   m->aimed=true;
++}
++
++/* A short click between two polls must survive one sample. If it follows
++ * a held button, emit a release before presenting the next down edge. */
++static inline uint64_t cd_motion_poll(cd_motion *m, unsigned mode, bool touching)
++{
++   if (mode==CD_MOUSE_OFF) return 0;
++   if (mode==CD_MOUSE_GUN && touching)
++   {
++      m->ignored|=m->held;
++      m->held=m->pending=m->prev=0;
++      m->dx=m->dy=0;
++      m->aimed=false;
++      return 0;
++   }
++   int16_t x, y;
++   unsigned down=(m->held|m->pending) & ~(m->prev & m->pending);
++   m->pending &= ~down;
++   m->prev=down;
++   if (mode==CD_MOUSE_GUN)
++   {
++      if (!m->aimed) return 0;
++      /* Relative hardware counts in Dreamcast coordinates. Keep aim
++       * normalized, independent of the skin's origin and display scale. */
++      m->x=cd_limit(m->x+m->dx/640.,0,1);
++      m->y=cd_limit(m->y+m->dy/480.,0,1);
++      m->dx=m->dy=0;
++      x=(int16_t)lround(m->x*65534.-32767.);
++      y=(int16_t)lround(m->y*65534.-32767.);
++   }
++   else
++   {
++      x=(int16_t)m->dx; y=(int16_t)m->dy;
++      m->dx-=x; m->dy-=y;
++      if (m->wheel>0) { down|=8; m->wheel--; }
++      else if (m->wheel<0) { down|=16; m->wheel++; }
++   }
++   return ((uint64_t)mode<<40)|((uint64_t)down<<32)|((uint64_t)(uint16_t)y<<16)|(uint16_t)x;
++}
++
++static inline int16_t cd_mouse_read(uint64_t sample, unsigned device, unsigned id, int16_t original)
++{
++   unsigned mode=(unsigned)(sample>>40), bits=(sample>>32)&31;
++   if (mode==CD_MOUSE_GUN && device==RETRO_DEVICE_POINTER)
++   {
++      switch(id)
++      {
++         case RETRO_DEVICE_ID_POINTER_X: return (int16_t)sample;
++         case RETRO_DEVICE_ID_POINTER_Y: return (int16_t)(sample>>16);
++         case RETRO_DEVICE_ID_POINTER_COUNT: return (bits & 2) ? 2 : 1;
++         case RETRO_DEVICE_ID_POINTER_PRESSED: return !!(bits & 3);
++         case RETRO_DEVICE_ID_POINTER_IS_OFFSCREEN: return !!(bits & 2);
++      }
++   }
++   if (mode==CD_MOUSE_NATIVE && device==RETRO_DEVICE_MOUSE)
++   {
++      switch(id)
++      {
++         case RETRO_DEVICE_ID_MOUSE_X: return (int16_t)sample;
++         case RETRO_DEVICE_ID_MOUSE_Y: return (int16_t)(sample>>16);
++         case RETRO_DEVICE_ID_MOUSE_LEFT: return bits & 1;
++         case RETRO_DEVICE_ID_MOUSE_RIGHT: return !!(bits & 2);
++         case RETRO_DEVICE_ID_MOUSE_MIDDLE: return !!(bits & 4);
++         case RETRO_DEVICE_ID_MOUSE_WHEELUP: return !!(bits & 8);
++         case RETRO_DEVICE_ID_MOUSE_WHEELDOWN: return !!(bits & 16);
++         default: return 0;
++      }
++   }
++   return original;
++}
++#endif
+--- a/ui/drivers/cocoa/cocoa_common.m
++++ b/ui/drivers/cocoa/cocoa_common.m
+@@ -1184,6 +1184,9 @@
+ #if !TARGET_OS_TV
+ -(BOOL) prefersPointerLocked API_AVAILABLE(ios(14.0))
+ {
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   if (cocoa_dc_capture_mouse()) return YES;
++#endif
+    return cocoa_input_mouse_grabbed() ? YES : NO;
+ }
+ #endif
+--- a/ui/drivers/cocoa/three_ds_companion.h
++++ b/ui/drivers/cocoa/three_ds_companion.h
+@@ -30,6 +30,7 @@
+ bool cocoa_threeds_lifecycle_resume(void);
+ void cocoa_threeds_save_sync_foreground(void);
+ bool cocoa_threeds_companion_blocks_touch(UITouch *touch);
++bool cocoa_dc_indirect_click(UITouch *touch, UIEvent *event, UIView *view);
+ void cocoa_threeds_save_config_quietly(void);
+ #endif
+ 
+--- a/ui/drivers/cocoa/three_ds_companion.m
++++ b/ui/drivers/cocoa/three_ds_companion.m
+@@ -1702,6 +1702,7 @@
+ 
+ void cocoa_threeds_boot_display_tick(void)
+ {
++   cd_mouse_focus();
+    if (!ra_threeds_boot_display_pending)
+       return;
+    /* The previous display-link pass submitted the game behind this cover. */
+@@ -1774,6 +1775,7 @@
+    dispatch_async(dispatch_get_main_queue(), ^{
+       ra_lid_queued = NO;
+       ra_lid_tick(NO);
++      cd_mouse_port(CD_MOUSE_OFF);
+       ra_threeds_content_generation++;
+       cd_link_interrupted=NO;
+       ra_undo_clear();
+--- a/ui/drivers/cocoa/three_ds_controller_page.m
++++ b/ui/drivers/cocoa/three_ds_controller_page.m
+@@ -4,8 +4,34 @@
+ 
+ static NSArray *rd_pad_systems(void)
+ {
+-   return @[@"3DS", @"DS", @"GBA", @"GBC", @"GB", @"SNES", @"NES", @"FDS", @"N64", @"PS1", @"PSP", @"GameCube", @"Wii",
+-      @"MD", @"SMS", @"GG", @"SG-1000", @"PC Engine", @"Arcade"];
++   return rd_library_systems_ordered();
++}
++
++/* A PS1 game using Auto can accept 3P/4P assignments ahead of the
++ * next boot, even when the running core only exposes two ports. */
++static NSInteger rcp_slot_limit(NSString *path, BOOL forAssignment)
++{
++   if (!path.length) return 4; /* Global controller preferences */
++   NSString *system = cocoa_multisystem_system_name(path);
++   NSInteger limit = ra_mp_slot_count(system);
++   if (limit == 0) return 1;
++   if ([system isEqual:@"GG"])
++      return ra_entries_gear_pair(path) ? 2 : 1;
++   if ([system isEqual:@"PC Engine"])
++   {
++      BOOL off = ra_cart_is_active(path) ? cd_pce_host_blocked(path)
++         : [ra_cart_core_selection(ra_cart_profile(path), @"pce_multitap") isEqual:@"disabled"];
++      return off ? 1 : limit;
++   }
++   if ([system isEqual:@"PS1"])
++   {
++      NSString *key = @"pcsx_rearmed_multitap";
++      NSString *mode = ra_cart_core_selection(ra_cart_profile(path), key);
++      if (ra_cart_is_active(path) && (!forAssignment || mode))
++         mode = ra_cart_core_selection(ra_cart_boot_options, key) ?: ra_cart_boot_advanced[key] ?: @"disabled";
++      if (mode && ![@[@"port 1", @"port 2", @"ports 1 and 2"] containsObject:mode]) return 2;
++   }
++   return limit;
+ }
+ 
+ static NSString *rcp_system_name(NSString *system)
+@@ -23,6 +49,7 @@
+       @"PS1": CDLoc(@"console.ps1", @"PlayStation"),
+       @"PSP": CDLoc(@"console.psp", @"PSP"),
+       @"GameCube": CDLoc(@"console.gc", @"GameCube"),
++      @"Dreamcast": @"Sega Dreamcast",
+       @"Wii": CDLoc(@"console.wii", @"Wii"),
+       @"MD": CDLoc(@"console.md", @"Mega Drive"),
+       @"SMS": CDLoc(@"console.sms", @"Master System"),
+@@ -35,7 +62,7 @@
+ 
+ static NSString *rcp_code(NSString *system)
+ {
+-   return @{@"SNES": @"SFC", @"GameCube": @"GC", @"SG-1000": @"SG", @"PC Engine": @"PCE", @"Arcade": @"ARC"}[system] ?: system;
++   return @{@"SNES": @"SFC", @"GameCube": @"GC", @"Dreamcast": @"DC", @"SG-1000": @"SG", @"PC Engine": @"PCE", @"Arcade": @"ARC"}[system] ?: system;
+ }
+ 
+ /* RetroPad IDs:
+@@ -298,8 +325,11 @@
+ 
+    NSString *padName = self.padItem[@"name"] ?: CDLoc(@"controller.pad_default_name", @"Controller");
+    NSInteger curSlot = [self.padItem[@"slot"] integerValue];
+-   [self.stack addArrangedSubview:[self heading:padName
+-      detail:self.slotLimit == 2 && !ra_mp_tv_pad_mode() ? CDLoc(@"controller.slot.touch_coop_hint", @"Assigning a controller to 2P leaves 1P free for iPhone touch controls.") : CDLoc(@"controller.slot.sheet_sub", @"Choose a player slot (1P–4P). Occupied slots swap automatically.")]];
++   NSString *detail = CDLoc(@"controller.slot.sheet_sub", @"Choose a player slot (1P–4P). Occupied slots swap automatically.");
++   if (self.slotLimit == 1) detail = @"1P";
++   else if (self.slotLimit == 2)
++      detail = ra_mp_tv_pad_mode() ? @"1P / 2P" : CDLoc(@"controller.slot.touch_coop_hint", @"Assigning a controller to 2P leaves 1P free for iPhone touch controls.");
++   [self.stack addArrangedSubview:[self heading:padName detail:detail]];
+ 
+    NSMutableArray<UIButton *> *slotBtns = [NSMutableArray arrayWithCapacity:4];
+    for (NSInteger s = 0; s < self.slotLimit; s++)
+@@ -444,7 +474,7 @@
+    RADeckPlayerSlotPick *pick = [[RADeckPlayerSlotPick alloc] init];
+    pick.owner = host;
+    pick.padItem = item;
+-   pick.slotLimit = limit == 2 ? 2 : 4;
++   pick.slotLimit = MAX(1, MIN(4, limit));
+    pick.onChanged = onChanged;
+    rgp_present_panel(host, pick);
+ }
+@@ -2159,6 +2189,16 @@
+ @end
+ 
+ /* ── Unified External Controller Screen (BOTH App Settings & Game Settings!) ── */
++static BOOL rcp_touch_switch_available(NSArray *pads, NSInteger limit)
++{
++   if (!pads.count || ra_mp_tv_pad_mode()) return NO;
++   /* Always offer a way back to 1P, even if a pad is stranded at 3P. */
++   if (!rcp_pad_at_slot(pads, 0)) return YES;
++   for (NSInteger i = 1; i < limit; ++i)
++      if (!(cocoa_cart_shared_ports() & (1u<<i)) && !rcp_pad_at_slot(pads, i) && !cocoa_mfi_slot_occupied((int)i)) return YES;
++   return NO;
++}
++
+ static BOOL rcp_set_touch_player_one(BOOL touch, int limit)
+ {
+    if (touch && ra_mp_tv_pad_mode()) return NO;
+@@ -2446,7 +2486,7 @@
+    NSDictionary *first = connected.firstObject;
+    GCController *firstGC = first[@"controller"];
+    BOOL multi = connected.count >= 2;
+-   BOOL touchP1 = (connected.count > 0 && !rcp_pad_at_slot(connected, 0));
++   BOOL touchP1 = (connected.count > 0 && !rcp_pad_at_slot(connected, 0) && !ra_mp_tv_pad_mode());
+    NSInteger level = (!multi && first) ? [first[@"battery"] integerValue] : -1;
+    UIColor *vivid = [self vividAccent];
+    UIColor *amber = ra_threeds_rgb(dark ? 0xF4BE4A : 0xBA8012);
+@@ -2462,8 +2502,11 @@
+       : CDLoc(@"controller.status.waiting", @"Controller · Waiting");
+    self.tagLbl.textColor = rd_sub();
+ 
+-   if (multi)
++   NSInteger usable = rcp_slot_limit(self.cartridge, NO);
++   if (multi && usable >= 2 && (touchP1 || rcp_pad_at_slot(connected, 0)) && rcp_pad_at_slot(connected, 1))
+       self.bigLbl.text = CDLoc(@"controller.status.local_multi_ready", @"Local Multiplayer Ready");
++   else if (multi)
++      self.bigLbl.text = CDLoc(@"controller.status.connected", @"Connected");
+    else if (first)
+       self.bigLbl.text = first[@"name"] ?: CDLoc(@"controller.pad_default_name", @"Controller");
+    else
+@@ -2498,7 +2541,7 @@
+    self.heroHintLbl.textColor = rd_sub();
+    if (!first)
+       self.heroHintLbl.text = CDLoc(@"controller.status.bluetooth_hint", @"Pair a controller in iPhone Settings > Bluetooth.");
+-   else if (touchP1)
++   else if (touchP1 && rcp_pad_at_slot(connected, 1) && rcp_slot_limit(self.cartridge, NO) > 1)
+       self.heroHintLbl.text = CDLoc(@"controller.slot.touch_1p_active", @"1P Touch + 2P Controller");
+    else
+       self.heroHintLbl.text = CDLoc(@"controller.live.hint", @"Press buttons on your controller to test live");
+@@ -2510,11 +2553,11 @@
+    [self sizeHeader];
+ }
+ 
+-- (BOOL)showsTouchP1Row { return self.livePads.count > 0 && !rcp_pad_at_slot(self.livePads, 0); }
++- (BOOL)showsTouchP1Row { return !ra_mp_tv_pad_mode() && self.livePads.count > 0 && !rcp_pad_at_slot(self.livePads, 0); }
+ 
+ - (BOOL)showsTouchP1Toggle
+ {
+-   return self.livePads.count > 0 && !ra_mp_tv_pad_mode();
++   return rcp_touch_switch_available(self.livePads, rcp_slot_limit(self.cartridge, YES));
+ }
+ 
+ - (BOOL)showsNintendoLabelSwap
+@@ -2761,7 +2804,7 @@
+ {
+    rd_haptic(UIImpactFeedbackStyleLight);
+    BOOL touch = toggle.on;
+-   if (!rcp_set_touch_player_one(touch, 4))
++   if (!rcp_set_touch_player_one(touch, (int)rcp_slot_limit(self.cartridge, YES)))
+    {
+       [self reload];
+       return;
+@@ -2827,7 +2870,7 @@
+       if (padIdx < 0 || padIdx >= (NSInteger)self.livePads.count) return;
+       __weak RADeckControllers *weakSelf = self;
+       GCController *pickedGC = self.livePads[padIdx][@"controller"];
+-      rcp_present_slot_picker(self, self.livePads[padIdx], ^{
++      rcp_present_slot_picker_limited(self, self.livePads[padIdx], rcp_slot_limit(self.cartridge, YES), ^{
+          RADeckControllers *owner = weakSelf;
+          if (!owner) return;
+          [owner reload];
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -18916,6 +18916,14 @@
+    ];
+ }
+ 
++/* Full platform lists use the library order. Capability-specific lists
++ * (e.g. TV capture) remain independently gated. */
++static NSArray<NSString *> *rd_library_systems_ordered(void)
++{
++   return @[@"3DS", @"DS", @"GBA", @"GBC", @"GB", @"SNES", @"NES", @"FDS", @"N64", @"PS1", @"PSP", @"GameCube", @"Wii", @"Dreamcast",
++      @"MD", @"SMS", @"GG", @"SG-1000", @"PC Engine", @"Arcade"];
++}
++
+ #include "three_ds_shader_studio.m"
+ 
+ /* a settings row's icon as a little charcoal key, like the dock's buttons */
+@@ -20831,8 +20839,7 @@
+ /* ── browsing: system chips over the rail, and the cartridge case (the "shelf") ── */
+ static NSArray *rd_systems_in(NSArray *games)
+ {
+-   NSArray *order = @[@"3DS", @"DS", @"GBA", @"GBC", @"GB", @"SNES", @"NES", @"FDS", @"N64", @"PS1", @"PSP", @"GameCube", @"Wii", @"Dreamcast",
+-      @"MD", @"SMS", @"GG", @"SG-1000", @"PC Engine", @"Arcade"];
++   NSArray *order = rd_library_systems_ordered();
+    NSMutableOrderedSet *found = [NSMutableOrderedSet orderedSet];
+    for (NSString *system in order)
+       for (NSDictionary *game in games)
+--- a/ui/drivers/cocoa/three_ds_game_page.m
++++ b/ui/drivers/cocoa/three_ds_game_page.m
+@@ -3213,10 +3213,11 @@
+       saved = ra_cart_core_selection(ra_cart_profile(self.cartridge), key);
+    NSUInteger selected = saved ? [values indexOfObject:saved] : NSNotFound;
+    BOOL orientation = [key isEqual:@"orientation"];
+-   BOOL nextLaunch = ra_cart_promoted_resolution(key) || ra_cart_language_key(key)
++   BOOL nextLaunch = [key isEqual:@"dcInputP1"] || ra_cart_promoted_resolution(key) || ra_cart_language_key(key)
+       || [key isEqual:@"citra_audio_emulation"] || [key isEqual:@"citra_shaders_accurate_mul"] || [key isEqual:@"accuracy"];
+    BOOL pendingRestart = nextLaunch && ra_cart_is_active(self.cartridge) && [self.pendingRestartKeys containsObject:key];
+    NSString *defaultTitle = orientation ? CDLoc(@"gamepage.val.auto_rotate", @"Auto-Rotate") : ra_cart_default_resolution_label(key);
++   if ([key isEqual:@"dcInputP1"]) defaultTitle=CDLoc(@"common.auto", @"Auto");
+    if ([key isEqual:@"n64Resolution"] && [ra_cart_advanced_options(self.cartridge)[@"mupen64plus-rdp-plugin"] isEqual:@"angrylion"])
+       defaultTitle = CDLoc(@"common.app_default", @"App Default");
+    if ([key isEqual:@"citra_language_value"])
+@@ -3553,6 +3554,14 @@
+             }]];
+       }
+ 
++      if ([system isEqual:@"Dreamcast"])
++      {
++         [control addObject:[self option:@"computermouse" title:CDLoc(@"dc.input.p1", @"Player 1 Input")
++            key:@"dcInputP1" choices:@[CDLoc(@"controller.pad_default_name", @"Controller"),
++               CDLoc(@"dc.input.gun", @"Light Gun"), CDLoc(@"coreopt.ir.mouse", @"Mouse")]
++            values:@[@"pad",@"gun",@"mouse"]
++            tag:CDLoc(@"dc.input.help", @"Applies on next launch. Light Gun: tap or left-click to shoot. Use two fingers or right-click to reload. Mouse is for games with native mouse support.")]];
++      }
+       id savedDz = ra_cart_option(cartridge, @"deadzone");
+       NSString *dzVal = savedDz ? [NSString stringWithFormat:@"%ld%%", (long)[savedDz integerValue]] : CDLoc(@"common.app_default", @"App Default");
+       [control addObject:[self row:@"dot.circle.and.hand.point.up.left.fill" :CDLoc(@"gamepage.row.deadzone", @"Stick Deadzone") :dzVal
+--- a/ui/drivers/cocoa/three_ds_link_page.m
++++ b/ui/drivers/cocoa/three_ds_link_page.m
+@@ -5,15 +5,6 @@
+    NSString *base = [[path lastPathComponent] stringByDeletingPathExtension];
+    NSString *clean = ra_title_for_path(path, base);
+    return clean.length ? clean : (base ?: @"");
+-}
+-
+-static BOOL cd_link_is_pair_capacity(NSString *path)
+-{
+-   NSString *system = cocoa_multisystem_system_name(path);
+-   BOOL pair = ra_mp_slot_count(system)==2 || [system isEqual:@"GB"] || [system isEqual:@"GBC"];
+-   if ([system isEqual:@"PS1"] && ra_cart_is_active(path) &&
+-       ![ra_cart_boot_advanced[@"pcsx_rearmed_multitap"] isEqual:@"port 1"]) pair = YES;
+-   return pair;
+ }
+ 
+ /* The host's bit is always set. A second local pad isn't a Wi-Fi peer. */
+--- /dev/null
++++ b/ui/drivers/cocoa/three_ds_mouse.m
+@@ -0,0 +1,206 @@
++/* Included by three_ds_multiplayer.m. All UIKit and GC state is owned by the
++ * main queue. Only a packed, immutable poll sample crosses into libretro. */
++#import <GameController/GameController.h>
++#include "cartdeck_mouse.h"
++static unsigned cd_dc_mode;
++static cd_motion cd_dc_motion;
++static uint64_t cd_dc_sample;
++static GCMouse *cd_gc_mouse;
++static NSUInteger cd_gc_epoch;
++static CAShapeLayer *cd_reticle;
++static bool cd_capture, cd_absolute;
++
++bool cocoa_dc_capture_mouse(void) { return cd_capture && !cd_absolute; }
++bool cocoa_dc_pointer_active(void) { return cd_capture; }
++
++int16_t cocoa_dc_read_mouse(unsigned device, unsigned key, int16_t original)
++{
++   return cd_mouse_read(__atomic_load_n(&cd_dc_sample,__ATOMIC_ACQUIRE),device,key,original);
++}
++
++static void cd_mouse_clear(void)
++{
++   cd_motion_reset(&cd_dc_motion);
++   __atomic_store_n(&cd_dc_sample,0,__ATOMIC_RELEASE);
++   [cd_reticle removeFromSuperlayer];
++   for (unsigned i=0;i<3;i++) cocoa_input_mouse_button(i,false,false);
++   if (cd_capture)
++   {
++      cd_capture=cd_absolute=false;
++      [[CocoaView get] setNeedsUpdateOfPrefersPointerLocked];
++   }
++}
++
++static void cd_mouse_port(unsigned mode)
++{
++   cd_mouse_clear();
++   cd_dc_mode=mode;
++}
++
++static void cd_mouse_focus(void)
++{
++   if (!cd_dc_mode) return;
++   if (!ra_threeds_running()) { cd_mouse_port(CD_MOUSE_OFF); return; }
++   bool active=(cd_gc_mouse || cd_absolute) && ra_cart_playing();
++   if (active==cd_capture) return;
++   if (!active) { cd_mouse_clear(); return; }
++   cd_capture=true;
++   [[CocoaView get] setNeedsUpdateOfPrefersPointerLocked];
++}
++
++static void cd_show_aim(UIView *view, CGPoint p)
++{
++   if (!cd_reticle)
++   {
++      cd_reticle=[[CAShapeLayer alloc] init];
++      cd_reticle.bounds=CGRectMake(0,0,22,22);
++      UIBezierPath *ring=[UIBezierPath bezierPathWithOvalInRect:CGRectMake(3,3,16,16)];
++      [ring appendPath:[UIBezierPath bezierPathWithOvalInRect:CGRectMake(10,10,2,2)]];
++      cd_reticle.path=ring.CGPath;
++      cd_reticle.fillColor=UIColor.clearColor.CGColor;
++      cd_reticle.strokeColor=UIColor.whiteColor.CGColor;
++      cd_reticle.lineWidth=1.6;
++      cd_reticle.shadowColor=UIColor.blackColor.CGColor;
++      cd_reticle.shadowOpacity=1;
++      cd_reticle.shadowOffset=CGSizeZero;
++      cd_reticle.shadowRadius=1.5;
++   }
++   if (cd_reticle.superlayer==view.layer && CGPointEqualToPoint(cd_reticle.position,p)) return;
++   [CATransaction begin];
++   [CATransaction setDisableActions:YES];
++   if (cd_reticle.superlayer!=view.layer) [view.layer addSublayer:cd_reticle];
++   cd_reticle.position=p;
++   [CATransaction commit];
++}
++
++static cd_mouse_rect cd_mouse_viewport(UIView *view)
++{
++   video_viewport_t vp={0};
++   if (!view.window || !video_driver_get_viewport_info(&vp)) return (cd_mouse_rect){0};
++   return cd_motion_rect(CGRectGetWidth(view.bounds),CGRectGetHeight(view.bounds),
++         VIDEO_SCALE_W(vp.full_dims),VIDEO_SCALE_H(vp.full_dims),
++         VIDEO_POS_X(vp.pos),VIDEO_POS_Y(vp.pos),VIDEO_SCALE_W(vp.dims),VIDEO_SCALE_H(vp.dims));
++}
++
++/* Some HID devices deliver UIKit pointer events without a GC profile.
++ * Use those absolute coordinates only for that path. A GC click must never
++ * be translated into both a trigger and a simultaneous second finger. */
++bool cocoa_dc_indirect_click(UITouch *touch, UIEvent *event, UIView *view)
++{
++   if (touch.type!=UITouchTypeIndirectPointer || !cd_dc_mode) return false;
++   if (cd_gc_mouse || cd_dc_mode!=CD_MOUSE_GUN) return true;
++   if (!ra_cart_playing() || touch.phase==UITouchPhaseCancelled)
++   {
++      if (cd_absolute) cd_mouse_clear();
++      return true;
++   }
++   if (touch.phase==UITouchPhaseEnded)
++   {
++      cd_motion_button(&cd_dc_motion,0,false);
++      cd_motion_button(&cd_dc_motion,1,false);
++      return true;
++   }
++   if (cocoa_threeds_companion_blocks_touch(touch))
++   {
++      if (cd_absolute) cd_mouse_clear();
++      return true;
++   }
++   CGPoint pt=[touch locationInView:view];
++   if (!cd_motion_absolute(&cd_dc_motion,cd_mouse_viewport(view),pt.x,pt.y))
++   {
++      if (cd_absolute) cd_mouse_clear();
++      return true;
++   }
++   cd_capture=cd_absolute=true;
++   if (touch.phase==UITouchPhaseBegan)
++      cd_motion_button(&cd_dc_motion,(event.buttonMask&UIEventButtonMaskSecondary)?1:0,true);
++   return true;
++}
++
++void cocoa_dc_mouse_poll(bool touching)
++{
++   if (!cd_capture || !NSThread.isMainThread) return;
++   cd_mouse_focus();
++   if (!cd_capture) return;
++   uint64_t sample=cd_motion_poll(&cd_dc_motion,cd_dc_mode,touching);
++   if (cd_dc_mode==CD_MOUSE_GUN)
++   {
++      UIView *view=[apple_platform renderView];
++      cd_mouse_rect rect=cd_mouse_viewport(view);
++      if (sample && rect.w>0 && rect.h>0)
++      {
++         CGPoint p=CGPointMake(rect.x+cd_dc_motion.x*rect.w,rect.y+cd_dc_motion.y*rect.h);
++         cd_show_aim(view,p);
++      }
++      else
++      {
++         sample=0;
++         [cd_reticle removeFromSuperlayer];
++      }
++   }
++   __atomic_store_n(&cd_dc_sample,sample,__ATOMIC_RELEASE);
++}
++
++static void cd_bind_mouse(GCMouse *mouse)
++{
++   if (mouse==cd_gc_mouse) return;
++   NSUInteger epoch=++cd_gc_epoch;
++   GCMouseInput *old=cd_gc_mouse.mouseInput;
++   old.mouseMovedHandler=nil;
++   old.leftButton.pressedChangedHandler=nil;
++   old.rightButton.pressedChangedHandler=nil;
++   old.middleButton.pressedChangedHandler=nil;
++   old.scroll.valueChangedHandler=nil;
++   cd_mouse_clear();
++   RARCH_RELEASE(cd_gc_mouse);
++   cd_gc_mouse=RARCH_RETAIN(mouse);
++   if (!mouse) return;
++   mouse.handlerQueue=dispatch_get_main_queue();
++   GCMouseInput *input=mouse.mouseInput;
++   input.mouseMovedHandler=^(GCMouseInput *sender,float dx,float dy) {
++      if (epoch!=cd_gc_epoch || !isfinite(dx) || !isfinite(dy)) return;
++      if (cd_capture) cd_motion_move(&cd_dc_motion,dx,-dy);
++      else if (!cd_dc_mode) cocoa_input_mouse_moved_by((int16_t)cd_limit(dx,-32767,32767),
++            (int16_t)cd_limit(-dy,-32767,32767));
++   };
++   for (unsigned i=0;i<3;i++)
++   {
++      GCControllerButtonInput *key=i==0?input.leftButton:i==1?input.rightButton:input.middleButton;
++      key.pressedChangedHandler=^(GCControllerButtonInput *button,float value,BOOL pressed) {
++         if (epoch!=cd_gc_epoch) return;
++         if (cd_capture) cd_motion_button(&cd_dc_motion,i,pressed);
++         else if (!cd_dc_mode) cocoa_input_mouse_button(i,pressed,false);
++      };
++   }
++   input.scroll.valueChangedHandler=^(GCControllerDirectionPad *pad,float x,float y) {
++      if (epoch!=cd_gc_epoch || !cd_capture || cd_dc_mode!=CD_MOUSE_NATIVE || !isfinite(y) || !y) return;
++      cd_dc_motion.wheel=(int)cd_limit(cd_dc_motion.wheel+(y>0?1:-1),-8,8);
++   };
++}
++
++void cocoa_dc_install_mouse(void)
++{
++   static dispatch_once_t once;
++   dispatch_once(&once,^{
++      NSNotificationCenter *nc=NSNotificationCenter.defaultCenter;
++      NSOperationQueue *q=NSOperationQueue.mainQueue;
++      [nc addObserverForName:GCMouseDidConnectNotification object:nil queue:q usingBlock:^(NSNotification *note){
++         if (!cd_gc_mouse) cd_bind_mouse(note.object);
++      }];
++      [nc addObserverForName:GCMouseDidDisconnectNotification object:nil queue:q usingBlock:^(NSNotification *note){
++         if (note.object!=cd_gc_mouse) return;
++         cd_bind_mouse(nil);
++         for (GCMouse *other in GCMouse.mice)
++            if (other!=note.object) { cd_bind_mouse(other); break; }
++      }];
++      [nc addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:q
++         usingBlock:^(NSNotification *note){ cd_mouse_clear(); }];
++      [nc addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:q
++         usingBlock:^(NSNotification *note){ cd_mouse_clear(); }];
++      [nc addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:q
++         usingBlock:^(NSNotification *note){
++            if (!cd_gc_mouse || ![GCMouse.mice containsObject:cd_gc_mouse]) cd_bind_mouse(GCMouse.mice.firstObject);
++         }];
++      cd_bind_mouse(GCMouse.current ?: GCMouse.mice.firstObject);
++   });
++}
+--- a/ui/drivers/cocoa/three_ds_multiplayer.m
++++ b/ui/drivers/cocoa/three_ds_multiplayer.m
+@@ -3,7 +3,9 @@
+ static NSUInteger ra_mp_generation;
+ static BOOL ra_mp_adapter_active;
+ 
+-/* Only select Flycast's pointer for a verified Virtua Cop 2 cartridge.
++#include "three_ds_mouse.m"
++
++/* Only auto-select Flycast's pointer for a verified Virtua Cop 2 cartridge.
+  * Detect from the normalized high-density data track, not the display name.
+  * A single finger aims and shoots. Two fingers reload. Leave physical pads
+  * and custom port types untouched. Never persist this to input_config. */
+@@ -32,11 +34,17 @@
+ static void ra_dc_select_touch_port(NSString *path)
+ {
+    if (!path || ![cocoa_multisystem_system_name(path) isEqual:@"Dreamcast"]
+-         || input_config_get_device(0) != RETRO_DEVICE_JOYPAD
+-         || cocoa_mfi_slot_occupied(0) || !ra_dc_touch_gun_disc(path))
++         || input_config_get_device(0) != RETRO_DEVICE_JOYPAD)
+       return;
+-   retro_ctx_controller_info_t pad = { 0, RETRO_DEVICE_POINTER };
+-   core_set_controller_port_device(&pad);
++   NSString *choice=ra_cart_option(path,@"dcInputP1");
++   /* Treat invalid or retired overrides exactly like Auto in the picker. */
++   if (![@[@"pad", @"gun", @"mouse"] containsObject:choice ?: @""]) choice=nil;
++   unsigned mode=cd_mouse_choose(true, !choice && ra_dc_touch_gun_disc(path),
++         cocoa_mfi_slot_occupied(0), [choice isEqual:@"pad"],
++         [choice isEqual:@"gun"], [choice isEqual:@"mouse"]);
++   if (mode==CD_MOUSE_OFF) return;
++   retro_ctx_controller_info_t pad={0,mode==CD_MOUSE_GUN ? RETRO_DEVICE_POINTER : RETRO_DEVICE_MOUSE};
++   if (core_set_controller_port_device(&pad)) cd_mouse_port(mode);
+ }
+ 
+ static void ra_mp_refresh_ports(void)
+--- a/ui/drivers/cocoa/three_ds_multiplayer_page.m
++++ b/ui/drivers/cocoa/three_ds_multiplayer_page.m
+@@ -78,10 +78,9 @@
+ {
+    BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
+    NSString *sys = self.systemName ?: @"";
+-   BOOL pair = cd_link_is_pair_capacity(self.cartridge);
+    BOOL tvMode = ra_mp_tv_pad_mode();
+    NSInteger slots = [self visibleSlots];
+-   NSInteger sysLimit = cd_pce_host_blocked(self.cartridge) ? 1 : pair ? 2 : ra_mp_slot_count(sys);
++   NSInteger sysLimit = rcp_slot_limit(self.cartridge, NO);
+    unsigned sharedMask = cocoa_cart_shared_ports();
+ 
+    UIColor *mint = ra_threeds_rgb(dark ? 0x34D399 : 0x10B981);
+@@ -109,7 +108,7 @@
+    [titleLbl setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    [titleLbl setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+ 
+-   UIView *capPill = cd_link_make_chip(pair ? @"2P" : @"2–4P", tvMode ? @"tv.fill" : @"person.2.fill", rd_ink(), chipBg, chipLine);
++   UIView *capPill = cd_link_make_chip(sysLimit == 1 ? @"1P" : sysLimit == 2 ? @"2P" : @"2–4P", tvMode ? @"tv.fill" : @"person.2.fill", rd_ink(), chipBg, chipLine);
+    UIStackView *topRow = ra_threeds_stack(@[sysPill, titleLbl, capPill], NO, 8);
+    topRow.alignment = UIStackViewAlignmentCenter;
+    [rows addObject:topRow];
+@@ -251,7 +250,7 @@
+ - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+ {
+    if (section==2) return 1;
+-   return section == 0 ? [self visibleSlots] : 1 + (!ra_mp_tv_pad_mode() && self.pads.count > 0 && self.pads.count < ra_mp_slot_count(self.systemName));
++   return section == 0 ? [self visibleSlots] : 1 + (rcp_touch_switch_available(self.pads, rcp_slot_limit(self.cartridge, YES)));
+ }
+ - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
+ {
+@@ -280,7 +279,7 @@
+    if (section==1) return self.pads.count ? nil : CDLoc(@"controller.status.bluetooth_hint", @"Pair a controller in iPhone Settings > Bluetooth.");
+    NSString *note = CDLoc(@"mp.note", @"Player count depends on the game. Choose multiplayer in the game.");
+    if ([self.systemName isEqual:@"PS1"] && ra_cart_is_active(self.cartridge) &&
+-       ![ra_cart_boot_advanced[@"pcsx_rearmed_multitap"] isEqual:@"port 1"] &&
++       rcp_slot_limit(self.cartridge, NO) < rcp_slot_limit(self.cartridge, YES) &&
+        (cocoa_mfi_slot_occupied(2) || cocoa_mfi_slot_occupied(3)))
+       return [NSString stringWithFormat:@"%@\n3P / 4P · %@",note,CDLoc(@"gamepage.tag.restart_needed", @"Restart to apply")];
+    return note;
+@@ -312,8 +311,7 @@
+       BOOL touch = !index.row && !item && !ra_mp_tv_pad_mode();
+       BOOL remote = index.row>0 && index.row<4 && (cocoa_cart_shared_ports() & (1u<<index.row));
+       BOOL outside = index.row >= ra_mp_slot_count(self.systemName);
+-      BOOL blocked = index.row > 0 && cd_pce_host_blocked(self.cartridge);
+-      BOOL needsTap = index.row >= 2 && [self.systemName isEqual:@"PS1"] && cd_link_is_pair_capacity(self.cartridge);
++      BOOL blocked = !outside && index.row >= rcp_slot_limit(self.cartridge, NO);
+       interactive = item != nil && !remote;
+ 
+       NSString *slotTag = [NSString stringWithFormat:@"%ldP", (long)index.row + 1];
+@@ -335,8 +333,15 @@
+             : tapHint;
+       }
+ 
+-      BOOL active = (remote || item != nil || touch) && !outside && !blocked && !needsTap;
+-      if (blocked || needsTap) sub = CDLoc(@"gamepage.tag.restart_needed", @"Restart to apply");
++      BOOL active = (remote || item != nil || touch) && !outside && !blocked;
++      if (blocked)
++      {
++         NSString *adapter = [self.systemName isEqual:@"GG"] ? CDLoc(@"mp.gear", @"Game Gear Link Cable")
++            : CDLoc(@"coreopt.pce_multitap.title", @"Multitap");
++         sub = index.row < rcp_slot_limit(self.cartridge, YES)
++            ? CDLoc(@"gamepage.tag.restart_needed", @"Restart to apply")
++            : [NSString stringWithFormat:@"%@ · %@", adapter, CDLoc(@"common.off", @"Off")];
++      }
+       rd_tactical_style_cell(cell, sym, active ? acc : rd_sub(), dark, title, sub, slotTag, active, interactive);
+       if (!active)
+       {
+@@ -366,8 +371,7 @@
+    else if (index.section==2 && [self.systemName isEqual:@"PC Engine"])
+    {
+       NSString *title=CDLoc(@"coreopt.pce_multitap.title",@"Multitap");
+-      BOOL on = ra_cart_is_active(self.cartridge) ? !cd_pce_host_blocked(self.cartridge) :
+-         ![ra_cart_core_selection(ra_cart_profile(self.cartridge),@"pce_multitap") isEqual:@"disabled"];
++      BOOL on = rcp_slot_limit(self.cartridge, NO) > 1;
+       BOOL canEdit = !ra_threeds_game_loaded() && !ra_threeds_loading();
+       rd_tactical_style_cell(cell, @"cable.connector", canEdit ? acc : rd_sub(), dark, title, nil, nil, NO, NO);
+       cell.toggle.hidden = NO;
+@@ -381,7 +385,7 @@
+    else if (index.section==2)
+    {
+       NSString *title = CDLoc(@"mp.gear",@"Game Gear Link Cable");
+-      BOOL on = [ra_cart_option(self.cartridge,@"ggLink") isEqual:@YES];
++      BOOL on = rcp_slot_limit(self.cartridge, NO) > 1;
+       BOOL canEdit = !ra_threeds_game_loaded() && !ra_threeds_loading();
+       rd_tactical_style_cell(cell, @"cable.connector", canEdit ? acc : rd_sub(), dark, title, nil, nil, NO, NO);
+       cell.toggle.hidden = NO;
+@@ -442,7 +446,7 @@
+ }
+ - (void)changeTouch:(UISwitch *)toggle
+ {
+-   rcp_set_touch_player_one(toggle.on, (int)ra_mp_slot_count(self.systemName));
++   rcp_set_touch_player_one(toggle.on, (int)rcp_slot_limit(self.cartridge, YES));
+    [self refreshSeats];
+ }
+ - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)index
+@@ -453,7 +457,7 @@
+       NSDictionary *item = rcp_pad_at_slot(self.pads,index.row);
+       if (index.row>0 && index.row<4 && (cocoa_cart_shared_ports() & (1u<<index.row))) return;
+       if (item && item[@"controller"] == rcp_active_pad_at_slot(index.row)[@"controller"])
+-         rcp_present_slot_picker_limited(self,item,ra_mp_slot_count(self.systemName),nil);
++         rcp_present_slot_picker_limited(self,item,rcp_slot_limit(self.cartridge, YES),nil);
+       else [self refreshSeats];
+       return;
+    }
+--- a/ui/drivers/cocoa/three_ds_native.h
++++ b/ui/drivers/cocoa/three_ds_native.h
+@@ -10,6 +10,11 @@
+ #define HAVE_THREE_DS_NATIVE_UI 1
+ bool cocoa_threeds_companion_enabled(void);
+ bool cocoa_dc_default_buffer(void);
++void cocoa_dc_install_mouse(void);
++bool cocoa_dc_capture_mouse(void);
++bool cocoa_dc_pointer_active(void);
++void cocoa_dc_mouse_poll(bool touching);
++int16_t cocoa_dc_read_mouse(unsigned device, unsigned key, int16_t original);
+ void cocoa_threeds_boot_show(const char *filename);
+ bool cocoa_threeds_boot_blocks_game(void);
+ void cocoa_threeds_boot_frame_ready(void);
+--- a/ui/drivers/cocoa/three_ds_preboot_core.m
++++ b/ui/drivers/cocoa/three_ds_preboot_core.m
+@@ -44,6 +44,11 @@
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+       map = [@{
++         /* Dreamcast (Flycast). Region uses the existing console region label. */
++         @"reicast_region": @{@"title":CDLoc(@"coreopt.gearsystem_region.title", @"Console Region")},
++         @"reicast_cable_type": @{@"title":CDLoc(@"coreopt.reicast_cable_type.title", @"Cable Type")},
++         @"reicast_enable_dsp": @{@"title":CDLoc(@"coreopt.reicast_enable_dsp.title", @"Audio DSP")},
++         @"reicast_anisotropic_filtering": @{@"title":CDLoc(@"coreopt.reicast_anisotropic_filtering.title", @"Anisotropic Filtering")},
+          /* 3DS (Azahar) */
+          @"citra_is_new_3ds":               @{@"title":CDLoc(@"coreopt.citra_is_new_3ds.title", @"3DS Model"),
+                                               @"note":CDLoc(@"coreopt.citra_is_new_3ds.note", @"New 3DS for exclusive games · Old 3DS for lower heat")},
+--- a/ui/drivers/cocoa/three_ds_save_backup.m
++++ b/ui/drivers/cocoa/three_ds_save_backup.m
+@@ -901,24 +901,25 @@
+    if (ok && exists)
+    {
+       BOOL directory = ra_backup_folder_kind(target.kind);
+-      if (directory ? !S_ISDIR(existing.st_mode) : !S_ISREG(existing.st_mode))
++      /* In-place writes to nested saves leave the parent directory ctime unchanged. */
++      NSDictionary *before = directory && S_ISDIR(existing.st_mode) ? ra_backup_inventory(destination) : nil;
++      if (directory ? !before : !S_ISREG(existing.st_mode))
+       {
+          ok = NO;
+          *error = ra_backup_error(RAThreeDSSaveBackupIO, CDLoc(@"backup.err.dest_check", @"Could not verify existing save location."));
+       }
+       else if (card)
+       {
+-         NSDictionary *before = ra_backup_inventory(destination);
+          if (owned.count)
+             recovery = ra_card_backup(target, destination, digest, @"beforeRestore", ra_backup_directory(), error);
+          ok = (!owned.count || recovery) && ra_card_merge(destination, stage, owned, before, manifest[@"files"], error);
+          if (!ok && !*error) *error = ra_backup_error(RAThreeDSSaveBackupIO, CDLoc(@"backup.err.preserve_failed", @"Could not preserve existing save."));
+       }
+-      else if ([target.kind isEqual:@"wiiSave"] && [ra_backup_inventory(destination) count] == 1)
++      else if ([target.kind isEqual:@"wiiSave"] && before.count == 1)
+          ok = YES; /* Empty title created on boot. */
+       else if (directory || existing.st_size > 0)
+       {
+-         NSDictionary *inventory = ra_backup_inventory(destination);
++         NSDictionary *inventory = directory ? before : ra_backup_inventory(destination);
+          if (inventory)
+             recovery = ra_backup_publish(destination, ra_backup_target_manifest(target, digest, inventory, @"beforeRestore"),
+                [destination URLByAppendingPathExtension:@"png"], ra_backup_directory(), error);
+@@ -930,7 +931,8 @@
+          struct stat current;
+          ok = ra_backup_stat(destination, &current) && current.st_dev == existing.st_dev && current.st_ino == existing.st_ino
+             && current.st_ctimespec.tv_sec == existing.st_ctimespec.tv_sec
+-            && current.st_ctimespec.tv_nsec == existing.st_ctimespec.tv_nsec;
++            && current.st_ctimespec.tv_nsec == existing.st_ctimespec.tv_nsec
++            && (!directory || [before isEqualToDictionary:ra_backup_inventory(destination)]);
+          if (!ok) *error = ra_backup_error(RAThreeDSSaveBackupIO, CDLoc(@"backup.err.dest_changed", @"Save location changed while preparing to restore."));
+       }
+    }
+--- a/ui/drivers/cocoa/three_ds_save_entries.m
++++ b/ui/drivers/cocoa/three_ds_save_entries.m
+@@ -803,6 +803,11 @@
+       NSURL *result = ra_backup_create_with_reason(target, deleting ? @"beforeDelete" : @"manual", error);
+       if (result && deleting)
+       {
++         if (!ra_backup_verify(result, ra_backup_read_manifest(result)))
++         {
++            *error = ra_backup_error(RAThreeDSSaveBackupInvalid, CDLoc(@"backup.err.checksum", @"Invalid backup package format or checksum."));
++            return nil;
++         }
+          if (![ra_entries_read(url)[@"revision"] isEqual:entry[@"revision"]])
+          {
+             *error = ra_backup_error(RAThreeDSSaveBackupMissing, CDLoc(@"saveent.err.not_found", @"Save entry not found."));
+@@ -815,35 +820,6 @@
+    }, ^(NSURL *result, NSError *error) {
+       if (result && deleting) cocoa_threeds_save_slots_refresh();
+       completion(result, error);
+-   });
+-}
+-
+-/* Direct permanent delete without creating an archive backup copy */
+-static void ra_entries_delete(NSString *cartridge, NSDictionary *entry, void (^completion)(NSError *error))
+-{
+-   if (!ra_entries_sync_idle())
+-   {
+-      if (completion) completion(ra_backup_error(RAThreeDSSaveBackupCloudSyncEnabled, CDLoc(@"saveent.err.wait_sync", @"Try again after Save Sync finishes.")));
+-      return;
+-   }
+-   NSString *folder = ra_entries_folder(cartridge), *ident = entry[@"id"];
+-   if (!ra_entries_selection_matches(entry, folder))
+-   {
+-      if (completion) completion(ra_backup_error(RAThreeDSSaveBackupMissing, CDLoc(@"saveent.err.not_found", @"Save entry not found.")));
+-      return;
+-   }
+-   dispatch_async(ra_entries_queue(), ^{
+-      NSError *error = nil;
+-      NSURL *url = [NSURL fileURLWithPath:[folder stringByAppendingPathComponent:ident]];
+-      NSDictionary *stored = ra_entries_read(url);
+-      if (![stored[@"revision"] isEqual:entry[@"revision"]])
+-         error = ra_backup_error(RAThreeDSSaveBackupMissing, CDLoc(@"saveent.err.not_found", @"Save entry not found."));
+-      else if ([NSFileManager.defaultManager removeItemAtURL:url error:&error])
+-         unlink([stored[@"thumb"] fileSystemRepresentation]);
+-      dispatch_async(dispatch_get_main_queue(), ^{
+-         if (!error) cocoa_threeds_save_slots_refresh();
+-         if (completion) completion(error);
+-      });
+    });
+ }
+ 
+--- a/ui/drivers/cocoa/three_ds_save_history.m
++++ b/ui/drivers/cocoa/three_ds_save_history.m
+@@ -864,7 +864,7 @@
+    if (self.working) return;
+    __weak RADeckSaveHistory *weakSelf = self;
+    ra_threeds_confirm(self, CDLoc(@"savehist.confirm.delete_title", @"Delete Save?"),
+-      CDLoc(@"savehist.confirm.delete_msg", @"Deleted saves cannot be recovered."),
++      CDLoc(@"savemgr.confirm.delete_msg", @"A backup is automatically saved to the archive before deleting."),
+       CDLoc(@"common.delete", @"Delete"), ^{
+          [weakSelf deleteNow:entry];
+       });
+@@ -875,18 +875,18 @@
+    self.working = YES;
+    NSString *cartridge = self.deck.seatedPath;
+    __weak RADeckSaveHistory *weakSelf = self;
+-   ra_entries_delete(cartridge, entry, ^(NSError *error) {
++   ra_entries_backup(cartridge, entry, YES, ^(NSURL *result, NSError *error) {
+       RADeckSaveHistory *owner = weakSelf;
+       if (!owner) return;
+       owner.working = NO;
+-      if (error) { [owner.grid reloadData]; return ra_threeds_alert(owner, CDLoc(@"savehist.err.delete_title", @"Delete Failed"), error.localizedDescription); }
++      if (!result || error) { [owner.grid reloadData]; return ra_threeds_alert(owner, CDLoc(@"savehist.err.delete_title", @"Delete Failed"), error.localizedDescription ?: CDLoc(@"backup.err.preserve_failed", @"Could not preserve existing save.")); }
+       ra_history_pin(cartridge, entry[@"id"], NO);
+       owner.entries = [owner.entries filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NSDictionary *item, NSDictionary *bindings) {
+          return ![item[@"id"] isEqual:entry[@"id"]];
+       }]];
+       [owner paint];
+       [[NSNotificationCenter defaultCenter] postNotificationName:rgp_entries_changed_note object:nil];
+-      rgp_toast(owner, CDLoc(@"savehist.toast.deleted", @"Deleted"));
++      rgp_toast(owner, CDLoc(@"savemgr.toast.deleted_backed_up", @"Backed up and deleted"));
+    });
+ }
+ - (void)pickImportFile
+--- a/ui/drivers/cocoa/three_ds_shader_studio.m
++++ b/ui/drivers/cocoa/three_ds_shader_studio.m
+@@ -807,7 +807,7 @@
+ 
+ static BOOL rds_system_is_hw_3d(NSString *sys)
+ {
+-   return [@[@"3DS", @"PSP", @"N64", @"PS1", @"GameCube", @"Wii"] containsObject:sys];
++   return [@[@"3DS", @"PSP", @"N64", @"PS1", @"GameCube", @"Wii", @"Dreamcast"] containsObject:sys];
+ }
+ 
+ static UIImage *rds_load_cart_screenshot(NSString *cartridge)
+@@ -896,7 +896,7 @@
+       double luma = rds_image_luma(shot);
+       NSString *title = ra_title_for_path(path, nil);
+       if (!title.length) title = sys ?: @"Game";
+-      BOOL is3d = [@[@"3DS", @"PSP", @"N64", @"PS1", @"GameCube", @"Wii"] containsObject:sys];
++      BOOL is3d = rds_system_is_hw_3d(sys);
+       NSDictionary *entry = @{
+          @"image": shot,
+          @"label": title,
+@@ -1272,7 +1272,7 @@
+ 
+ static BOOL rds_system_is_3d(NSString *sys)
+ {
+-   return [@[@"3DS", @"PSP", @"N64", @"PS1", @"GameCube", @"Wii"] containsObject:sys];
++   return rds_system_is_hw_3d(sys);
+ }
+ 
+ static BOOL rds_system_is_handheld(NSString *sys)
+@@ -2421,7 +2421,7 @@
+ 
+ static NSArray<NSString *> *rds_all_systems_ordered(void)
+ {
+-   return @[@"3DS", @"DS", @"GBA", @"GBC", @"GB", @"SNES", @"NES", @"FDS", @"PS1", @"PSP", @"N64", @"MD", @"SMS", @"GG", @"PC Engine", @"Arcade", @"GameCube", @"Wii"];
++   return rd_library_systems_ordered();
+ }
+ 
+ - (NSString *)effectiveSystemContext
+--- a/ui/drivers/ui_cocoatouch.m
++++ b/ui/drivers/ui_cocoatouch.m
+@@ -50,6 +50,7 @@
+ #include "../../configuration.h"
+ #include "../../frontend/frontend.h"
+ #include "../../input/drivers/cocoa_input.h"
++#include "cocoa/three_ds_native.h"
+ #include "../../input/input_driver.h"
+ #include "../../input/drivers_keyboard/keyboard_event_apple.h"
+ #include "../../retroarch.h"
+@@ -260,18 +261,21 @@
+    [[CocoaView get].view setNeedsLayout];
+ }
+ 
+-static void handle_touch_event(NSArray* touches)
++static void handle_touch_event(NSArray* touches, UIEvent *event)
+ {
+ #if !TARGET_OS_TV
+    unsigned i;
+    UIView *renderView        = [apple_platform renderView];
+    float scale               = [renderView contentScaleFactor];
+ 
+-   cocoa_input_touches_begin();
+-
++   bool haveContacts=false;
+    for (i = 0; i < touches.count; i++)
+    {
+       UITouch      *touch = [touches objectAtIndex:i];
++#ifdef HAVE_THREE_DS_NATIVE_UI
++      if (cocoa_dc_indirect_click(touch,event,renderView)) continue;
++#endif
++      if (!haveContacts) { cocoa_input_touches_begin(); haveContacts=true; }
+ #ifdef HAVE_THREE_DS_COMPANION
+       if (cocoa_threeds_companion_blocks_touch(touch))
+          continue;
+@@ -577,7 +581,7 @@
+          return;
+    }
+    if (event.allTouches.count)
+-      handle_touch_event(event.allTouches.allObjects);
++      handle_touch_event(event.allTouches.allObjects,event);
+ 
+ #if __IPHONE_OS_VERSION_MAX_ALLOWED < 70000
+    {
+@@ -1517,6 +1521,9 @@
+ #ifdef HAVE_MFI
+    extern void *apple_gamecontroller_joypad_init(void *data);
+    apple_gamecontroller_joypad_init(NULL);
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   cocoa_dc_install_mouse();
++#else
+    {
+       /* GCMouse is macOS 11 / iOS 14: its notification is looked up by
+        * name, and the mouse is driven by selector; the buttons are plain
+@@ -1552,6 +1559,7 @@
+       }
+    }
+ #endif
++#endif
+ }
+ 
+ - (void)applicationDidEnterBackground:(UIApplication *)application
+@@ -2015,6 +2023,9 @@
+ {
+    CGPoint location;
+    CGFloat scale;
++#ifdef HAVE_THREE_DS_NATIVE_UI
++   if (cocoa_dc_capture_mouse()) return nil;
++#endif
+    if (cocoa_input_mouse_grabbed())
+       return nil;
+    location = [request location];
