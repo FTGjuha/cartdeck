@@ -12,7 +12,7 @@ Official support, privacy policy, and open-source notices for **CartDeck** on iO
 
 ## iOS source / iOS 소스
 
-[1.0.5 (2551.0.43) · Input, settings and save protection](source/2551.0.43/) · [1.0.5 (2551.0.40) · Skin updates](source/2551.0.40/) · [1.0.5 (2551.0.39) · Dreamcast and frontend](source/2551.0.39/) · [1.0.4 (2551.0.22) · GameCube and Wii](source/2551.0.22/)
+[1.0.6 (2551.0.50) · Controller and mouse guides, input and save fixes](source/2551.0.50/) · [1.0.5 (2551.0.43) · Input, settings and save protection](source/2551.0.43/) · [1.0.5 (2551.0.40) · Skin updates](source/2551.0.40/) · [1.0.5 (2551.0.39) · Dreamcast and frontend](source/2551.0.39/) · [1.0.4 (2551.0.22) · GameCube and Wii](source/2551.0.22/)
 
 Use the versioned instructions and earlier overlays together with the release assets below. 버전별 빌드 안내에 따라 이전 변경분과 아래 릴리스의 원본 소스를 함께 받으세요.
 
