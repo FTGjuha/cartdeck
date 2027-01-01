@@ -1,0 +1,2253 @@
+--- a/pkg/apple/iOS/ca.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ca.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Apunta el punter Wii amb ratolí o toc.";
+ 
+ "core3ds.title" = "Nucli de 3DS";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Cada nucli té una memòria cau gràfica pròpia per a aquest joc. Buidar-la conserva les partides.";
+-"core3ds.clear" = "Buida la memòria cau i juga · %@";
++"core3ds.clear" = "Restableix la memòria cau gràfica · %@";
+ "core3ds.legacy" = "Per a aquesta partida antiga recomanem el nucli original.";
+ "core3ds.history" = "Recomanem Nova3DS per recuperar la imatge i el so.";
+ "core3ds.receipt" = "Darrera neteja · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Tria la carpeta completa de la partida, un ZIP o un fitxer main de Pokémon compatible.";
+ "save85.start" = "Comprova el joc i inicia’l normalment després d’importar. Carregar un estat antic pot desfer el progrés.";
+ "save85.meta" = "Falten paràmetres de desament o són incompatibles. Desa un cop al joc o importa tota la carpeta data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novetats del CartDeck 1.0.7";
++"whatsnew.107.title" = "Descobreix Nova3DS";
++"whatsnew.107.body" = "El nou nucli predeterminat de 3DS s’ha dissenyat per reduir les estrebades quan explores zones noves o veus efectes nous. Es mantenen els nuclis que has triat per a cada joc.";
++"whatsnew.107.jit" = "No calen ni JIT ni ombrejadors asíncrons.";
++"whatsnew.107.switch" = "Per canviar a Azahar, ves a";
+--- a/pkg/apple/iOS/cs.lproj/Localizable.strings
++++ b/pkg/apple/iOS/cs.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Miřte ukazatelem Wii myší nebo dotykem.";
+ 
+ "core3ds.title" = "Jádro 3DS";
+-"core3ds.original" = "Původní";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Každé jádro má vlastní grafickou mezipaměť pro tuto hru. Vymazáním se uložené hry zachovají.";
+-"core3ds.clear" = "Vymazat mezipaměť a hrát · %@";
++"core3ds.clear" = "Vymazat grafickou mezipaměť · %@";
+ "core3ds.legacy" = "Pro tuto starší pozici doporučujeme původní jádro.";
+ "core3ds.history" = "K obnovení obrazu a zvuku doporučujeme Nova3DS.";
+ "core3ds.receipt" = "Poslední vymazání · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Vyberte celou složku uložené hry, ZIP nebo podporovaný soubor main hry Pokémon.";
+ "save85.start" = "Zkontrolujte hru a po importu ji spusťte běžným způsobem. Načtení starého stavu může vrátit postup zpět.";
+ "save85.meta" = "Nastavení ukládání chybí nebo není kompatibilní. Uložte hru jednou nebo importujte celou složku data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novinky v CartDecku 1.0.7";
++"whatsnew.107.title" = "Představujeme Nova3DS";
++"whatsnew.107.body" = "Nové výchozí jádro pro 3DS je navržené tak, aby omezilo záseky při objevování nových oblastí a efektů. Volby jádra pro jednotlivé hry zůstávají stejné.";
++"whatsnew.107.jit" = "JIT ani asynchronní shadery nejsou potřeba.";
++"whatsnew.107.switch" = "Na Azahar přepnete zde";
+--- a/pkg/apple/iOS/da.lproj/Localizable.strings
++++ b/pkg/apple/iOS/da.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Sigt Wii-markøren med mus eller berøring.";
+ 
+ "core3ds.title" = "3DS-kerne";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Hver kerne har sin egen grafikcache til dette spil. Gemte spil bevares, når cachen ryddes.";
+-"core3ds.clear" = "Ryd cache og spil · %@";
++"core3ds.clear" = "Nulstil grafikcache · %@";
+ "core3ds.legacy" = "Vi anbefaler den originale kerne til dette ældre gemte spil.";
+ "core3ds.history" = "Vi anbefaler Nova3DS til at gendanne billede og lyd.";
+ "core3ds.receipt" = "Sidst ryddet · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Vælg hele mappen med det gemte spil, en ZIP-fil eller en understøttet Pokémon-main-fil.";
+ "save85.start" = "Kontrollér spillet, og start normalt efter import. Indlæsning af en ældre tilstand kan rulle dine fremskridt tilbage.";
+ "save85.meta" = "Indstillinger for gemte spil mangler eller passer ikke. Gem én gang i spillet, eller importér hele mappen data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nyt i CartDeck 1.0.7";
++"whatsnew.107.title" = "Mød Nova3DS";
++"whatsnew.107.body" = "Den nye standardkerne til 3DS er udviklet til at mindske hakken, når du udforsker nye områder eller ser nye effekter. Dine valg af kerne for hvert spil bevares.";
++"whatsnew.107.jit" = "Kræver hverken JIT eller asynkrone shadere.";
++"whatsnew.107.switch" = "Skift til Azahar her";
+--- a/pkg/apple/iOS/de.lproj/Localizable.strings
++++ b/pkg/apple/iOS/de.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Wii-Zeiger mit Maus oder Touch steuern.";
+ 
+ "core3ds.title" = "3DS-Kern";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Jeder Kern hat für dieses Spiel einen eigenen Grafikcache. Beim Leeren bleiben Spielstände erhalten.";
+-"core3ds.clear" = "Cache leeren und spielen · %@";
++"core3ds.clear" = "Grafikcache zurücksetzen · %@";
+ "core3ds.legacy" = "Für diesen älteren Spielstand empfehlen wir den Originalkern.";
+ "core3ds.history" = "Zur Wiederherstellung von Bild und Ton empfehlen wir Nova3DS.";
+ "core3ds.receipt" = "Zuletzt geleert · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Wähle den gesamten Spielstandordner, eine ZIP-Datei oder eine unterstützte Pokémon-Datei namens main.";
+ "save85.start" = "Prüfe das Spiel und starte es nach dem Import normal. Das Laden eines alten Zustands kann den Fortschritt zurücksetzen.";
+ "save85.meta" = "Speichereinstellungen fehlen oder sind inkompatibel. Speichere einmal im Spiel oder importiere den ganzen Ordner data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Neu in CartDeck 1.0.7";
++"whatsnew.107.title" = "Das ist Nova3DS";
++"whatsnew.107.body" = "Der neue Standardkern für 3DS soll Ruckler in neuen Gebieten und bei neuen Effekten reduzieren. Die für einzelne Spiele gewählten Kerne bleiben erhalten.";
++"whatsnew.107.jit" = "JIT und asynchrone Shader sind nicht erforderlich.";
++"whatsnew.107.switch" = "Hier wechselst du zu Azahar";
+--- a/pkg/apple/iOS/el.lproj/Localizable.strings
++++ b/pkg/apple/iOS/el.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Στοχεύστε τον δείκτη Wii με ποντίκι ή αφή.";
+ 
+ "core3ds.title" = "Πυρήνας 3DS";
+-"core3ds.original" = "Αρχικός";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Κάθε πυρήνας έχει δική του κρυφή μνήμη γραφικών για το παιχνίδι. Η εκκαθάριση διατηρεί τις αποθηκεύσεις.";
+-"core3ds.clear" = "Εκκαθάριση και παιχνίδι · %@";
++"core3ds.clear" = "Εκκαθάριση κρυφής μνήμης γραφικών · %@";
+ "core3ds.legacy" = "Συνιστούμε τον αρχικό πυρήνα για αυτή την παλιά αποθήκευση.";
+ "core3ds.history" = "Συνιστούμε το Nova3DS για επαναφορά εικόνας και ήχου.";
+ "core3ds.receipt" = "Τελευταία εκκαθάριση · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Επιλέξτε ολόκληρο τον φάκελο αποθήκευσης, ένα ZIP ή ένα υποστηριζόμενο αρχείο main Pokémon.";
+ "save85.start" = "Ελέγξτε το παιχνίδι και ξεκινήστε κανονικά μετά την εισαγωγή. Η φόρτωση παλιάς κατάστασης μπορεί να αναιρέσει την πρόοδο.";
+ "save85.meta" = "Οι ρυθμίσεις αποθήκευσης λείπουν ή είναι ασύμβατες. Αποθηκεύστε μία φορά στο παιχνίδι ή εισαγάγετε όλο τον φάκελο data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Νέα στο CartDeck 1.0.7";
++"whatsnew.107.title" = "Γνωρίστε το Nova3DS";
++"whatsnew.107.body" = "Ο νέος προεπιλεγμένος πυρήνας 3DS σχεδιάστηκε για να μειώνει τα κολλήματα όταν εξερευνάτε νέες περιοχές ή βλέπετε νέα εφέ. Οι επιλογές πυρήνα ανά παιχνίδι διατηρούνται.";
++"whatsnew.107.jit" = "Δεν απαιτούνται JIT ή ασύγχρονα shader.";
++"whatsnew.107.switch" = "Για μετάβαση στο Azahar, ανοίξτε";
+--- a/pkg/apple/iOS/en.lproj/Localizable.strings
++++ b/pkg/apple/iOS/en.lproj/Localizable.strings
+@@ -3198,10 +3198,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Aim Wii Pointer with mouse or touch.";
+ 
+ "core3ds.title" = "3DS Core";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Each core has a separate graphics cache for this game. Resetting one keeps all saves.";
+-"core3ds.clear" = "Reset Cache & Play · %@";
++"core3ds.clear" = "Reset Graphics Cache · %@";
+ "core3ds.legacy" = "For this older save, we recommend the original core.";
+ "core3ds.history" = "For this save, we recommend Nova3DS to restore graphics and sound.";
+ "core3ds.receipt" = "Last reset · %@ · %@ · 0 cache files before launch";
+@@ -3209,3 +3209,10 @@
+ "save85.invalid" = "Check the game and save. Choose a complete in-game save folder, ZIP or supported Pokémon main file.";
+ "save85.start" = "Check that this save belongs to this game. After importing, start the game normally. Loading an old state can undo your progress.";
+ "save85.meta" = "Save settings are missing or incompatible. Start the game and save once, then retry or import the complete data folder.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "What’s New in CartDeck 1.0.7";
++"whatsnew.107.title" = "Meet Nova3DS";
++"whatsnew.107.body" = "Our new default 3DS core is designed to reduce stutter when you explore new areas or see new effects. Your per-game core choices stay the same.";
++"whatsnew.107.jit" = "No JIT or async shaders required.";
++"whatsnew.107.switch" = "To switch to Azahar, go to";
+--- a/pkg/apple/iOS/es.lproj/Localizable.strings
++++ b/pkg/apple/iOS/es.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Apunta el puntero Wii con ratón o toque.";
+ 
+ "core3ds.title" = "Núcleo de 3DS";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Cada núcleo tiene su propia caché gráfica para este juego. Borrarla conserva las partidas.";
+-"core3ds.clear" = "Borrar caché y jugar · %@";
++"core3ds.clear" = "Restablecer caché gráfica · %@";
+ "core3ds.legacy" = "Para este guardado antiguo recomendamos el núcleo original.";
+ "core3ds.history" = "Recomendamos Nova3DS para recuperar la imagen y el sonido.";
+ "core3ds.receipt" = "Último borrado · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Elige la carpeta completa de la partida, un ZIP o un archivo main compatible de Pokémon.";
+ "save85.start" = "Comprueba el juego e inícialo normalmente tras importar. Cargar un estado anterior puede revertir tu progreso.";
+ "save85.meta" = "Faltan ajustes de guardado o son incompatibles. Guarda en el juego una vez o importa la carpeta data completa.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novedades de CartDeck 1.0.7";
++"whatsnew.107.title" = "Te presentamos Nova3DS";
++"whatsnew.107.body" = "El nuevo núcleo predeterminado de 3DS está diseñado para reducir los tirones al explorar zonas nuevas o ver efectos por primera vez. Se mantienen los núcleos elegidos para cada juego.";
++"whatsnew.107.jit" = "No requiere JIT ni sombreadores asíncronos.";
++"whatsnew.107.switch" = "Para cambiar a Azahar, ve a";
+--- a/pkg/apple/iOS/fi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fi.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Tähtää Wii-osoitinta hiirellä tai kosketuksella.";
+ 
+ "core3ds.title" = "3DS-ydin";
+-"core3ds.original" = "Alkuperäinen";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Jokaisella ytimellä on oma grafiikkavälimuisti tälle pelille. Tallennukset säilyvät tyhjennettäessä.";
+-"core3ds.clear" = "Tyhjennä välimuisti ja pelaa · %@";
++"core3ds.clear" = "Tyhjennä grafiikkavälimuisti · %@";
+ "core3ds.legacy" = "Suosittelemme alkuperäistä ydintä tälle vanhalle tallennukselle.";
+ "core3ds.history" = "Suosittelemme Nova3DSa kuvan ja äänen palauttamiseen.";
+ "core3ds.receipt" = "Viimeksi tyhjennetty · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Valitse koko tallennuskansio, ZIP tai tuettu Pokémonin main-tiedosto.";
+ "save85.start" = "Tarkista peli ja käynnistä se normaalisti tuonnin jälkeen. Vanhan tilan lataaminen voi perua edistymisen.";
+ "save85.meta" = "Tallennusasetukset puuttuvat tai eivät ole yhteensopivia. Tallenna pelissä kerran tai tuo koko data-kansio.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Uutta CartDeckin versiossa 1.0.7";
++"whatsnew.107.title" = "Tutustu Nova3DS-ytimeen";
++"whatsnew.107.body" = "Uusi 3DS-oletusydin on suunniteltu vähentämään nykimistä uusilla alueilla ja uusien tehosteiden näkyessä. Pelikohtaiset ydinvalintasi säilyvät.";
++"whatsnew.107.jit" = "JIT-käännöstä tai asynkronisia varjostimia ei tarvita.";
++"whatsnew.107.switch" = "Vaihda Azahariin tästä";
+--- a/pkg/apple/iOS/fr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/fr.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Visez le pointeur Wii à la souris ou au tactile.";
+ 
+ "core3ds.title" = "Cœur 3DS";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Chaque cœur a son propre cache graphique pour ce jeu. Vider le cache conserve les sauvegardes.";
+-"core3ds.clear" = "Vider le cache et jouer · %@";
++"core3ds.clear" = "Réinitialiser le cache graphique · %@";
+ "core3ds.legacy" = "Le cœur original est conseillé pour cette ancienne sauvegarde.";
+ "core3ds.history" = "Nova3DS est conseillé pour restaurer l’image et le son.";
+ "core3ds.receipt" = "Dernier nettoyage · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Sélectionnez le dossier de sauvegarde complet, un ZIP ou un fichier main Pokémon compatible.";
+ "save85.start" = "Vérifiez le jeu et lancez-le normalement après l’importation. Charger un ancien état peut annuler votre progression.";
+ "save85.meta" = "Paramètres de sauvegarde absents ou incompatibles. Sauvegardez une fois dans le jeu ou importez tout le dossier data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nouveautés de CartDeck 1.0.7";
++"whatsnew.107.title" = "Découvrez Nova3DS";
++"whatsnew.107.body" = "Le nouveau cœur 3DS par défaut est conçu pour limiter les saccades quand vous découvrez une zone ou un effet. Les cœurs choisis pour chaque jeu restent inchangés.";
++"whatsnew.107.jit" = "Ni JIT ni shaders asynchrones nécessaires.";
++"whatsnew.107.switch" = "Pour passer à Azahar, ouvrez";
+--- a/pkg/apple/iOS/hi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hi.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "माउस या टच से Wii पॉइंटर निशाना लगाएं।";
+ 
+ "core3ds.title" = "3DS कोर";
+-"core3ds.original" = "मूल";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "हर कोर के लिए इस गेम का ग्राफ़िक्स कैश अलग है। कैश साफ़ करने पर सेव सुरक्षित रहते हैं।";
+-"core3ds.clear" = "कैश साफ़ करें और खेलें · %@";
++"core3ds.clear" = "ग्राफ़िक्स कैश रीसेट करें · %@";
+ "core3ds.legacy" = "इस पुराने सेव के लिए मूल कोर का सुझाव है।";
+ "core3ds.history" = "चित्र और ध्वनि वापस पाने के लिए Nova3DS चुनें।";
+ "core3ds.receipt" = "पिछली सफ़ाई · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "पूरा सेव फ़ोल्डर, ZIP या समर्थित Pokémon main फ़ाइल चुनें।";
+ "save85.start" = "गेम जाँचें और इंपोर्ट के बाद सामान्य रूप से शुरू करें। पुरानी स्थिति लोड करने से प्रगति वापस जा सकती है।";
+ "save85.meta" = "सेव सेटिंग गायब हैं या मेल नहीं खातीं। गेम में एक बार सेव करें या पूरा data फ़ोल्डर इंपोर्ट करें।";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7 में नया क्या है";
++"whatsnew.107.title" = "Nova3DS से मिलें";
++"whatsnew.107.body" = "नया डिफ़ॉल्ट 3DS कोर इस तरह बनाया गया है कि नई जगहों पर जाने या नए इफ़ेक्ट दिखने पर गेम कम अटके। हर गेम के लिए आपने जो कोर चुना है, वह नहीं बदलेगा।";
++"whatsnew.107.jit" = "JIT या एसिंक्रोनस शेडर की ज़रूरत नहीं है।";
++"whatsnew.107.switch" = "Azahar पर स्विच करने के लिए यहाँ जाएँ";
+--- a/pkg/apple/iOS/hr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hr.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Usmjerite Wii pokazivač mišem ili dodirom.";
+ 
+ "core3ds.title" = "Jezgra 3DS";
+-"core3ds.original" = "Izvorna";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Svaka jezgra ima zasebnu grafičku predmemoriju za ovu igru. Spremanja ostaju nakon brisanja.";
+-"core3ds.clear" = "Očisti predmemoriju i igraj · %@";
++"core3ds.clear" = "Očisti grafičku predmemoriju · %@";
+ "core3ds.legacy" = "Za ovo starije spremanje preporučujemo izvornu jezgru.";
+ "core3ds.history" = "Za vraćanje slike i zvuka preporučujemo Nova3DS.";
+ "core3ds.receipt" = "Zadnje čišćenje · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Odaberite cijelu mapu spremanja, ZIP ili podržanu Pokémon datoteku main.";
+ "save85.start" = "Provjerite igru i nakon uvoza pokrenite je uobičajeno. Učitavanje starog stanja može poništiti napredak.";
+ "save85.meta" = "Postavke spremanja nedostaju ili nisu kompatibilne. Spremite igru jednom ili uvezite cijelu mapu data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novosti u aplikaciji CartDeck 1.0.7";
++"whatsnew.107.title" = "Upoznajte Nova3DS";
++"whatsnew.107.body" = "Nova zadana jezgra za 3DS osmišljena je za manje zastajkivanja pri istraživanju novih područja i prikazu novih efekata. Odabir jezgre za svaku igru ostaje isti.";
++"whatsnew.107.jit" = "Nisu potrebni JIT ni asinkroni shaderi.";
++"whatsnew.107.switch" = "Ovdje možete prijeći na Azahar";
+--- a/pkg/apple/iOS/hu.lproj/Localizable.strings
++++ b/pkg/apple/iOS/hu.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Célozz a Wii mutatóval egérrel vagy érintéssel.";
+ 
+ "core3ds.title" = "3DS-mag";
+-"core3ds.original" = "Eredeti";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "A játékhoz minden magnak külön grafikus gyorsítótára van. A törlés megőrzi a mentéseket.";
+-"core3ds.clear" = "Gyorsítótár törlése és játék · %@";
++"core3ds.clear" = "Grafikus gyorsítótár törlése · %@";
+ "core3ds.legacy" = "Ehhez a régi mentéshez az eredeti magot javasoljuk.";
+ "core3ds.history" = "A kép és a hang helyreállításához a Nova3DS ajánlott.";
+ "core3ds.receipt" = "Utolsó törlés · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Válaszd ki a teljes mentési mappát, egy ZIP-fájlt vagy egy támogatott Pokémon main fájlt.";
+ "save85.start" = "Ellenőrizd a játékot, és importálás után indítsd normál módon. Egy régebbi állapot betöltése visszavetheti a haladást.";
+ "save85.meta" = "Hiányzó vagy nem kompatibilis mentési beállítások. Ments egyszer a játékban, vagy importáld a teljes data mappát.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "A CartDeck 1.0.7 újdonságai";
++"whatsnew.107.title" = "Bemutatkozik a Nova3DS";
++"whatsnew.107.body" = "Az új alapértelmezett 3DS-mag célja, hogy kevésbé akadozzon a játék új területek felfedezésekor és új effektek megjelenésekor. A játékonként választott magok nem változnak.";
++"whatsnew.107.jit" = "Nincs szükség JIT-re vagy aszinkron shaderekre.";
++"whatsnew.107.switch" = "Itt válthatsz az Azaharra";
+--- a/pkg/apple/iOS/id.lproj/Localizable.strings
++++ b/pkg/apple/iOS/id.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Arahkan penunjuk Wii dengan mouse atau sentuhan.";
+ 
+ "core3ds.title" = "Inti 3DS";
+-"core3ds.original" = "Asli";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Setiap inti memiliki cache grafis sendiri untuk game ini. Menghapus cache tidak menghapus simpanan.";
+-"core3ds.clear" = "Hapus cache dan mainkan · %@";
++"core3ds.clear" = "Atur ulang cache grafis · %@";
+ "core3ds.legacy" = "Untuk simpanan lama ini, kami menyarankan inti asli.";
+ "core3ds.history" = "Gunakan Nova3DS untuk memulihkan gambar dan suara.";
+ "core3ds.receipt" = "Terakhir dihapus · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Pilih seluruh folder simpanan, ZIP, atau berkas main Pokémon yang didukung.";
+ "save85.start" = "Periksa game dan jalankan seperti biasa setelah impor. Memuat status lama dapat mengembalikan progres ke tahap sebelumnya.";
+ "save85.meta" = "Pengaturan simpanan tidak ada atau tidak cocok. Simpan sekali di game atau impor seluruh folder data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Yang baru di CartDeck 1.0.7";
++"whatsnew.107.title" = "Kenali Nova3DS";
++"whatsnew.107.body" = "Core bawaan 3DS yang baru dirancang untuk mengurangi tersendatnya permainan saat menjelajahi area baru atau melihat efek baru. Pilihan core untuk tiap game tetap sama.";
++"whatsnew.107.jit" = "Tidak perlu JIT atau shader asinkron.";
++"whatsnew.107.switch" = "Untuk beralih ke Azahar, buka";
+--- a/pkg/apple/iOS/it.lproj/Localizable.strings
++++ b/pkg/apple/iOS/it.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Punta il cursore Wii con mouse o tocco.";
+ 
+ "core3ds.title" = "Core 3DS";
+-"core3ds.original" = "Originale";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Ogni core ha una cache grafica separata per questo gioco. I salvataggi vengono conservati.";
+-"core3ds.clear" = "Svuota cache e gioca · %@";
++"core3ds.clear" = "Reimposta cache grafica · %@";
+ "core3ds.legacy" = "Per questo vecchio salvataggio consigliamo il core originale.";
+ "core3ds.history" = "Consigliamo Nova3DS per ripristinare immagini e audio.";
+ "core3ds.receipt" = "Ultima pulizia · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Scegli la cartella di salvataggio completa, uno ZIP o un file main di Pokémon compatibile.";
+ "save85.start" = "Controlla il gioco e avvialo normalmente dopo l’importazione. Caricare uno stato precedente può annullare i progressi.";
+ "save85.meta" = "Impostazioni di salvataggio assenti o incompatibili. Salva una volta nel gioco o importa tutta la cartella data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novità di CartDeck 1.0.7";
++"whatsnew.107.title" = "Scopri Nova3DS";
++"whatsnew.107.body" = "Il nuovo core predefinito per 3DS è pensato per ridurre gli scatti quando esplori nuove aree o vedi nuovi effetti. I core scelti per i singoli giochi restano invariati.";
++"whatsnew.107.jit" = "Non servono JIT né shader asincroni.";
++"whatsnew.107.switch" = "Per passare ad Azahar, vai su";
+--- a/pkg/apple/iOS/ja.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ja.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "マウスまたはタッチでWiiポインターを照準します。";
+ 
+ "core3ds.title" = "3DSコア";
+-"core3ds.original" = "従来版";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "グラフィックキャッシュはゲームとコアごとに独立しています。消去してもセーブは残ります。";
+-"core3ds.clear" = "キャッシュを消去して起動 · %@";
++"core3ds.clear" = "%@ · グラフィックキャッシュをリセット";
+ "core3ds.legacy" = "この古いセーブには従来版をおすすめします。";
+ "core3ds.history" = "映像と音声の復元にはNova3DSをおすすめします。";
+ "core3ds.receipt" = "前回の消去 · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "セーブフォルダ全体、ZIP、または対応するポケモンのmainを選んでください。";
+ "save85.start" = "ゲームを確認し、取り込み後は通常起動してください。古いステートを読み込むと進行が戻ることがあります。";
+ "save85.meta" = "セーブ設定がないか互換性がありません。ゲーム内で一度セーブするか、dataフォルダ全体を取り込んでください。";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7 の新機能";
++"whatsnew.107.title" = "Nova3DS が登場";
++"whatsnew.107.body" = "新しい標準の3DSコアは、初めてのエリアや演出で起きるカクつきを抑えるよう設計されています。ゲームごとに選んだコアはそのままです。";
++"whatsnew.107.jit" = "JIT も非同期シェーダーも不要です。";
++"whatsnew.107.switch" = "Azahar への切り替えはこちら";
+--- a/pkg/apple/iOS/ko.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ko.lproj/Localizable.strings
+@@ -3198,10 +3198,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "마우스 이동 또는 터치로 Wii 포인터를 조준합니다.";
+ 
+ "core3ds.title" = "3DS 코어";
+-"core3ds.original" = "기존 코어";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "이 게임의 그래픽 캐시는 코어마다 따로 쌓입니다. 선택한 코어의 캐시만 초기화하며 저장 기록은 유지됩니다.";
+-"core3ds.clear" = "%@ · 캐시 초기화 후 실행";
++"core3ds.clear" = "%@ · 그래픽 캐시 초기화";
+ "core3ds.legacy" = "이전 형식의 저장입니다. 저장 당시의 화면을 유지하려면 기존 코어를 권장합니다.";
+ "core3ds.history" = "이 저장의 화면과 소리를 이어서 재생하려면 Nova3DS를 권장합니다.";
+ "core3ds.receipt" = "마지막 초기화 · %@ · %@ · 실행 직전 캐시 파일 0개";
+@@ -3209,3 +3209,10 @@
+ "save85.invalid" = "게임과 저장 파일을 확인해 주세요. 게임 내 저장 폴더 전체, ZIP 또는 지원되는 포켓몬 main 파일을 선택해 주세요.";
+ "save85.start" = "이 게임에서 만든 저장인지 확인해 주세요. 가져온 뒤에는 게임을 처음부터 실행해 이어하기를 선택해 주세요. 이전 상태 저장을 불러오면 진행이 되돌아갈 수 있습니다.";
+ "save85.meta" = "저장 설정이 없거나 호환되지 않습니다. 게임에서 한 번 저장한 뒤 다시 시도하거나 data 폴더 전체를 가져와 주세요.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7 업데이트";
++"whatsnew.107.title" = "Nova3DS를 소개합니다";
++"whatsnew.107.body" = "이제 3DS 게임은 기본으로 Nova3DS를 사용합니다. 새 지역에 들어가거나 기술을 처음 쓸 때 끊김을 줄이도록 설계했습니다. 게임별로 선택한 코어는 그대로 유지됩니다.";
++"whatsnew.107.jit" = "JIT나 비동기 셰이더 없이도 실행됩니다.";
++"whatsnew.107.switch" = "Azahar로 바꾸려면";
+--- a/pkg/apple/iOS/ms.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ms.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Halakan penunjuk Wii dengan tetikus atau sentuhan.";
+ 
+ "core3ds.title" = "Teras 3DS";
+-"core3ds.original" = "Asal";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Setiap teras mempunyai cache grafik sendiri untuk permainan ini. Simpanan dikekalkan apabila cache dikosongkan.";
+-"core3ds.clear" = "Kosongkan cache dan main · %@";
++"core3ds.clear" = "Tetapkan semula cache grafik · %@";
+ "core3ds.legacy" = "Teras asal disyorkan untuk simpanan lama ini.";
+ "core3ds.history" = "Nova3DS disyorkan untuk memulihkan grafik dan bunyi.";
+ "core3ds.receipt" = "Terakhir dikosongkan · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Pilih seluruh folder simpanan, ZIP atau fail main Pokémon yang disokong.";
+ "save85.start" = "Semak permainan dan mulakan seperti biasa selepas import. Memuatkan keadaan lama boleh mengundurkan kemajuan.";
+ "save85.meta" = "Tetapan simpanan tiada atau tidak serasi. Simpan sekali dalam permainan atau import seluruh folder data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Yang baharu dalam CartDeck 1.0.7";
++"whatsnew.107.title" = "Kenali Nova3DS";
++"whatsnew.107.body" = "Teras lalai 3DS yang baharu direka untuk mengurangkan gangguan kelancaran ketika anda meneroka kawasan baharu atau melihat kesan baharu. Pilihan teras bagi setiap permainan dikekalkan.";
++"whatsnew.107.jit" = "JIT atau pelorek tak segerak tidak diperlukan.";
++"whatsnew.107.switch" = "Untuk beralih ke Azahar, buka";
+--- a/pkg/apple/iOS/nb.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nb.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Sikt Wii-pekeren med mus eller berøring.";
+ 
+ "core3ds.title" = "3DS-kjerne";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Hver kjerne har egen grafikkbuffer for dette spillet. Lagrede spill beholdes når bufferen tømmes.";
+-"core3ds.clear" = "Tøm buffer og spill · %@";
++"core3ds.clear" = "Nullstill grafikkbuffer · %@";
+ "core3ds.legacy" = "Vi anbefaler den opprinnelige kjernen for dette eldre lagrede spillet.";
+ "core3ds.history" = "Vi anbefaler Nova3DS for å gjenopprette bilde og lyd.";
+ "core3ds.receipt" = "Sist tømt · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Velg hele mappen med det lagrede spillet, en ZIP-fil eller en støttet Pokémon-fil kalt main.";
+ "save85.start" = "Sjekk spillet og start som vanlig etter import. Hvis du laster inn en eldre tilstand, kan du miste fremdrift.";
+ "save85.meta" = "Lagringsinnstillingene mangler eller er inkompatible. Lagre én gang i spillet eller importer hele mappen data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nytt i CartDeck 1.0.7";
++"whatsnew.107.title" = "Møt Nova3DS";
++"whatsnew.107.body" = "Den nye standardkjernen for 3DS er laget for å redusere hakking når du utforsker nye områder eller ser nye effekter. Kjernevalgene dine for hvert spill beholdes.";
++"whatsnew.107.jit" = "Krever verken JIT eller asynkrone shadere.";
++"whatsnew.107.switch" = "Bytt til Azahar her";
+--- a/pkg/apple/iOS/nl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/nl.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Richt de Wii-aanwijzer met muis of aanraking.";
+ 
+ "core3ds.title" = "3DS-kern";
+-"core3ds.original" = "Origineel";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Elke kern heeft voor dit spel een eigen grafische cache. Bij het wissen blijven opgeslagen spellen behouden.";
+-"core3ds.clear" = "Cache wissen en spelen · %@";
++"core3ds.clear" = "Grafische cache wissen · %@";
+ "core3ds.legacy" = "Voor dit oudere opgeslagen spel raden we de originele kern aan.";
+ "core3ds.history" = "We raden Nova3DS aan om beeld en geluid te herstellen.";
+ "core3ds.receipt" = "Laatst gewist · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Selecteer de volledige opslagmap, een ZIP of een ondersteund Pokémon-bestand met de naam main.";
+ "save85.start" = "Controleer het spel en start het na het importeren normaal. Een oudere status laden kan je voortgang terugzetten.";
+ "save85.meta" = "De opslaginstellingen ontbreken of zijn niet compatibel. Sla het spel eenmaal op of importeer de hele map data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nieuw in CartDeck 1.0.7";
++"whatsnew.107.title" = "Maak kennis met Nova3DS";
++"whatsnew.107.body" = "De nieuwe standaardcore voor 3DS is ontworpen om haperingen in nieuwe gebieden en bij nieuwe effecten te verminderen. De core die je per game hebt gekozen blijft behouden.";
++"whatsnew.107.jit" = "Geen JIT of asynchrone shaders nodig.";
++"whatsnew.107.switch" = "Ga voor Azahar naar";
+--- a/pkg/apple/iOS/pl.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pl.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Celuj wskaźnikiem Wii myszą lub dotykiem.";
+ 
+ "core3ds.title" = "Rdzeń 3DS";
+-"core3ds.original" = "Oryginalny";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Każdy rdzeń ma własną pamięć podręczną grafiki tej gry. Wyczyszczenie jej zachowa zapisy.";
+-"core3ds.clear" = "Wyczyść pamięć i graj · %@";
++"core3ds.clear" = "Wyczyść pamięć podręczną grafiki · %@";
+ "core3ds.legacy" = "Do tego starego zapisu zalecamy oryginalny rdzeń.";
+ "core3ds.history" = "Aby przywrócić obraz i dźwięk, zalecamy Nova3DS.";
+ "core3ds.receipt" = "Ostatnie czyszczenie · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Wybierz cały folder zapisu, ZIP lub obsługiwany plik main Pokémon.";
+ "save85.start" = "Sprawdź grę i uruchom ją normalnie po imporcie. Wczytanie starszego stanu może cofnąć postępy.";
+ "save85.meta" = "Brak ustawień zapisu lub są niezgodne. Zapisz grę raz lub zaimportuj cały folder data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nowości w CartDeck 1.0.7";
++"whatsnew.107.title" = "Poznaj Nova3DS";
++"whatsnew.107.body" = "Nowy domyślny rdzeń 3DS ma ograniczyć przycięcia podczas odkrywania nowych obszarów i wyświetlania nowych efektów. Rdzenie wybrane dla poszczególnych gier pozostają bez zmian.";
++"whatsnew.107.jit" = "JIT i asynchroniczne shadery nie są wymagane.";
++"whatsnew.107.switch" = "Aby przełączyć się na Azahar, przejdź do";
+--- a/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
++++ b/pkg/apple/iOS/pt-BR.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Mire o ponteiro Wii com mouse ou toque.";
+ 
+ "core3ds.title" = "Núcleo de 3DS";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Cada núcleo tem seu próprio cache gráfico para este jogo. Limpar o cache mantém os jogos salvos.";
+-"core3ds.clear" = "Limpar cache e jogar · %@";
++"core3ds.clear" = "Redefinir cache gráfico · %@";
+ "core3ds.legacy" = "Recomendamos o núcleo original para este salvamento antigo.";
+ "core3ds.history" = "Recomendamos Nova3DS para restaurar a imagem e o som.";
+ "core3ds.receipt" = "Última limpeza · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Escolha a pasta completa do jogo salvo, um ZIP ou um arquivo main de Pokémon compatível.";
+ "save85.start" = "Confira o jogo e inicie normalmente após importar. Carregar um estado anterior pode desfazer seu progresso.";
+ "save85.meta" = "Configurações de salvamento ausentes ou incompatíveis. Salve no jogo uma vez ou importe a pasta data inteira.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novidades do CartDeck 1.0.7";
++"whatsnew.107.title" = "Conheça o Nova3DS";
++"whatsnew.107.body" = "O novo núcleo padrão do 3DS foi desenvolvido para reduzir os engasgos ao explorar novas áreas ou ver novos efeitos. Os núcleos escolhidos para cada jogo continuam os mesmos.";
++"whatsnew.107.jit" = "Não requer JIT nem shaders assíncronos.";
++"whatsnew.107.switch" = "Para mudar para o Azahar, acesse";
+--- a/pkg/apple/iOS/ro.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ro.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Țintește cursorul Wii cu mouse-ul sau atingerea.";
+ 
+ "core3ds.title" = "Nucleu 3DS";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Fiecare nucleu are propria memorie cache grafică pentru acest joc. Golirea ei păstrează salvările.";
+-"core3ds.clear" = "Golește memoria cache și joacă · %@";
++"core3ds.clear" = "Resetează memoria cache grafică · %@";
+ "core3ds.legacy" = "Pentru această salvare veche recomandăm nucleul original.";
+ "core3ds.history" = "Recomandăm Nova3DS pentru a restabili imaginea și sunetul.";
+ "core3ds.receipt" = "Ultima golire · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Alege întregul dosar al salvării, un ZIP sau un fișier main Pokémon compatibil.";
+ "save85.start" = "Verifică jocul și pornește-l normal după import. Încărcarea unei stări mai vechi poate anula progresul.";
+ "save85.meta" = "Setările de salvare lipsesc sau sunt incompatibile. Salvează o dată în joc sau importă întregul dosar data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Noutăți în CartDeck 1.0.7";
++"whatsnew.107.title" = "Descoperă Nova3DS";
++"whatsnew.107.body" = "Noul nucleu implicit pentru 3DS este conceput să reducă sacadările când explorezi zone noi sau vezi efecte noi. Se păstrează nucleele alese pentru fiecare joc.";
++"whatsnew.107.jit" = "Nu sunt necesare JIT sau shadere asincrone.";
++"whatsnew.107.switch" = "Pentru a trece la Azahar, accesează";
+--- a/pkg/apple/iOS/ru.lproj/Localizable.strings
++++ b/pkg/apple/iOS/ru.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Наводите указатель Wii мышью или касанием.";
+ 
+ "core3ds.title" = "Ядро 3DS";
+-"core3ds.original" = "Исходное";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "У каждого ядра свой графический кэш для этой игры. При очистке сохранения останутся.";
+-"core3ds.clear" = "Очистить кэш и играть · %@";
++"core3ds.clear" = "Сбросить кэш графики · %@";
+ "core3ds.legacy" = "Для этого старого сохранения рекомендуем исходное ядро.";
+ "core3ds.history" = "Для восстановления графики и звука рекомендуем Nova3DS.";
+ "core3ds.receipt" = "Последняя очистка · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Выберите всю папку сохранения, ZIP или поддерживаемый файл main Pokémon.";
+ "save85.start" = "Проверьте игру и запустите её как обычно после импорта. Загрузка старого состояния может отменить прогресс.";
+ "save85.meta" = "Настройки сохранения отсутствуют или несовместимы. Сохранитесь в игре или импортируйте всю папку data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Что нового в CartDeck 1.0.7";
++"whatsnew.107.title" = "Знакомьтесь, Nova3DS";
++"whatsnew.107.body" = "Новое ядро 3DS по умолчанию призвано уменьшить рывки при входе в новые локации и появлении новых эффектов. Ядра, выбранные для отдельных игр, останутся прежними.";
++"whatsnew.107.jit" = "JIT и асинхронные шейдеры не требуются.";
++"whatsnew.107.switch" = "Переключиться на Azahar можно здесь";
+--- a/pkg/apple/iOS/sk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sk.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Mierte ukazovateľom Wii myšou alebo dotykom.";
+ 
+ "core3ds.title" = "Jadro 3DS";
+-"core3ds.original" = "Pôvodné";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Každé jadro má vlastnú grafickú vyrovnávaciu pamäť pre túto hru. Vymazaním sa uložené hry zachovajú.";
+-"core3ds.clear" = "Vymazať pamäť a hrať · %@";
++"core3ds.clear" = "Vymazať grafickú vyrovnávaciu pamäť · %@";
+ "core3ds.legacy" = "Pre túto staršiu pozíciu odporúčame pôvodné jadro.";
+ "core3ds.history" = "Na obnovenie obrazu a zvuku odporúčame Nova3DS.";
+ "core3ds.receipt" = "Posledné vymazanie · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Vyberte celý priečinok uloženej hry, ZIP alebo podporovaný súbor main hry Pokémon.";
+ "save85.start" = "Skontrolujte hru a po importe ju spustite bežným spôsobom. Načítanie starého stavu môže vrátiť postup späť.";
+ "save85.meta" = "Nastavenia ukladania chýbajú alebo sú nekompatibilné. Uložte hru raz alebo importujte celý priečinok data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Novinky v CartDecku 1.0.7";
++"whatsnew.107.title" = "Predstavujeme Nova3DS";
++"whatsnew.107.body" = "Nové predvolené jadro pre 3DS má obmedziť trhanie obrazu pri objavovaní nových oblastí a efektov. Výber jadra pre jednotlivé hry sa nemení.";
++"whatsnew.107.jit" = "JIT ani asynchrónne shadery nie sú potrebné.";
++"whatsnew.107.switch" = "Na Azahar prepnete tu";
+--- a/pkg/apple/iOS/sv.lproj/Localizable.strings
++++ b/pkg/apple/iOS/sv.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Sikta Wii-pekaren med mus eller pekskärm.";
+ 
+ "core3ds.title" = "3DS-kärna";
+-"core3ds.original" = "Original";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Varje kärna har en egen grafikcache för spelet. Sparade spel finns kvar när cachen rensas.";
+-"core3ds.clear" = "Rensa cache och spela · %@";
++"core3ds.clear" = "Rensa grafikcache · %@";
+ "core3ds.legacy" = "Vi rekommenderar originalkärnan för den äldre sparfilen.";
+ "core3ds.history" = "Vi rekommenderar Nova3DS för att återställa bild och ljud.";
+ "core3ds.receipt" = "Senaste rensning · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Välj hela sparmappen, en ZIP-fil eller en Pokémon-fil med namnet main som stöds.";
+ "save85.start" = "Kontrollera spelet och starta som vanligt efter importen. Ett gammalt sparat tillstånd kan återställa tidigare framsteg.";
+ "save85.meta" = "Sparinställningar saknas eller är inkompatibla. Spara en gång i spelet eller importera hela mappen data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Nytt i CartDeck 1.0.7";
++"whatsnew.107.title" = "Möt Nova3DS";
++"whatsnew.107.body" = "Den nya standardkärnan för 3DS är utformad för att minska hack när du utforskar nya områden eller ser nya effekter. Dina val av kärna för varje spel finns kvar.";
++"whatsnew.107.jit" = "Kräver varken JIT eller asynkrona shaders.";
++"whatsnew.107.switch" = "Byt till Azahar här";
+--- a/pkg/apple/iOS/th.lproj/Localizable.strings
++++ b/pkg/apple/iOS/th.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "เล็งเคอร์เซอร์ Wii ด้วยเมาส์หรือการแตะ";
+ 
+ "core3ds.title" = "คอร์ 3DS";
+-"core3ds.original" = "ดั้งเดิม";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "แต่ละคอร์มีแคชกราฟิกแยกกันสำหรับเกมนี้ การล้างแคชจะเก็บเซฟไว้";
+-"core3ds.clear" = "ล้างแคชและเล่น · %@";
++"core3ds.clear" = "รีเซ็ตแคชกราฟิก · %@";
+ "core3ds.legacy" = "แนะนำคอร์ดั้งเดิมสำหรับเซฟเก่านี้";
+ "core3ds.history" = "แนะนำ Nova3DS เพื่อกู้คืนภาพและเสียง";
+ "core3ds.receipt" = "ล้างล่าสุด · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "เลือกทั้งโฟลเดอร์เซฟ ไฟล์ ZIP หรือไฟล์ main ของโปเกมอนที่รองรับ";
+ "save85.start" = "ตรวจสอบเกมและเปิดเกมตามปกติหลังนำเข้า การโหลดสถานะเก่าอาจทำให้ความคืบหน้าย้อนกลับ";
+ "save85.meta" = "ไม่มีการตั้งค่าเซฟหรือไม่รองรับ โปรดบันทึกในเกมหนึ่งครั้งหรือนำเข้าทั้งโฟลเดอร์ data";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "มีอะไรใหม่ใน CartDeck 1.0.7";
++"whatsnew.107.title" = "รู้จักกับ Nova3DS";
++"whatsnew.107.body" = "คอร์เริ่มต้นใหม่สำหรับ 3DS ออกแบบมาเพื่อลดอาการกระตุกเมื่อสำรวจพื้นที่ใหม่หรือเห็นเอฟเฟกต์ใหม่ โดยยังคงใช้คอร์ที่คุณเลือกไว้สำหรับแต่ละเกม";
++"whatsnew.107.jit" = "ไม่ต้องใช้ JIT หรือเชดเดอร์แบบอะซิงโครนัส";
++"whatsnew.107.switch" = "หากต้องการเปลี่ยนไปใช้ Azahar ให้ไปที่";
+--- a/pkg/apple/iOS/tr.lproj/Localizable.strings
++++ b/pkg/apple/iOS/tr.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Wii işaretçisini fare veya dokunma ile yönlendirin.";
+ 
+ "core3ds.title" = "3DS çekirdeği";
+-"core3ds.original" = "Orijinal";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Bu oyun için her çekirdeğin ayrı grafik önbelleği vardır. Temizleme kayıtları korur.";
+-"core3ds.clear" = "Önbelleği temizle ve oyna · %@";
++"core3ds.clear" = "Grafik önbelleğini sıfırla · %@";
+ "core3ds.legacy" = "Bu eski kayıt için orijinal çekirdeği öneriyoruz.";
+ "core3ds.history" = "Görüntü ve sesi geri yüklemek için Nova3DS önerilir.";
+ "core3ds.receipt" = "Son temizleme · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Kayıt klasörünün tamamını, bir ZIP veya desteklenen bir Pokémon main dosyasını seçin.";
+ "save85.start" = "Oyunu kontrol edin ve içe aktardıktan sonra normal şekilde başlatın. Eski bir durumu yüklemek ilerlemenizi geri alabilir.";
+ "save85.meta" = "Kayıt ayarları eksik veya uyumsuz. Oyunda bir kez kaydedin veya data klasörünün tamamını içe aktarın.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7’de yenilikler";
++"whatsnew.107.title" = "Nova3DS ile tanışın";
++"whatsnew.107.body" = "Yeni varsayılan 3DS çekirdeği, yeni bölgeleri keşfederken veya yeni efektler görürken takılmaları azaltmak için tasarlandı. Oyunlara özel çekirdek seçimleriniz korunur.";
++"whatsnew.107.jit" = "JIT veya eşzamansız gölgelendirici gerekmez.";
++"whatsnew.107.switch" = "Azahar’a geçmek için şu yolu izleyin";
+--- a/pkg/apple/iOS/uk.lproj/Localizable.strings
++++ b/pkg/apple/iOS/uk.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Наводьте вказівник Wii мишею або дотиком.";
+ 
+ "core3ds.title" = "Ядро 3DS";
+-"core3ds.original" = "Початкове";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Кожне ядро має окремий графічний кеш для цієї гри. Після очищення збереження залишаться.";
+-"core3ds.clear" = "Очистити кеш і грати · %@";
++"core3ds.clear" = "Очистити кеш графіки · %@";
+ "core3ds.legacy" = "Для цього старого збереження радимо початкове ядро.";
+ "core3ds.history" = "Для відновлення графіки та звуку радимо Nova3DS.";
+ "core3ds.receipt" = "Останнє очищення · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Виберіть усю папку збереження, ZIP або підтримуваний файл main Pokémon.";
+ "save85.start" = "Перевірте гру й запустіть її як завжди після імпорту. Завантаження старого стану може скасувати прогрес.";
+ "save85.meta" = "Налаштування збереження відсутні або несумісні. Збережіться у грі або імпортуйте всю папку data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Що нового в CartDeck 1.0.7";
++"whatsnew.107.title" = "Знайомтеся, Nova3DS";
++"whatsnew.107.body" = "Нове стандартне ядро 3DS покликане зменшити підвисання під час переходу до нових локацій і появи нових ефектів. Вибрані для окремих ігор ядра не зміняться.";
++"whatsnew.107.jit" = "JIT і асинхронні шейдери не потрібні.";
++"whatsnew.107.switch" = "Перейти на Azahar можна тут";
+--- a/pkg/apple/iOS/vi.lproj/Localizable.strings
++++ b/pkg/apple/iOS/vi.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "Ngắm con trỏ Wii bằng chuột hoặc cảm ứng.";
+ 
+ "core3ds.title" = "Lõi 3DS";
+-"core3ds.original" = "Gốc";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "Mỗi lõi có bộ nhớ đệm đồ họa riêng cho trò chơi này. Xóa bộ nhớ đệm vẫn giữ bản lưu.";
+-"core3ds.clear" = "Xóa bộ nhớ đệm và chơi · %@";
++"core3ds.clear" = "Đặt lại bộ nhớ đệm đồ họa · %@";
+ "core3ds.legacy" = "Nên dùng lõi gốc cho bản lưu cũ này.";
+ "core3ds.history" = "Nên dùng Nova3DS để khôi phục hình ảnh và âm thanh.";
+ "core3ds.receipt" = "Lần xóa gần nhất · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "Chọn toàn bộ thư mục lưu, ZIP hoặc tệp main Pokémon được hỗ trợ.";
+ "save85.start" = "Kiểm tra trò chơi và khởi động bình thường sau khi nhập. Tải trạng thái cũ có thể làm mất tiến trình mới.";
+ "save85.meta" = "Thiếu cài đặt lưu hoặc cài đặt không tương thích. Hãy lưu một lần trong trò chơi hoặc nhập cả thư mục data.";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "Có gì mới trong CartDeck 1.0.7";
++"whatsnew.107.title" = "Khám phá Nova3DS";
++"whatsnew.107.body" = "Lõi 3DS mặc định mới được thiết kế để giảm giật hình khi bạn khám phá khu vực mới hoặc thấy hiệu ứng mới. Lựa chọn lõi cho từng trò chơi vẫn được giữ nguyên.";
++"whatsnew.107.jit" = "Không cần JIT hay trình đổ bóng bất đồng bộ.";
++"whatsnew.107.switch" = "Để chuyển sang Azahar, hãy vào";
+--- a/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hans.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "使用鼠标或触控瞄准 Wii 指针。";
+ 
+ "core3ds.title" = "3DS 核心";
+-"core3ds.original" = "原版";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "每个游戏的各核心使用独立的图形缓存。清除缓存会保留存档。";
+-"core3ds.clear" = "清除缓存并启动 · %@";
++"core3ds.clear" = "%@ · 重置图形缓存";
+ "core3ds.legacy" = "建议用原版核心读取此旧存档。";
+ "core3ds.history" = "建议使用 Nova3DS 恢复画面和声音。";
+ "core3ds.receipt" = "上次清除 · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "请选择完整的游戏存档文件夹、ZIP 或受支持的宝可梦 main 文件。";
+ "save85.start" = "请核对游戏，导入后正常启动。加载旧即时存档可能导致进度回退。";
+ "save85.meta" = "存档设置缺失或不兼容。请先在游戏内保存一次，或导入整个 data 文件夹。";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7 更新内容";
++"whatsnew.107.title" = "认识 Nova3DS";
++"whatsnew.107.body" = "新的 3DS 默认核心旨在减少首次进入新区域或出现新特效时的卡顿。你为各个游戏单独选择的核心保持不变。";
++"whatsnew.107.jit" = "无需 JIT 或异步着色器。";
++"whatsnew.107.switch" = "如需切换到 Azahar，请前往";
+--- a/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
++++ b/pkg/apple/iOS/zh-Hant.lproj/Localizable.strings
+@@ -3194,10 +3194,10 @@
+ "mouse.guide.extra.wii_aim_touch" = "使用滑鼠或觸控瞄準 Wii 指標。";
+ 
+ "core3ds.title" = "3DS 核心";
+-"core3ds.original" = "原版";
++"core3ds.original" = "Azahar";
+ "core3ds.neo" = "Nova3DS";
+ "core3ds.hint" = "每款遊戲的各個核心都有獨立的圖形快取。清除快取會保留存檔。";
+-"core3ds.clear" = "清除快取並啟動 · %@";
++"core3ds.clear" = "%@ · 重置圖形快取";
+ "core3ds.legacy" = "建議用原版核心讀取此舊存檔。";
+ "core3ds.history" = "建議使用 Nova3DS 還原畫面與聲音。";
+ "core3ds.receipt" = "上次清除 · %@ · %@";
+@@ -3205,3 +3205,10 @@
+ "save85.invalid" = "請選擇完整的遊戲存檔資料夾、ZIP 或支援的寶可夢 main 檔案。";
+ "save85.start" = "請核對遊戲，匯入後正常啟動。載入舊即時存檔可能讓進度倒退。";
+ "save85.meta" = "存檔設定遺失或不相容。請先在遊戲內儲存一次，或匯入整個 data 資料夾。";
++
++/* Nova3DS announcement */
++"whatsnew.107.badge" = "CartDeck 1.0.7 更新內容";
++"whatsnew.107.title" = "認識 Nova3DS";
++"whatsnew.107.body" = "全新的 3DS 預設核心旨在減少首次進入新區域或出現新特效時的卡頓。你為各款遊戲選擇的核心會維持不變。";
++"whatsnew.107.jit" = "不需要 JIT 或非同步著色器。";
++"whatsnew.107.switch" = "若要切換至 Azahar，請前往";
+--- a/pkg/apple/make-frameworks.sh
++++ b/pkg/apple/make-frameworks.sh
+@@ -177,6 +177,7 @@
+     if [ -d "${SRCROOT}/multisystem" ] ; then
+         RESOURCE_DIR="${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/multisystem"
+         mkdir -p "$RESOURCE_DIR"
++        cp "${SRCROOT}/multisystem/Nova3DS.png" "$RESOURCE_DIR/Nova3DS.png" || exit 1
+         if [ "$PRODUCT_BUNDLE_IDENTIFIER" = "com.juha.threeds" ] ; then
+             python3 - "${SRCROOT}/multisystem/cores.json" "$RESOURCE_DIR/cores.json" \
+                     "${APPSTORE_BUILD:-}" "${CARTDECK_GAMECUBE_PREVIEW:-0}" "${CARTDECK_DOLPHIN_RELEASE:-0}" <<'PY' || exit 1
+--- a/ui/drivers/cocoa/three_ds_companion.m
++++ b/ui/drivers/cocoa/three_ds_companion.m
+@@ -1943,9 +1943,13 @@
+ static CGRect ra_threeds_notice_screen;
+ static NSTimeInterval ra_threeds_pending_notice_duration;
+ 
+-@interface RAUndoPill : UIButton
++@interface RAUndoPill : UIControl
+ @property(nonatomic) uint64_t ticket;
+ @property(nonatomic) CGFloat available;
++@property(nonatomic, strong) UIVisualEffectView *blurView;
++@property(nonatomic, strong) UILabel *statusLabel;
++@property(nonatomic, strong) UIView *actionChip;
++@property(nonatomic, strong) UILabel *actionLabel;
+ @property(nonatomic, strong) UIView *timerLine;
+ @end
+ 
+@@ -1964,13 +1968,25 @@
+ {
+    if (self != ra_undo_pill) return;
+    self.userInteractionEnabled = NO;
+-   [UIView animateWithDuration:UIAccessibilityIsReduceMotionEnabled() ? 0 : 0.16
+-      animations:^{ self.alpha = 0; }
+-      completion:^(BOOL finished) { if (self == ra_undo_pill) ra_undo_hide(); }];
++   BOOL reduce = UIAccessibilityIsReduceMotionEnabled();
++   [UIView animateWithDuration:reduce ? 0 : 0.18
++      animations:^{
++         self.alpha = 0;
++         if (!reduce) self.transform = CGAffineTransformMakeTranslation(0, -6);
++      }
++      completion:^(BOOL finished) {
++         (void)finished;
++         if (self == ra_undo_pill) ra_undo_hide();
++      }];
+ }
+ - (void)restoreTapped
+ {
+    if (self == ra_undo_pill) ra_undo_restore(self.ticket);
++}
++- (void)setHighlighted:(BOOL)highlighted
++{
++   [super setHighlighted:highlighted];
++   self.actionChip.alpha = highlighted ? 0.72 : 1.0;
+ }
+ - (void)placeInScreen:(CGRect)screen
+ {
+@@ -1978,26 +1994,73 @@
+    if (self.available != width)
+    {
+       self.available = width;
+-      UIFont *font = [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold];
+-      UIColor *mint = [UIColor colorWithRed:0.44 green:0.96 blue:0.83 alpha:1];
+-      NSString *loaded = CDLoc(@"comp.hud.loaded", @"Loaded ✓");
+-      NSString *undo = CDLoc(@"undo.action", @"Undo");
+-      NSMutableAttributedString *s = [[NSMutableAttributedString alloc] initWithString:
+-         [loaded stringByAppendingString:@"   ·   "] attributes:@{NSFontAttributeName:font, NSForegroundColorAttributeName:UIColor.whiteColor}];
+-      NSAttributedString *action = [[NSAttributedString alloc] initWithString:undo
+-         attributes:@{NSFontAttributeName:font, NSForegroundColorAttributeName:mint}];
+-      [s appendAttributedString:action];
+-      NSAttributedString *title = s.size.width + 26 <= width ? s : action;
+-      [self setAttributedTitle:title forState:UIControlStateNormal];
+-      self.bounds = CGRectMake(0, 0, MIN(width, ceil(title.size.width) + 26), 32);
+-      self.timerLine.bounds = CGRectMake(0, 0, self.bounds.size.width, 1.5);
+-      self.timerLine.center = CGPointMake(self.bounds.size.width / 2, 31);
+-   }
+-   self.center = CGPointMake(CGRectGetMaxX(screen) - 8 - self.bounds.size.width / 2, CGRectGetMinY(screen) + 24);
++      UIColor *mint = [UIColor colorWithRed:0.37 green:0.92 blue:0.83 alpha:1.0]; /* #5EEAD4 */
++      UIColor *onMint = [UIColor colorWithRed:0.035 green:0.086 blue:0.082 alpha:1.0]; /* #091615 */
++      UIColor *okGreen = [UIColor colorWithRed:0.29 green:0.87 blue:0.50 alpha:1.0]; /* #4ADE80 */
++
++      NSString *rawLoaded = CDLoc(@"comp.hud.loaded", @"Loaded ✓");
++      NSString *cleanLoaded = [[rawLoaded stringByReplacingOccurrencesOfString:@"✓" withString:@""]
++         stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
++      if (!cleanLoaded.length) cleanLoaded = @"Loaded";
++
++      UIFont *stFont = [UIFont systemFontOfSize:11.8 weight:UIFontWeightBold];
++      NSMutableAttributedString *stAttr = [[NSMutableAttributedString alloc] initWithString:@"✓ "
++         attributes:@{ NSFontAttributeName: [UIFont systemFontOfSize:12.0 weight:UIFontWeightHeavy], NSForegroundColorAttributeName: okGreen }];
++      [stAttr appendAttributedString:[[NSAttributedString alloc] initWithString:cleanLoaded
++         attributes:@{ NSFontAttributeName: stFont, NSForegroundColorAttributeName: [UIColor colorWithWhite:1.0 alpha:0.94] }]];
++      self.statusLabel.attributedText = stAttr;
++      [self.statusLabel sizeToFit];
++
++      /* Action chip: [↺ Undo] */
++      UIFont *actFont = [UIFont systemFontOfSize:11.5 weight:UIFontWeightHeavy];
++      UIImage *uImg = [[UIImage systemImageNamed:@"arrow.uturn.backward"
++         withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:10.5 weight:UIFontWeightBold]]
++         imageWithTintColor:onMint renderingMode:UIImageRenderingModeAlwaysOriginal];
++      NSMutableAttributedString *actAttr = [[NSMutableAttributedString alloc] init];
++      if (uImg)
++      {
++         NSTextAttachment *att = [[NSTextAttachment alloc] init];
++         att.image = uImg;
++         att.bounds = CGRectMake(0, -1.5, uImg.size.width, uImg.size.height);
++         [actAttr appendAttributedString:[NSAttributedString attributedStringWithAttachment:att]];
++         [actAttr appendAttributedString:[[NSAttributedString alloc] initWithString:@" " attributes:@{ NSFontAttributeName: actFont }]];
++      }
++      [actAttr appendAttributedString:[[NSAttributedString alloc] initWithString:CDLoc(@"undo.action", @"Undo")
++         attributes:@{ NSFontAttributeName: actFont, NSForegroundColorAttributeName: onMint }]];
++      self.actionLabel.attributedText = actAttr;
++      [self.actionLabel sizeToFit];
++
++      const CGFloat pillH = 36.0;
++      const CGFloat chipH = 26.0;
++      CGFloat chipW = MIN(width - 10.0, ceil(self.actionLabel.bounds.size.width) + 18.0);
++      CGFloat stW = ceil(self.statusLabel.bounds.size.width);
++      CGFloat fullW = 11.0 + stW + 8.0 + chipW + 5.0;
++      BOOL showStatus = (fullW <= width);
++      CGFloat finalW = showStatus ? fullW : MIN(width, chipW + 10.0);
++
++      self.bounds = CGRectMake(0, 0, finalW, pillH);
++      self.blurView.frame = self.bounds;
++      self.statusLabel.hidden = !showStatus;
++      if (showStatus)
++         self.statusLabel.frame = CGRectMake(11.0, (pillH - self.statusLabel.bounds.size.height) * 0.5, stW, self.statusLabel.bounds.size.height);
++      self.actionChip.backgroundColor = mint;
++      self.actionChip.frame = CGRectMake(finalW - 5.0 - chipW, (pillH - chipH) * 0.5, chipW, chipH);
++      self.actionChip.layer.cornerRadius = chipH * 0.5;
++      self.actionLabel.frame = CGRectMake((chipW - self.actionLabel.bounds.size.width) * 0.5,
++                                          (chipH - self.actionLabel.bounds.size.height) * 0.5,
++                                          self.actionLabel.bounds.size.width, self.actionLabel.bounds.size.height);
++
++      /* Left-anchored 2pt timer bar that smoothly depletes right-to-left */
++      self.timerLine.layer.anchorPoint = CGPointMake(0.0, 0.5);
++      self.timerLine.bounds = CGRectMake(0, 0, finalW, 2.0);
++      self.timerLine.layer.position = CGPointMake(0.0, pillH - 1.0);
++   }
++   self.center = CGPointMake(CGRectGetMaxX(screen) - 8 - self.bounds.size.width / 2, CGRectGetMinY(screen) + 26);
+ }
+ - (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent *)event
+ {
+-   return CGRectContainsPoint(CGRectInset(self.bounds, 0, -6), p);
++   (void)event;
++   return CGRectContainsPoint(CGRectInset(self.bounds, -4, -6), p);
+ }
+ @end
+ 
+@@ -2017,31 +2080,63 @@
+    RAUndoPill *pill = [[RAUndoPill alloc] initWithFrame:CGRectZero];
+    ra_undo_pill = pill;
+    pill.ticket = ra_undo_ticket;
+-   pill.titleLabel.adjustsFontSizeToFitWidth = YES;
+    pill.accessibilityLabel = CDLoc(@"comp.row.undo_load", @"Undo Load");
+-   pill.backgroundColor = ra_threeds_notice_badge.backgroundColor;
+-   pill.layer.cornerRadius = 16;
++   pill.accessibilityTraits = UIAccessibilityTraitButton;
++   pill.backgroundColor = [UIColor colorWithRed:0.063 green:0.075 blue:0.102 alpha:0.78];
++   pill.layer.cornerRadius = 18.0;
+    pill.layer.cornerCurve = kCACornerCurveContinuous;
+-   pill.layer.borderColor = ra_threeds_notice_badge.layer.borderColor;
+-   pill.layer.borderWidth = 0.75;
++   pill.layer.borderColor = [UIColor colorWithWhite:1.0 alpha:0.18].CGColor;
++   pill.layer.borderWidth = 0.9;
+    pill.clipsToBounds = YES;
++
++   pill.blurView = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemChromeMaterialDark]];
++   pill.blurView.userInteractionEnabled = NO;
++   pill.blurView.alpha = 0.72;
++   [pill addSubview:pill.blurView];
++
++   pill.statusLabel = [[UILabel alloc] init];
++   pill.statusLabel.userInteractionEnabled = NO;
++   [pill addSubview:pill.statusLabel];
++
++   pill.actionChip = [[UIView alloc] init];
++   pill.actionChip.userInteractionEnabled = NO;
++   pill.actionChip.layer.cornerCurve = kCACornerCurveContinuous;
++   [pill addSubview:pill.actionChip];
++
++   pill.actionLabel = [[UILabel alloc] init];
++   pill.actionLabel.userInteractionEnabled = NO;
++   [pill.actionChip addSubview:pill.actionLabel];
++
+    [pill addTarget:pill action:@selector(restoreTapped) forControlEvents:UIControlEventTouchUpInside];
+    UISwipeGestureRecognizer *swipe = [[UISwipeGestureRecognizer alloc] initWithTarget:pill action:@selector(dismissPill)];
+    swipe.direction = UISwipeGestureRecognizerDirectionUp;
+    [pill addGestureRecognizer:swipe];
++
+    pill.timerLine = [[UIView alloc] init];
+    pill.timerLine.userInteractionEnabled = NO;
+-   pill.timerLine.backgroundColor = [UIColor colorWithRed:0.44 green:0.96 blue:0.83 alpha:0.85];
++   pill.timerLine.backgroundColor = [UIColor colorWithRed:0.37 green:0.92 blue:0.83 alpha:0.90];
+    [pill addSubview:pill.timerLine];
++
+    [pill placeInScreen:ra_threeds_notice_screen];
+    ra_threeds_notice_badge.hidden = YES;
++   NSTimeInterval duration = UIAccessibilityIsVoiceOverRunning() ? 9.0 : 3.5;
+    ra_tv_flash_notice([NSString stringWithFormat:@"%@  ›  %@", CDLoc(@"savehist.title", @"Saves"),
+-      CDLoc(@"comp.row.undo_load", @"Undo Load")], 5);
++      CDLoc(@"comp.row.undo_load", @"Undo Load")], duration);
+    [ra_threeds_notice_badge.superview addSubview:pill];
+-   NSTimeInterval duration = UIAccessibilityIsVoiceOverRunning() ? 9 : 5;
+-   if (!UIAccessibilityIsReduceMotionEnabled())
++
++   BOOL reduce = UIAccessibilityIsReduceMotionEnabled();
++   if (!reduce)
++   {
++      pill.alpha = 0.0;
++      pill.transform = CGAffineTransformConcat(CGAffineTransformMakeScale(0.95, 0.95), CGAffineTransformMakeTranslation(0, -10));
++      [UIView animateWithDuration:0.26 delay:0 usingSpringWithDamping:0.86 initialSpringVelocity:0.3
++                          options:UIViewAnimationOptionAllowUserInteraction animations:^{
++         pill.alpha = 1.0;
++         pill.transform = CGAffineTransformIdentity;
++      } completion:nil];
+       [UIView animateWithDuration:duration delay:0 options:UIViewAnimationOptionCurveLinear | UIViewAnimationOptionAllowUserInteraction
+-         animations:^{ pill.timerLine.transform = CGAffineTransformMakeScale(0.001, 1); } completion:nil];
++         animations:^{ pill.timerLine.transform = CGAffineTransformMakeScale(0.001, 1.0); } completion:nil];
++   }
+    if (UIAccessibilityIsVoiceOverRunning())
+       UIAccessibilityPostNotification(UIAccessibilityAnnouncementNotification, pill.accessibilityLabel);
+    __weak RAUndoPill *weak = pill;
+--- a/ui/drivers/cocoa/three_ds_controller_page.m
++++ b/ui/drivers/cocoa/three_ds_controller_page.m
+@@ -2959,3 +2959,4 @@
+ @end
+ 
+ #include "three_ds_controller_quick_guide.m"
++#include "three_ds_whats_new.m"
+--- a/ui/drivers/cocoa/three_ds_controller_quick_guide.m
++++ b/ui/drivers/cocoa/three_ds_controller_quick_guide.m
+@@ -674,10 +674,11 @@
+ - (void)refreshComboSlotHighlights
+ {
+    BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
+-   UIColor *accent = cqg_accent_ink(dark);
++   /* Match the upper pad illustration's warm amber highlight 1:1 (modifier = teal, tapped action = amber). */
++   UIColor *amber  = cqg_amber_ink(dark);
+    UIColor *elevBg = cqg_elevated_card_bg(dark);
+    UIColor *bdCol  = dark ? [UIColor colorWithWhite:1.0 alpha:0.16] : [UIColor colorWithWhite:0.0 alpha:0.11];
+-   UIColor *onAcc  = dark ? ra_threeds_rgb(0x091615) : UIColor.whiteColor;
++   UIColor *onAmb  = dark ? ra_threeds_rgb(0x161208) : UIColor.whiteColor;
+ 
+    for (NSString *k in self.keycapViews)
+    {
+@@ -686,10 +687,10 @@
+       UIView *cap = self.keycapViews[k];
+       UILabel *kl = self.keycapLabels[k];
+       UILabel *al = self.actionLabels[k];
+-      cap.backgroundColor = lit ? accent : elevBg;
+-      cap.layer.borderColor = (lit ? accent : bdCol).CGColor;
+-      kl.textColor = lit ? onAcc : rd_ink();
+-      al.textColor = lit ? accent : rd_ink();
++      cap.backgroundColor = lit ? amber : elevBg;
++      cap.layer.borderColor = (lit ? amber : bdCol).CGColor;
++      kl.textColor = lit ? onAmb : rd_ink();
++      al.textColor = lit ? amber : rd_ink();
+    }
+ }
+ 
+@@ -1025,12 +1026,12 @@
+    kc.layer.borderWidth = 0.9;
+    kc.layer.borderColor = (dark ? [UIColor colorWithWhite:1.0 alpha:0.16] : [UIColor colorWithWhite:0.0 alpha:0.11]).CGColor;
+ 
+-   UILabel *kLbl = ra_threeds_text(glyph, [UIFont monospacedSystemFontOfSize:11.0 weight:UIFontWeightHeavy], rd_ink());
++   UILabel *kLbl = ra_threeds_text(glyph, [UIFont monospacedSystemFontOfSize:10.4 weight:UIFontWeightHeavy], rd_ink());
+    kLbl.numberOfLines = 1;
+    [kLbl setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [kLbl setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [kc addSubview:kLbl];
+-   ra_threeds_pin(kLbl, kc, UIEdgeInsetsMake(3.0, 7.0, 3.0, 7.0));
++   ra_threeds_pin(kLbl, kc, UIEdgeInsetsMake(2.8, 6.2, 2.8, 6.2));
+ 
+    UILabel *tLbl = ra_threeds_text(title, rd_font(11.8, UIFontWeightBold), rd_ink());
+    tLbl.numberOfLines = 0;
+@@ -1039,8 +1040,8 @@
+    [tLbl setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    [tLbl setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+ 
+-   CGFloat estWidth = [kLbl intrinsicContentSize].width + 14.0 + 6.0 + [tLbl intrinsicContentSize].width;
+-   BOOL wideText = (estWidth > 110.0);
++   CGFloat estWidth = [kLbl intrinsicContentSize].width + 12.4 + 6.0 + [tLbl intrinsicContentSize].width;
++   BOOL wideText = (estWidth > 118.0);
+    if (wideText)
+    {
+       [cell addSubview:kc];
+--- a/ui/drivers/cocoa/three_ds_core_choice.m
++++ b/ui/drivers/cocoa/three_ds_core_choice.m
+@@ -1,7 +1,7 @@
+ #include "three_ds_cache_bank.m"
+ static NSString *ra_firmware_azahar_directory(void);
+ static NSString *ra_entries_folder(NSString *cartridge);
+-static NSString *cd71ResetTarget;
++
+ static BOOL cd71Switching;
+ static BOOL cd73JustCleared;
+ static NSString *cd73ReceiptKey(NSString *identity)
+@@ -25,7 +25,7 @@
+ 
+ static NSString *cd3ds_label(BOOL neo)
+ {
+-   return neo ? CDLoc(@"core3ds.neo", @"Nova3DS") : CDLoc(@"core3ds.original", @"Original");
++   return neo ? CDLoc(@"core3ds.neo", @"Nova3DS") : CDLoc(@"core3ds.original", @"Azahar");
+ }
+ 
+ static NSString *cd3ds_binary(BOOL neo)
+@@ -50,16 +50,19 @@
+    return hash.length == 64 ? [(neo ? @"n-" : @"a-") stringByAppendingString:hash] : nil;
+ }
+ 
++static NSString *cdResetKey(NSString *identity)
++{
++   return identity.length == 66 ? [@"CartDeck3DSResetOnLaunch." stringByAppendingString:identity] : nil;
++}
++
+ static void cd71Prepare(NSString *cartridge, void (^done)(BOOL))
+ {
+    BOOL neo = cd3ds_neo(cartridge);
+    NSString *key = cd71Identity(cartridge, neo);
+    NSString *base = ra_firmware_azahar_directory();
+-   BOOL reset = cd71ResetTarget != nil;
+-   BOOL mismatch = reset && ![key isEqual:cd71ResetTarget];
+-   RARCH_RELEASE(cd71ResetTarget);
+-   cd71ResetTarget = nil;
+-   if (mismatch || !key || !base || cd71Switching || ra_threeds_game_loaded() || ra_threeds_loading() ||
++   NSString *resetKey = cdResetKey(key);
++   BOOL reset = resetKey && [NSUserDefaults.standardUserDefaults boolForKey:resetKey];
++   if (!key || !base || cd71Switching || ra_threeds_game_loaded() || ra_threeds_loading() ||
+        content_save_state_in_progress(NULL) || content_load_state_in_progress(NULL))
+    {
+       done(NO);
+@@ -72,6 +75,7 @@
+          dispatch_async(dispatch_get_main_queue(), ^{
+             cd71Switching = NO;
+             BOOL ready = ok && !ra_threeds_game_loaded() && neo == cd3ds_neo(cartridge);
++            if (ok && reset) [NSUserDefaults.standardUserDefaults removeObjectForKey:resetKey];
+             if (ready && reset)
+             {
+                [NSUserDefaults.standardUserDefaults setObject:@{@"at": NSDate.date, @"neo": @(neo)}
+@@ -112,14 +116,21 @@
+    return [ra_entries_read(url)[@"revision"] isEqual:entry[@"revision"]] ? route : CD69Unsupported;
+ }
+ 
+-static void cd73Show(enum CD69Route route, UIViewController *host, NSString *cartridge, dispatch_block_t launch)
++static void cd73Show(enum CD69Route route, UIViewController *host, NSString *cartridge,
++                     BOOL settings, BOOL (^current)(void), dispatch_block_t done)
+ {
+    if (![cocoa_multisystem_system_name(cartridge) isEqual:@"3DS"])
+-      return launch();
+-   if (cd71Switching || !host.viewIfLoaded.window || host.presentedViewController) return;
++   {
++      if (!settings && current()) done();
++      return;
++   }
++   if (cd71Switching || !current() || !host.viewIfLoaded.window || host.presentedViewController) return;
+    NSString *key = cd3ds_choice_key(cartridge);
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    BOOL last = cd3ds_neo(cartridge);
++   BOOL mismatch = (route == CD69Legacy && last) || (route == CD69History && !last);
++   if (!settings && !mismatch && [NSFileManager.defaultManager fileExistsAtPath:cd3ds_binary(last)])
++      return done();
+    NSString *note = route == CD69Legacy ? CDLoc(@"core3ds.legacy", @"For this older save, we recommend the original core.")
+       : route == CD69History ? CDLoc(@"core3ds.history", @"For this save, we recommend Nova3DS to restore graphics and sound.") : nil;
+    NSString *hint = CDLoc(@"core3ds.hint", @"Each core has a separate graphics cache for this game. Resetting one keeps all saves.");
+@@ -133,45 +144,55 @@
+          cd3ds_label([receipt[@"neo"] boolValue]), date);
+       hint = [NSString stringWithFormat:@"%@\n\n%@", hint, line];
+    }
++   if (route == CD69Legacy) note = [note stringByAppendingString:@" (Azahar)"];
++   if (settings)
++      hint = [NSString stringWithFormat:@"%@\n\n%@", CDLoc(@"common.applies_next_launch", @"Applies on next launch"), hint];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:CDLoc(@"core3ds.title", @"3DS Core")
+-      message:note ? [NSString stringWithFormat:@"%@\n\n%@", note, hint] : hint
+-      preferredStyle:UIAlertControllerStyleAlert];
+-   for (NSInteger i = 0; i < 4; i++)
++      message:settings ? hint : note preferredStyle:UIAlertControllerStyleAlert];
++   for (NSInteger i = 0; i < 2; i++)
+    {
+-      BOOL neo = i % 2 == 0;
+-      BOOL reset = i >= 2;
++      BOOL neo = i == 0;
+       NSString *name = cd3ds_label(neo);
+-      if (reset) name = CDLocFmt(@"core3ds.clear", @"Reset Cache & Play · %@", name);
+-      BOOL selected = !reset && key && [defaults objectForKey:key] && last == neo;
+-      UIAlertAction *action = [UIAlertAction actionWithTitle:selected ? [@"✓  " stringByAppendingString:name] : name
+-         style:(reset ? UIAlertActionStyleDestructive : UIAlertActionStyleDefault) handler:^(UIAlertAction *item) {
+-            if (!host.viewIfLoaded.window) return;
+-            RARCH_RELEASE(cd71ResetTarget);
+-            cd71ResetTarget = reset ? [cd71Identity(cartridge, neo) copy] : nil;
++      UIAlertAction *action = [UIAlertAction actionWithTitle:last == neo ? [@"✓  " stringByAppendingString:name] : name
++         style:UIAlertActionStyleDefault handler:^(UIAlertAction *item) {
++            if (!current() || cd71Switching) return;
+             [defaults setBool:neo forKey:key];
+-            launch();
++            done();
+          }];
+       action.enabled = key && [NSFileManager.defaultManager fileExistsAtPath:cd3ds_binary(neo)];
+       [alert addAction:action];
+-      if (!reset && last == neo && action.enabled) alert.preferredAction = action;
++      if ((settings ? last : !last) == neo && action.enabled) alert.preferredAction = action;
++   }
++   NSString *resetKey = settings ? cdResetKey(cd71Identity(cartridge, last)) : nil;
++   if (resetKey)
++   {
++      BOOL pending = [defaults boolForKey:resetKey];
++      NSString *name = CDLocFmt(@"core3ds.clear", @"Reset Graphics Cache · %@", cd3ds_label(last));
++      [alert addAction:[UIAlertAction actionWithTitle:pending ? [@"✓  " stringByAppendingString:name] : name
++         style:pending ? UIAlertActionStyleDefault : UIAlertActionStyleDestructive handler:^(UIAlertAction *item) {
++            if (!current() || cd71Switching || cd3ds_neo(cartridge) != last) return;
++            if (pending) [defaults removeObjectForKey:resetKey];
++            else [defaults setBool:YES forKey:resetKey];
++            done();
++         }]];
+    }
+    [alert addAction:[UIAlertAction actionWithTitle:CDLoc(@"common.cancel", @"Cancel")
+       style:UIAlertActionStyleCancel handler:nil]];
+    [host presentViewController:alert animated:YES completion:nil];
+ }
+ 
+-// Only inspect the selected cold-launch entry. Never change an explicit
++// Only inspect the selected cold-launch entry. Never silently change an explicit
+ // preference, re-route a live session, or rewrite a save during inspection.
+ static void cd73Pick(UIViewController *host, NSString *cart, NSDictionary *entry,
+                      BOOL (^current)(void), dispatch_block_t launch)
+ {
+    if (!entry[@"file"] || ![cocoa_multisystem_system_name(cart) isEqual:@"3DS"])
+-      return cd73Show(CD69Unsupported, host, cart, launch);
++      return cd73Show(CD69Unsupported, host, cart, NO, current, launch);
+    dispatch_async(ra_entries_queue(), ^{
+       @autoreleasepool {
+          enum CD69Route route = cd73Inspect(entry, cart);
+          dispatch_async(dispatch_get_main_queue(), ^{
+-            if (current()) cd73Show(route, host, cart, launch);
++            if (current()) cd73Show(route, host, cart, NO, current, launch);
+          });
+       }
+    });
+--- a/ui/drivers/cocoa/three_ds_deck.m
++++ b/ui/drivers/cocoa/three_ds_deck.m
+@@ -917,6 +917,12 @@
+    else if ([system isEqualToString:@"Wii"])
+       look = (RACartLook){{120, 120}, {2, 2, 116, 116}, CGRectZero, CGRectZero,
+          {0xFAFAFA, 0xF2F2F2, 0xD6D8DC}, 0xF2F2F2, 0xF2F2F2, 0xFFFFFF, 0x6A6C72, 0x9A9CA2, NO};
++   else if ([system isEqual:@"PS2"])
++      look = (RACartLook){{120,120}, {2,2,116,116}, CGRectZero, CGRectZero,
++         {0x3A68D8,0x2348A8,0x122662}, 0x2348A8,0x122662,0x60A5FA,0x122662,0x2348A8,NO};
++   else if ([system isEqual:@"Xbox"])
++      look = (RACartLook){{120,120}, {2,2,116,116}, CGRectZero, CGRectZero,
++         {0xB4BCB8,0x8E9792,0x626B66}, 0x8E9792,0x626B66,0xDCE6DE,0x38433B,0x626B66,NO};
+    /* Dreamcast: 120mm GD-ROM disc, warm pearl-silver edge */
+    else if ([system isEqualToString:@"Dreamcast"])
+       look = (RACartLook){{120, 120}, {2, 2, 116, 116}, CGRectZero, CGRectZero,
+@@ -947,7 +953,7 @@
+ /* bare discs: the print is flush and round, with a clear hub */
+ static BOOL rd_is_disc(NSString *system)
+ {
+-   return [system isEqualToString:@"Dreamcast"] || [system isEqualToString:@"PS1"] || [system isEqualToString:@"GameCube"] || [system isEqualToString:@"Wii"];
++   return [system isEqual:@"PS2"] || [system isEqual:@"Xbox"] || [system isEqualToString:@"Dreamcast"] || [system isEqualToString:@"PS1"] || [system isEqualToString:@"GameCube"] || [system isEqualToString:@"Wii"];
+ }
+ /* a round printed label with a hub: the bare discs */
+ static BOOL rd_round_label(NSString *system) { return rd_is_disc(system); }
+@@ -1501,7 +1507,9 @@
+       /* the stacking ring, partway out from the hole */
+       [hubPath appendPath:[UIBezierPath bezierPathWithOvalInRect:CGRectInset(CGRectMake(mid.x - hub, mid.y - hub, hub * 2, hub * 2), hub * 0.38, hub * 0.38)]];
+       self.discHub.path = hubPath.CGPath;
+-      self.discHub.lineWidth = MAX(0.5, labelW * 0.008);
++      BOOL ps2 = [system isEqual:@"PS2"], xbox = [system isEqual:@"Xbox"];
++      self.discHub.strokeColor = (ps2 ? ra_threeds_rgb(0x60A5FA) : xbox ? ra_threeds_rgb(0x5AD438) : [UIColor colorWithWhite:1 alpha:0.28]).CGColor;
++      self.discHub.lineWidth = ps2 || xbox ? MAX(0.5, labelW / 300 * (ps2 ? 2.4 : 2.8)) : MAX(0.5, labelW * 0.008);
+       self.discHole.fillColor = [rd_bg() resolvedColorWithTraitCollection:self.traitCollection].CGColor;   /* follows light/dark */
+       self.discHole.path = [UIBezierPath bezierPathWithOvalInRect:CGRectMake(mid.x - hole, mid.y - hole, hole * 2, hole * 2)].CGPath;
+       rd_inner_edge_layout(self.pocketShade, pocketPath.CGPath, CGSizeMake(0, 2.5 * k), 3 * k);
+@@ -3712,6 +3720,8 @@
+ {
+    if ([s isEqualToString:@"GameCube"]) return 0x4A3F8C;
+    if ([s isEqualToString:@"Wii"]) return 0xF0EFEC;
++   if ([s isEqual:@"PS2"]) return 0x202431;
++   if ([s isEqual:@"Xbox"]) return 0x202521;
+    if ([s isEqualToString:@"Dreamcast"]) return 0xECEAE3;
+    return 0x2A2B30;
+ }
+@@ -4002,7 +4012,7 @@
+ }
+ 
+ typedef enum { RDK_KEY_RED, RDK_KEY_BLUE, RDK_KEY_GREY, RDK_KEY_PURPLE, RDK_KEY_DARK, RDK_KEY_SMALL_DARK, RDK_KEY_SMALL_GREY, RDK_KEY_SLIDER,
+-   RDK_KEY_SHOULDER_L, RDK_KEY_SHOULDER_R, RDK_KEY_ORANGE, RDK_KEY_YELLOW, RDK_KEY_INDIGO, RDK_KEY_IVORY } rdk_key_style;
++   RDK_KEY_SHOULDER_L, RDK_KEY_SHOULDER_R, RDK_KEY_ORANGE, RDK_KEY_YELLOW, RDK_KEY_INDIGO, RDK_KEY_IVORY, RDK_KEY_PS2_BLUE, RDK_KEY_XBOX_GREEN } rdk_key_style;
+ /* One of a machine's keys, drawn by itself so it can press in: a hard key in its well with a dark underside. */
+ @interface RADockKey : UIControl
+ @property(nonatomic) rdk_key_style style;
+@@ -4131,6 +4141,8 @@
+          case RDK_KEY_SMALL_GREY: hi = 0xB4B3B9; lo = 0x8C8B91; under = 0x5E5D63; ink = 0x3A3940; k = 3; break;
+          case RDK_KEY_ORANGE: hi = 0xF29A4A; lo = 0xD8701E; under = 0x8A4410; ink = 0xFFFFFF; k = 3; break;   /* PC Engine */
+          case RDK_KEY_YELLOW: hi = 0xF2C744; lo = 0xD6A62E; under = 0x7A5A10; ink = 0x2A2210; k = 3; break;   /* arcade */
++         case RDK_KEY_PS2_BLUE: hi=0x3B76F6; lo=0x1E4FD0; under=0x122E84; ink=0xFFFFFF; k=3; break;
++         case RDK_KEY_XBOX_GREEN: hi=0x3CA82E; lo=0x23781B; under=0x12470E; ink=0xFFFFFF; k=3; break;
+          case RDK_KEY_INDIGO: hi = 0x7B70C2; lo = 0x4D4191; under = 0x2A2258; ink = 0xFFFFFF; k = 3; break;   /* GameCube */
+          case RDK_KEY_IVORY:  hi = 0xF6F7FA; lo = 0xD8DCE6; under = 0x959AA8; ink = 0x1A1D24; k = face.size.height / 2; break;   /* Satin Silver-White BLANK key */
+          default:             hi = 0x45464D; lo = 0x2A2B30; under = 0x0E0E10; ink = 0xC9CAD0; k = small ? 3 : face.size.height / 2; break;
+@@ -4403,12 +4415,19 @@
+       /* Option A + Option C Hybrid: Slim Hardware Receiver (58pt floating matte polycarbonate chassis)
+        * with subtle per-console micro-hardware DNA on the left + power LED & recessed physical Eject key (⏏) on the right. */
+       BOOL darkUI = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
++      BOOL isPS2Seated  = [self.system isEqualToString:@"PS2"];
++      BOOL isXboxSeated = [self.system isEqualToString:@"Xbox"];
++      BOOL darkLook = darkUI || isPS2Seated || isXboxSeated;
+       CGFloat cr = MIN(20.0, b.size.height * 0.45);
+       CGPathRef bodyPath = rdk_rr(b, cr);
+ 
+       /* 1. Sculpted directional matte polycarbonate chassis gradient */
+       CGFloat locs[] = {0.0, 0.48, 1.0};
+-      NSArray *bodyCols = darkUI
++      NSArray *bodyCols = isPS2Seated
++         ? @[ra_threeds_rgb(0x242A3A), ra_threeds_rgb(0x171B26), ra_threeds_rgb(0x0F121A)]
++         : isXboxSeated
++         ? @[ra_threeds_rgb(0x232B24), ra_threeds_rgb(0x161D17), ra_threeds_rgb(0x0E130F)]
++         : darkUI
+          ? @[ra_threeds_rgb(0x232733), ra_threeds_rgb(0x161922), ra_threeds_rgb(0x0E1016)]
+          : @[ra_threeds_rgb(0xFFFFFF), ra_threeds_rgb(0xEEF1F6), ra_threeds_rgb(0xE1E5EE)];
+       rdk_grad(c, bodyPath, bodyCols, locs, CGPointMake(0, 0), CGPointMake(0, b.size.height));
+@@ -4417,21 +4436,21 @@
+       CGContextSaveGState(c);
+       CGContextAddPath(c, bodyPath);
+       CGContextClip(c);
+-      CGContextSetAlpha(c, darkUI ? 0.50 : 0.30);
++      CGContextSetAlpha(c, darkLook ? 0.50 : 0.30);
+       [rdk_grain() setFill];
+       CGContextFillRect(c, b);
+       CGContextSetAlpha(c, 1.0);
+       CGRect topStrip = CGRectMake(0, 0, w, 12.0);
+       CGFloat sLocs[] = {0.0, 1.0};
+       rdk_grad(c, (CGPathRef)CFAutorelease(CGPathCreateWithRect(topStrip, NULL)),
+-               @[darkUI ? [UIColor colorWithWhite:1 alpha:0.10] : [UIColor colorWithWhite:1 alpha:0.72],
++               @[darkLook ? [UIColor colorWithWhite:1 alpha:0.10] : [UIColor colorWithWhite:1 alpha:0.72],
+                  [UIColor colorWithWhite:1 alpha:0.0]],
+                sLocs, CGPointMake(0, 0), CGPointMake(0, 12.0));
+       /* Soft radial ambient aura reflection centered beneath the cartridge slot (zero vertical seam!) */
+       if (self.auraPrimary)
+       {
+          CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
+-         NSArray *aCols = @[(id)[self.auraPrimary colorWithAlphaComponent:darkUI ? 0.22 : 0.14].CGColor,
++         NSArray *aCols = @[(id)[self.auraPrimary colorWithAlphaComponent:darkLook ? 0.22 : 0.14].CGColor,
+                             (id)[self.auraPrimary colorWithAlphaComponent:0.0].CGColor];
+          CGGradientRef ag = CGGradientCreateWithColors(cs, (__bridge CFArrayRef)aCols, sLocs);
+          CGContextSaveGState(c);
+@@ -4452,8 +4471,8 @@
+       CGContextReplacePathWithStrokedPath(c);
+       CGContextClip(c);
+       CGFloat rLocs[] = {0.0, 0.44, 1.0};
+-      NSArray *rimCols = darkUI
+-         ? @[[UIColor colorWithWhite:1 alpha:0.24], [UIColor colorWithWhite:1 alpha:0.07], [UIColor colorWithWhite:0 alpha:0.55]]
++      NSArray *rimCols = darkLook
++         ? @[[UIColor colorWithWhite:1 alpha:0.22], [UIColor colorWithWhite:1 alpha:0.07], [UIColor colorWithWhite:0 alpha:0.55]]
+          : @[[UIColor colorWithWhite:1 alpha:0.94], [UIColor colorWithWhite:0.76 alpha:0.28], [UIColor colorWithWhite:0.35 alpha:0.28]];
+       rdk_grad(c, (CGPathRef)CFAutorelease(CGPathCreateWithRect(b, NULL)), rimCols, rLocs, CGPointMake(0, 0), CGPointMake(0, b.size.height));
+       CGContextRestoreGState(c);
+@@ -4462,10 +4481,10 @@
+       CGRect m = [self mouthRect];
+       CGRect collar = CGRectInset(m, -4.5, -2.2);
+       CGPathRef collarP = rdk_rr(collar, collar.size.height * 0.5);
+-      rdk_fill(c, collarP, darkUI ? [ra_threeds_rgb(0x06070B) colorWithAlphaComponent:0.90] : [ra_threeds_rgb(0x161922) colorWithAlphaComponent:0.82]);
++      rdk_fill(c, collarP, darkLook ? [ra_threeds_rgb(0x06070B) colorWithAlphaComponent:0.90] : [ra_threeds_rgb(0x161922) colorWithAlphaComponent:0.82]);
+       CGContextSaveGState(c);
+       CGContextClipToRect(c, CGRectMake(collar.origin.x, CGRectGetMidY(collar), collar.size.width, collar.size.height));
+-      rdk_stroke(c, collarP, darkUI ? [UIColor colorWithWhite:1 alpha:0.18] : [UIColor colorWithWhite:1 alpha:0.82], 1.0);
++      rdk_stroke(c, collarP, darkLook ? [UIColor colorWithWhite:1 alpha:0.18] : [UIColor colorWithWhite:1 alpha:0.82], 1.0);
+       CGContextRestoreGState(c);
+       CGPathRef slotP = rdk_rr(m, m.size.height * 0.5);
+       rdk_fill(c, slotP, ra_threeds_rgb(0x020305));
+@@ -4478,7 +4497,9 @@
+       CGFloat subRowY = midY + 9.5;
+       NSDictionary *attrs = @{
+          NSFontAttributeName: rd_font(11.5, UIFontWeightBold),
+-         NSForegroundColorAttributeName: darkUI ? [UIColor colorWithWhite:1 alpha:0.64] : [ra_threeds_rgb(0x181B22) colorWithAlphaComponent:0.62]
++         NSForegroundColorAttributeName: (isPS2Seated || isXboxSeated)
++            ? [UIColor colorWithWhite:1 alpha:0.88]
++            : (darkUI ? [UIColor colorWithWhite:1 alpha:0.64] : [ra_threeds_rgb(0x181B22) colorWithAlphaComponent:0.62])
+       };
+       if ([sys isEqualToString:@"3DS"])
+       {
+@@ -4577,6 +4598,20 @@
+          UIColor *gCol = darkUI ? [UIColor colorWithWhite:1 alpha:0.16] : [ra_threeds_rgb(0x20242E) colorWithAlphaComponent:0.18];
+          rdk_fill(c, rdk_rr(CGRectMake(18.0, subRowY - 1.2, 12.0, 2.4), 1.2), gCol);
+          rdk_fill(c, rdk_rr(CGRectMake(34.0, subRowY - 1.2, 12.0, 2.4), 1.2), gCol);
++      }
++      else if ([sys isEqual:@"PS2"] || [sys isEqual:@"Xbox"])
++      {
++         BOOL ps = [sys isEqual:@"PS2"];
++         UIColor *led = ra_threeds_rgb(ps ? 0x3B82F6 : 0x5AD438);
++         CGPathRef ring = [UIBezierPath bezierPathWithOvalInRect:CGRectMake(18,topRowY-3,6,6)].CGPath;
++         CGContextSaveGState(c);
++         CGContextSetShadowWithColor(c, CGSizeZero, 3, led.CGColor);
++         if (ps) rdk_fill(c,ring,led); else rdk_stroke(c,ring,led,1.3);
++         CGContextRestoreGState(c);
++         [sys drawAtPoint:CGPointMake(29,topRowY-[sys sizeWithAttributes:attrs].height/2) withAttributes:attrs];
++         rdk_grad(c,rdk_rr(CGRectMake(18,subRowY-1.4,32,2.8),1.4),
++            @[ra_threeds_rgb(ps ? 0x1D4ED8 : 0x1E7A18),led,ra_threeds_rgb(ps ? 0x38BDF8 : 0xA3E635)],
++            NULL,CGPointMake(18,subRowY),CGPointMake(50,subRowY));
+       }
+       else if ([sys isEqualToString:@"Dreamcast"])
+       {
+@@ -4823,7 +4858,68 @@
+          darkShell = rdk_dark(shell);
+          CGRect m = [self mouthRect];
+          rdk_shell_lit(c, b, shell, 10, 17, YES, 0.14, self.auraPrimary, self.auraSecondary);
+-         if ([sys isEqualToString:@"GameCube"] && !seated)
++         if ([sys isEqual:@"PS2"] && !seated)
++         {
++            CGFloat side = MAX(0, CGRectGetMinX(m) - 28);
++            if (side > 8)
++            {
++               for (int i=0;i<4;i++)
++               {
++                  CGFloat y=9+i*3.6;
++                  rdk_fill(c,rdk_rr(CGRectMake(18,y+0.7,side,2),1),rdk(0xFFFFFF,0.12));
++                  rdk_fill(c,rdk_rr(CGRectMake(18,y,side,2),1),rdk(0,0.6));
++               }
++               CGRect tray=CGRectMake(w-18-side,9,side,14);
++               rdk_stroke(c,rdk_rr(tray,3),rdk(0,0.7),1);
++               rdk_fill(c,rdk_rr(CGRectInset(tray,3,6.5),0.5),rdk(0x3B82F6,0.65));
++            }
++            for(int i=0;i<2;i++)
++            {
++               UIColor *led=ra_threeds_rgb(i?0x3B82F6:0x4ADE80);
++               CGContextSaveGState(c);
++               CGContextSetShadowWithColor(c,CGSizeZero,3,led.CGColor);
++               rdk_fill(c,[UIBezierPath bezierPathWithOvalInRect:CGRectMake(w/2-7+i*10,27,4,4)].CGPath,led);
++               CGContextRestoreGState(c);
++            }
++            rdk_text(@"DVD",tiny,rdk(0xFFFFFF,0.6),CGPointMake(w/2+26,29),1);
++         }
++         else if ([sys isEqual:@"Xbox"] && !seated)
++         {
++            /* Soft-bevel rounded-cap parallel X-vents matching Original Xbox chassis ribs */
++            for (int side = 0; side < 2; side++)
++            {
++               CGContextSaveGState(c);
++               if (side) { CGContextTranslateCTM(c, w, 0); CGContextScaleCTM(c, -1, 1); }
++               CGContextSetLineCap(c, kCGLineCapRound);
++               for (int i = 0; i < 2; i++)
++               {
++                  CGFloat xTop = CGRectGetMinX(m) - 34.0 - i * 11.5;
++                  if (xTop < 22.0) break;
++                  UIBezierPath *vent = [UIBezierPath bezierPath];
++                  [vent moveToPoint:CGPointMake(xTop, 10.5)];
++                  [vent addLineToPoint:CGPointMake(xTop + 12.0, 31.5)];
++                  CGContextSaveGState(c);
++                  CGContextTranslateCTM(c, 1.2, 0.7);
++                  CGContextAddPath(c, vent.CGPath);
++                  CGContextSetStrokeColorWithColor(c, rdk(0xFFFFFF, 0.11).CGColor);
++                  CGContextSetLineWidth(c, 3.8);
++                  CGContextStrokePath(c);
++                  CGContextRestoreGState(c);
++                  CGContextAddPath(c, vent.CGPath);
++                  CGContextSetStrokeColorWithColor(c, rdk(0x000000, 0.62).CGColor);
++                  CGContextSetLineWidth(c, 3.8);
++                  CGContextStrokePath(c);
++               }
++               CGContextRestoreGState(c);
++            }
++            CGContextSaveGState(c);
++            rdk_fill(c,[UIBezierPath bezierPathWithOvalInRect:CGRectMake(w/2-6,22,12,12)].CGPath,rdk(0,0.7));
++            UIColor *led=ra_threeds_rgb(0x5AD438);
++            CGContextSetShadowWithColor(c,CGSizeZero,4,led.CGColor);
++            rdk_stroke(c,[UIBezierPath bezierPathWithOvalInRect:CGRectMake(w/2-4,24,8,8)].CGPath,led,1.5);
++            CGContextRestoreGState(c);
++         }
++         else if ([sys isEqualToString:@"GameCube"] && !seated)
+          {
+             CGRect lid = CGRectMake(m.origin.x - 10, m.origin.y - 8, m.size.width + 20, m.size.height + 14);
+             rdk_vgrad(c, rdk_rr(lid, lid.size.height / 2), @[ra_threeds_rgb(0x5D52A4), ra_threeds_rgb(0x3A3070)]);
+@@ -4902,7 +4998,9 @@
+             CGPathRelease(innerTri);
+          }
+          rdk_mouth_on(c, m, 3.5, 0.22, darkShell);
+-         if (!seated && ![sys isEqualToString:@"Wii"] && ![sys isEqualToString:@"Dreamcast"])
++         if ([sys isEqual:@"PS2"] && !seated)
++            rdk_fill(c,rdk_rr(CGRectMake(m.origin.x,22,m.size.width,1),0.5),rdk(0x3B82F6,0.8));
++         if (!seated && ![sys isEqualToString:@"Wii"] && ![sys isEqualToString:@"Dreamcast"] && ![sys isEqual:@"PS2"] && ![sys isEqual:@"Xbox"])
+             rdk_text(@"BUSY", tiny, ra_threeds_rgb(darkShell ? 0x8E8F97 : 0x8A8984), CGPointMake(w / 2 + 26, 29), 1);
+          break;
+       }
+@@ -4961,7 +5059,7 @@
+          break;
+       }
+    }
+-   if (rdk_toy && !(!seated && [self.system isEqualToString:@"Dreamcast"]))
++   if (rdk_toy && !(!seated && ([self.system isEqualToString:@"Dreamcast"] || [self.system isEqual:@"PS2"] || [self.system isEqual:@"Xbox"])))
+    {
+       /* recessed socket bezel around the power LED (compact inside the DS hinge barrel so it never clips the edge) */
+       BOOL dsHingeLed = (!seated && [self.system isEqualToString:@"DS"]);
+@@ -5123,6 +5221,9 @@
+    return pad && ra_mfi_seat(pad) == GCControllerPlayerIndex1 ? pad : nil;
+ }
+ static BOOL cd_controller_quick_guide_seen(void);
++static void cd_update_identify_install(void);
++static BOOL cd_update_pending(void);
++static void cd_update_present(UIViewController *, void (^)(BOOL), dispatch_block_t);
+ static BOOL cd_controller_pad_action_held(void);
+ static void cd_present_controller_quick_guide(UIViewController *host, BOOL explicitReplay, BOOL showAllShortcuts,
+    void (^onWillDismiss)(BOOL openAllShortcuts, BOOL dismissedByPad),
+@@ -5993,7 +6094,7 @@
+    }
+    self.led.frame = [dock lampRect];
+    self.led.layer.cornerRadius = MIN(self.led.frame.size.width, self.led.frame.size.height) / 2;
+-   self.led.hidden = dock.keyless || [system isEqualToString:@"Dreamcast"];
++   self.led.hidden = dock.keyless || [system isEqualToString:@"Dreamcast"] || [system isEqual:@"PS2"] || [system isEqual:@"Xbox"];
+    if (self.dockEjectCue)
+    {
+       self.dockEjectCue.system = system;
+@@ -6008,7 +6109,7 @@
+       self.play.style = family == RDK_GB ? RDK_KEY_SLIDER
+          : family == RDK_CONSOLE ? ([system isEqualToString:@"Arcade"] ? RDK_KEY_YELLOW : [system isEqualToString:@"PC Engine"] ? RDK_KEY_BLUE
+             : rdk_dark(rdk_console_shell(system)) ? RDK_KEY_DARK : RDK_KEY_GREY)
+-         : family == RDK_DISC ? ([system isEqualToString:@"GameCube"] ? RDK_KEY_INDIGO : [system isEqualToString:@"Wii"] ? RDK_KEY_BLUE : [system isEqualToString:@"Dreamcast"] ? RDK_KEY_ORANGE : RDK_KEY_DARK)
++         : family == RDK_DISC ? ([system isEqual:@"PS2"] ? RDK_KEY_PS2_BLUE : [system isEqual:@"Xbox"] ? RDK_KEY_XBOX_GREEN : [system isEqualToString:@"GameCube"] ? RDK_KEY_INDIGO : [system isEqualToString:@"Wii"] ? RDK_KEY_BLUE : [system isEqualToString:@"Dreamcast"] ? RDK_KEY_ORANGE : RDK_KEY_DARK)
+          : family == RDK_3DS ? RDK_KEY_BLUE : [system isEqualToString:@"PSP"] ? RDK_KEY_DARK : RDK_KEY_RED;
+    }
+    self.play.frame = [dock playRect];
+@@ -7268,6 +7369,7 @@
+ }
+ - (void)viewDidLoad
+ {
++   cd_update_identify_install();
+    UIView *header, *dock, *root = self.view;
+    UIStackView *metaRow;
+    [super viewDidLoad];
+@@ -11330,7 +11432,7 @@
+       sysFullNames = @{
+          @"3DS": @"Nintendo 3DS", @"DS": @"Nintendo DS", @"GB": @"Game Boy", @"GBC": @"Game Boy Color",
+          @"GBA": @"Game Boy Advance", @"NES": @"Nintendo Entertainment System", @"FDS": @"Famicom Disk System",
+-         @"SNES": @"Super Nintendo", @"N64": @"Nintendo 64", @"GameCube": @"Nintendo GameCube", @"Dreamcast": @"Sega Dreamcast",
++         @"SNES": @"Super Nintendo", @"N64": @"Nintendo 64", @"GameCube": @"Nintendo GameCube", @"Dreamcast": @"Sega Dreamcast", @"PS2": @"PlayStation 2", @"Xbox": @"Xbox",
+          @"Wii": @"Nintendo Wii", @"PS1": @"PlayStation", @"PSP": @"PlayStation Portable",
+          @"MD": @"Mega Drive", @"SMS": @"Master System", @"GG": @"Game Gear",
+          @"SG-1000": @"SG-1000", @"PC Engine": @"PC Engine", @"Arcade": @"Arcade"
+@@ -12056,10 +12158,9 @@
+    }
+ }
+ 
+-- (BOOL)canPresentControllerQuickGuide
+-{
+-   if (cd_controller_quick_guide_seen() || self.quickGuidePresenting) return NO;
+-   if (!cd_guide_player_one()) return NO;
++- (BOOL)homeReadyForNotice
++{
++   if (self.quickGuidePresenting) return NO;
+    if (UIApplication.sharedApplication.applicationState != UIApplicationStateActive || !self.isViewLoaded || !self.view.window) return NO;
+    if (self.navigationController && self.navigationController.topViewController != self) return NO;
+    if (self.state != RD_IDLE || ra_threeds_running() || ra_threeds_game_loaded()) return NO;
+@@ -12073,6 +12174,29 @@
+    return YES;
+ }
+ 
++- (BOOL)canPresentControllerQuickGuide
++{
++   return !cd_controller_quick_guide_seen() && cd_guide_player_one() && [self homeReadyForNotice];
++}
++
++- (void)scheduleUpdateNotice
++{
++   if (!cd_update_pending()) return;
++   __weak RADeck *weakSelf = self;
++   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 650 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
++      RADeck *d = weakSelf;
++      if (!d || !cd_update_pending() || !d.initialLoadDone || ![d homeReadyForNotice] ||
++          [d canPresentControllerQuickGuide] || d.padWaitReleaseAfterGuide ||
++          d.revealPath.length || d.pendingPopPath.length || [d shouldPlayFirstRunIntro]) return;
++      d.padNavTarget = NSNotFound;
++      cd_update_present(d, ^(BOOL pad) {
++         if (pad || cd_controller_pad_action_held()) [weakSelf armPadReleaseGuardAfterGuide];
++      }, ^{
++         [weakSelf scheduleControllerQuickGuideCheck];
++      });
++   });
++}
++
+ - (void)armPadReleaseGuardAfterGuide
+ {
+    self.padWaitReleaseAfterGuide = YES;
+@@ -12094,6 +12218,7 @@
+ 
+ - (void)scheduleControllerQuickGuideCheck
+ {
++   [self scheduleUpdateNotice];
+    if (cd_controller_quick_guide_seen() || self.quickGuidePresenting) return;
+    if (!cd_guide_player_one()) return;
+    NSUInteger gen = ++self.quickGuideCheckGen;
+@@ -12114,6 +12239,7 @@
+          RADeck *s = weakSelf;
+          if (!s) return;
+          s.quickGuidePresenting = NO;
++         if (!openAllShortcuts) [s scheduleUpdateNotice];
+          if (openAllShortcuts && s.navigationController && s.navigationController.topViewController == s)
+          {
+             Class cls = NSClassFromString(@"RADeckControllers");
+--- a/ui/drivers/cocoa/three_ds_game_page.m
++++ b/ui/drivers/cocoa/three_ds_game_page.m
+@@ -4110,6 +4110,26 @@
+ 
+       if ([system isEqualToString:@"3DS"])
+       {
++         NSString *coreTitle = CDLoc(@"core3ds.title", @"3DS Core");
++         BOOL pendingCore = [self.pendingRestartKeys containsObject:@"3dsCore"] && ra_cart_is_active(cartridge);
++         [advanced addObject:[self row:@"cpu" :coreTitle :cd3ds_label(cd3ds_neo(cartridge))
++            tag:pendingCore ? CDLoc(@"gamepage.tag.restart_needed", @"Restart to apply") : nil action:^{
++               RADeckGamePage *owner = weakPage;
++               if (!owner) return;
++               BOOL previous = cd3ds_neo(cartridge);
++               cd73Show(CD69Unsupported, owner, cartridge, YES, ^BOOL{
++                  return weakPage.viewIfLoaded.window && [weakPage.cartridge isEqual:cartridge];
++               }, ^{
++                  RADeckGamePage *page = weakPage;
++                  if (!page) return;
++                  BOOL selected = cd3ds_neo(cartridge);
++                  [page reload];
++                  if (previous != selected)
++                     [page notifyNextLaunchOptionKey:@"3dsCore" title:coreTitle value:cd3ds_label(selected)];
++                  else if ([NSUserDefaults.standardUserDefaults boolForKey:cdResetKey(cd71Identity(cartridge, selected))])
++                     rgp_next_launch_banner(page, CDLoc(@"common.applies_next_launch", @"Applies on next launch"), NO);
++               });
++            }]];
+          NSDictionary *profile3ds = ra_cart_profile(cartridge);
+          NSString *savedAudio = ra_cart_core_selection(profile3ds, @"citra_audio_emulation");
+          NSString *savedMul   = ra_cart_core_selection(profile3ds, @"citra_shaders_accurate_mul");
+--- a/ui/drivers/cocoa/three_ds_mouse_guide.m
++++ b/ui/drivers/cocoa/three_ds_mouse_guide.m
+@@ -613,6 +613,59 @@
+    row.alignment = UIStackViewAlignmentTop;
+    [card addSubview:row];
+    ra_threeds_pin(row, card, UIEdgeInsetsMake(10.0, 12.0, 10.0, 12.0));
++   return card;
++}
++
++- (UIView *)mgChooseModeCardWithText:(NSString *)fullText route:(NSString *)route dark:(BOOL)dark
++{
++   UIView *card = [self mgCard:dark elevated:YES];
++   UIColor *accent = mg_accent_ink(dark);
++
++   /* Split existing 31-language mouse.guide.choose_fmt cleanly so the instruction stays calm
++    * and the settings route shines inside a distinct teal path chip. */
++   NSString *headline = fullText;
++   NSRange nl = [fullText rangeOfString:@"\n"];
++   if (nl.location != NSNotFound)
++      headline = [[fullText substringToIndex:nl.location] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
++
++   RADeckMouseGuideIllustView *miniMouse = [[RADeckMouseGuideIllustView alloc] init];
++   miniMouse.translatesAutoresizingMaskIntoConstraints = NO;
++   miniMouse.isAccessibilityElement = NO;
++   [miniMouse.widthAnchor constraintEqualToConstant:40.0].active = YES;
++   [miniMouse.heightAnchor constraintEqualToConstant:56.0].active = YES;
++
++   UILabel *hLbl = ra_threeds_text(headline, rd_font(12.5, UIFontWeightSemibold), rd_ink());
++   hLbl.numberOfLines = 0;
++
++   UIView *chipWrap = [[UIView alloc] init];
++   UIView *chip = [[UIView alloc] init];
++   chip.translatesAutoresizingMaskIntoConstraints = NO;
++   chip.layer.cornerRadius = 8.0;
++   chip.layer.cornerCurve = kCACornerCurveContinuous;
++   chip.backgroundColor = [accent colorWithAlphaComponent:dark ? 0.14 : 0.095];
++   chip.layer.borderWidth = 0.8;
++   chip.layer.borderColor = [accent colorWithAlphaComponent:dark ? 0.36 : 0.26].CGColor;
++
++   UILabel *rLbl = ra_threeds_text(route, rd_font(11.5, UIFontWeightBold), accent);
++   rLbl.numberOfLines = 0;
++   [chip addSubview:rLbl];
++   ra_threeds_pin(rLbl, chip, UIEdgeInsetsMake(4.5, 9.0, 4.5, 9.0));
++
++   [chipWrap addSubview:chip];
++   [NSLayoutConstraint activateConstraints:@[
++      [chip.topAnchor constraintEqualToAnchor:chipWrap.topAnchor],
++      [chip.bottomAnchor constraintEqualToAnchor:chipWrap.bottomAnchor],
++      [chip.leadingAnchor constraintEqualToAnchor:chipWrap.leadingAnchor],
++      [chip.trailingAnchor constraintLessThanOrEqualToAnchor:chipWrap.trailingAnchor]
++   ]];
++
++   UIStackView *txtCol = ra_threeds_stack(@[hLbl, chipWrap], YES, 7.0);
++   UIStackView *row = ra_threeds_stack(@[miniMouse, txtCol], NO, 12.0);
++   row.alignment = UIStackViewAlignmentCenter;
++   [card addSubview:row];
++   ra_threeds_pin(row, card, UIEdgeInsetsMake(12.0, 13.0, 12.0, 13.0));
++   card.isAccessibilityElement = YES;
++   card.accessibilityLabel = [NSString stringWithFormat:@"%@. %@", headline, route];
+    return card;
+ }
+ 
+@@ -716,9 +769,9 @@
+       NSString *choice = wii ? mouse : !(caps & CDMouseGuideCapMouse) ? gun :
+          [NSString stringWithFormat:@"%@ / %@", gun, mouse];
+       NSString *route = [NSString stringWithFormat:@"%@ → %@", input, choice];
+-      [self.stack addArrangedSubview:[self mgTipCard:CDLocFmt(@"mouse.guide.choose_fmt",
+-         @"In Game Settings, select an input mode for this game.\n%@", route)
+-         symbol:@"gearshape.fill" dark:dark]];
++      NSString *chooseTxt = CDLocFmt(@"mouse.guide.choose_fmt",
++         @"In Game Settings, select an input mode for this game.\n%@", route);
++      [self.stack addArrangedSubview:[self mgChooseModeCardWithText:chooseTxt route:route dark:dark]];
+       if (!connected)
+          [self.stack addArrangedSubview:[self mgStepsCardForPad:isPad dark:dark]];
+       else if (!isPad)
+--- /dev/null
++++ b/ui/drivers/cocoa/three_ds_whats_new.m
+@@ -0,0 +1,545 @@
++/* Reusable "What's New" Bottom Sheet (Option A Finalized Template)
++ * Included at the bottom of three_ds_controller_page.m right after three_ds_controller_quick_guide.m.
++ *
++ * Design contract:
++ *  - Calm hardware-manual tone (no ad gradients, no paywall cues, no top-right X button).
++ *  - Consistent top anchor: mint version pill -> title.
++ *  - Optional media slot (heroImage or heroView): shown when provided, omitted cleanly when nil.
++ *  - Auto-switches between Single-Item mode (body + optional path note) and Multi-Item mode (2+ items list).
++ *  - Marks seenVersion ONLY on explicit user dismiss (Got It, swipe-down, backdrop tap, or pad A/B).
++ *  - Consumes all CartDeckPadNavEvent actions while open with key-release guard so nothing bleeds through.
++ *
++ * Release content is local to the app bundle. */
++
++static NSString *const cd_whats_new_seen_version_key = @"CartDeckWhatsNewSeenVersion";
++
++__attribute__((unused))
++static NSString *cd_whats_new_seen_version(void)
++{
++   NSString *v = [[NSUserDefaults standardUserDefaults] stringForKey:cd_whats_new_seen_version_key];
++   return v.length ? v : nil;
++}
++
++static void cd_whats_new_mark_seen(NSString *versionKey)
++{
++   if (!versionKey.length) return;
++   [[NSUserDefaults standardUserDefaults] setObject:versionKey forKey:cd_whats_new_seen_version_key];
++}
++
++@interface CDWhatsNewItem : NSObject
++@property(nonatomic, copy) NSString *iconSymbol; /* SF Symbol name, e.g. @"cpu" */
++@property(nonatomic, copy) NSString *title;
++@property(nonatomic, copy) NSString *detail;
++@property(nonatomic, copy) NSString *pathHint;   /* Optional monospace settings path */
+++ (instancetype)itemWithSymbol:(NSString *)sym title:(NSString *)title detail:(NSString *)detail pathHint:(NSString *)pathHint;
++@end
++
++@implementation CDWhatsNewItem
+++ (instancetype)itemWithSymbol:(NSString *)sym title:(NSString *)title detail:(NSString *)detail pathHint:(NSString *)pathHint
++{
++   CDWhatsNewItem *it = [[CDWhatsNewItem alloc] init];
++   it.iconSymbol = sym;
++   it.title = title;
++   it.detail = detail;
++   it.pathHint = pathHint;
++   return it;
++}
++@end
++
++@interface CDWhatsNewRelease : NSObject
++@property(nonatomic, copy) NSString *versionKey;            /* e.g. @"1.0.7" */
++@property(nonatomic, copy) NSString *versionBadge;          /* e.g. @"What's New in CartDeck 1.0.7" */
++@property(nonatomic, copy) NSString *title;                 /* e.g. @"Meet Nova3DS" */
++@property(nonatomic, strong) UIImage *heroImage;            /* Optional bitmap screenshot/art (nil = omitted) */
++@property(nonatomic, assign) CGFloat heroAspectRatio;       /* Optional width/height (default 2.0 when heroImage set) */
++@property(nonatomic, strong) UIView *heroView;              /* Optional custom UIView art (nil = omitted) */
++@property(nonatomic, copy) NSString *body;                  /* Single-item summary */
++@property(nonatomic, copy) NSString *note;                  /* Optional calm secondary/path note (plain text) */
++@property(nonatomic, copy) NSAttributedString *attributedNote; /* Optional styled note (overrides plain note if set) */
++@property(nonatomic, copy) NSArray<CDWhatsNewItem *> *items;   /* 2+ items -> auto switches to icon list mode */
++@property(nonatomic, copy) NSString *confirmTitle;          /* Defaults to localized "Got It" */
++@end
++
++@implementation CDWhatsNewRelease
++@end
++
++// The first library scan writes the game count, including zero. Check before that scan.
++static NSString *const cd_update_id = @"1.0.7";
++static void cd_update_identify_install(void)
++{
++   NSUserDefaults *ud = NSUserDefaults.standardUserDefaults;
++   NSString *key = @"CartDeckNoticeBaseline107";
++   if (![ud objectForKey:key])
++      [ud setBool:([ud objectForKey:@"ThreeDSLastKnownGameCount"] != nil ||
++                   [ud arrayForKey:@"ThreeDSRecentGames"].count > 0 ||
++                   [ud arrayForKey:@"ThreeDSRecentAddedGames"].count > 0) forKey:key];
++}
++
++static BOOL cd_update_pending(void)
++{
++   return [NSUserDefaults.standardUserDefaults boolForKey:@"CartDeckNoticeBaseline107"] &&
++      ![cd_whats_new_seen_version() isEqual:cd_update_id];
++}
++
++static CDWhatsNewRelease *cd_whats_new_current_release(void)
++{
++   CDWhatsNewRelease *r = [CDWhatsNewRelease new];
++   r.versionKey = cd_update_id;
++   r.versionBadge = CDLoc(@"whatsnew.107.badge", @"What’s New in CartDeck 1.0.7");
++   r.title = CDLoc(@"whatsnew.107.title", @"Meet Nova3DS");
++   r.heroImage = [UIImage imageNamed:@"multisystem/Nova3DS.png"];
++   r.body = [NSString stringWithFormat:@"%@\n\n%@", CDLoc(@"whatsnew.107.body", @"Our new default 3DS core is designed to reduce stutter when you explore new areas or see new effects. Your per-game core choices stay the same."), CDLoc(@"whatsnew.107.jit", @"No JIT or async shaders required.")];
++   r.note = [NSString stringWithFormat:@"%@\n%@ → %@ → %@", CDLoc(@"whatsnew.107.switch", @"To switch to Azahar, go to"), CDLoc(@"game_settings.title", @"Game Settings"), CDLoc(@"gamepage.sec.advanced", @"Advanced"), CDLoc(@"core3ds.title", @"3DS Core")];
++   r.confirmTitle = CDLoc(@"controller.first.btn.got_it", @"Got It");
++   return r;
++}
++
++@interface RADeckWhatsNewSheet : RADeckSavePanel <UIAdaptivePresentationControllerDelegate>
++@property(nonatomic, strong) CDWhatsNewRelease *releaseInfo;
++@property(nonatomic, copy) void (^onWillDismiss)(BOOL dismissedByPad);
++@property(nonatomic, copy) void (^onDidDismiss)(void);
++@property(nonatomic, strong) UIScrollView *scrollView;
++@property(nonatomic, strong) UIButton *gotItBtn;
++@property(nonatomic, assign) BOOL armedForPadDismiss;
++@property(nonatomic, assign) BOOL closingNow;
++@property(nonatomic, assign) CFTimeInterval appearedAt;
++@property(nonatomic, strong) NSTimer *armTimer;
++@end
++
++@implementation RADeckWhatsNewSheet
++
++- (void)viewDidLoad
++{
++   [super viewDidLoad];
++   self.view.accessibilityViewIsModal = YES;
++
++   [self.stack removeFromSuperview];
++   self.scrollView = [[UIScrollView alloc] init];
++   self.scrollView.translatesAutoresizingMaskIntoConstraints = NO;
++   self.scrollView.alwaysBounceVertical = YES;
++   self.scrollView.showsVerticalScrollIndicator = YES;
++   self.scrollView.delaysContentTouches = NO;
++   [self.view addSubview:self.scrollView];
++   [self.scrollView addSubview:self.stack];
++
++   [NSLayoutConstraint activateConstraints:@[
++      [self.scrollView.topAnchor constraintEqualToAnchor:self.view.topAnchor constant:24.0],
++      [self.scrollView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
++      [self.scrollView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
++      [self.scrollView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
++
++      [self.stack.topAnchor constraintEqualToAnchor:self.scrollView.contentLayoutGuide.topAnchor constant:6.0],
++      [self.stack.leadingAnchor constraintEqualToAnchor:self.scrollView.frameLayoutGuide.leadingAnchor constant:18.0],
++      [self.stack.trailingAnchor constraintEqualToAnchor:self.scrollView.frameLayoutGuide.trailingAnchor constant:-18.0],
++      [self.stack.bottomAnchor constraintEqualToAnchor:self.scrollView.contentLayoutGuide.bottomAnchor constant:-22.0]
++   ]];
++
++   self.stack.spacing = 13.0;
++   [self build];
++}
++
++- (void)viewWillAppear:(BOOL)animated
++{
++   [super viewWillAppear:animated];
++   if (self.presentationController)
++      self.presentationController.delegate = self;
++   self.armedForPadDismiss = NO;
++   [self updatePadFocusVisuals];
++}
++
++- (void)viewDidAppear:(BOOL)animated
++{
++   [super viewDidAppear:animated];
++   self.appearedAt = CFAbsoluteTimeGetCurrent();
++   [self startArmingTimer];
++}
++
++- (void)viewWillDisappear:(BOOL)animated
++{
++   [super viewWillDisappear:animated];
++   [self stopArmingTimer];
++}
++
++- (void)dealloc
++{
++   [self stopArmingTimer];
++}
++
++- (void)startArmingTimer
++{
++   [self stopArmingTimer];
++   self.armedForPadDismiss = NO;
++   __weak RADeckWhatsNewSheet *weakSelf = self;
++   self.armTimer = [NSTimer scheduledTimerWithTimeInterval:0.025 repeats:YES block:^(NSTimer *t) {
++      RADeckWhatsNewSheet *s = weakSelf;
++      if (!s || s.closingNow) { [t invalidate]; return; }
++      BOOL settled = (CFAbsoluteTimeGetCurrent() - s.appearedAt) >= 0.14;
++      if (settled && !cd_controller_pad_action_held())
++      {
++         s.armedForPadDismiss = YES;
++         [s stopArmingTimer];
++      }
++   }];
++}
++
++- (void)stopArmingTimer
++{
++   [self.armTimer invalidate];
++   self.armTimer = nil;
++}
++
++- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection
++{
++   [super traitCollectionDidChange:previousTraitCollection];
++   if (self.isViewLoaded && self.traitCollection.userInterfaceStyle != previousTraitCollection.userInterfaceStyle)
++      [self build];
++}
++
++- (CGFloat)contentHeight
++{
++   CGFloat w = self.view.bounds.size.width;
++   if (w < 40.0) w = self.presentingViewController.view.bounds.size.width;
++   if (w < 40.0) w = UIScreen.mainScreen.bounds.size.width;
++   if (self.cachedPanelHeight > 0.0 && fabs(self.cachedPanelWidth - w) < 0.5)
++      return self.cachedPanelHeight;
++   CGFloat h = 24.0 + 6.0 + [self.stack systemLayoutSizeFittingSize:CGSizeMake(MAX(120.0, w - 36.0), UILayoutFittingCompressedSize.height)
++      withHorizontalFittingPriority:UILayoutPriorityRequired verticalFittingPriority:UILayoutPriorityFittingSizeLevel].height + 28.0;
++   self.cachedPanelWidth = w;
++   self.cachedPanelHeight = ceil(h);
++   return self.cachedPanelHeight;
++}
++
++- (void)finishDismissedByPad:(BOOL)byPad
++{
++   if (self.closingNow) return;
++   self.closingNow = YES;
++   [self stopArmingTimer];
++   cd_whats_new_mark_seen(self.releaseInfo.versionKey);
++   void (^willBlock)(BOOL) = self.onWillDismiss;
++   void (^didBlock)(void) = self.onDidDismiss;
++   self.onWillDismiss = nil;
++   self.onDidDismiss = nil;
++   if (willBlock) willBlock(byPad);
++   [self dismissViewControllerAnimated:!UIAccessibilityIsReduceMotionEnabled() completion:^{
++      if (didBlock) didBlock();
++   }];
++}
++
++- (void)presentationControllerDidDismiss:(UIPresentationController *)presentationController
++{
++   (void)presentationController;
++   if (self.closingNow) return;
++   self.closingNow = YES;
++   [self stopArmingTimer];
++   cd_whats_new_mark_seen(self.releaseInfo.versionKey);
++   void (^willBlock)(BOOL) = self.onWillDismiss;
++   void (^didBlock)(void) = self.onDidDismiss;
++   self.onWillDismiss = nil;
++   self.onDidDismiss = nil;
++   if (willBlock) willBlock(NO);
++   if (didBlock) didBlock();
++}
++
++- (void)gotItTapped
++{
++   rd_haptic(UIImpactFeedbackStyleLight);
++   [self finishDismissedByPad:NO];
++}
++
++- (void)updatePadFocusVisuals
++{
++   if (!self.gotItBtn) return;
++   BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
++   if (cocoa_threeds_pad_connected())
++   {
++      self.gotItBtn.layer.borderWidth = 2.0;
++      self.gotItBtn.layer.borderColor = cqg_green_ink(dark).CGColor;
++   }
++   else
++   {
++      self.gotItBtn.layer.borderWidth = 0.0;
++      self.gotItBtn.layer.borderColor = UIColor.clearColor.CGColor;
++   }
++}
++
++/* Consumes ALL pad events while presented so nothing leaks to Home Deck underneath. */
++- (BOOL)ra_padHandleAction:(NSString *)action repeat:(BOOL)isRepeat
++{
++   if (self.closingNow) return YES;
++   if ([action isEqualToString:@"down"] || [action isEqualToString:@"up"])
++   {
++      CGFloat step = [action isEqualToString:@"down"] ? 72.0 : -72.0;
++      CGFloat maxY = MAX(0.0, self.scrollView.contentSize.height - self.scrollView.bounds.size.height + self.scrollView.adjustedContentInset.bottom);
++      if (maxY > 4.0)
++      {
++         CGFloat nextY = MIN(MAX(0.0, self.scrollView.contentOffset.y + step), maxY);
++         [self.scrollView setContentOffset:CGPointMake(0, nextY) animated:YES];
++      }
++      return YES;
++   }
++   if (([action isEqualToString:@"confirm"] || [action isEqualToString:@"cancel"]) && !isRepeat && self.armedForPadDismiss)
++   {
++      rd_haptic(UIImpactFeedbackStyleLight);
++      [self finishDismissedByPad:YES];
++      return YES;
++   }
++   return YES;
++}
++
++- (UIView *)wnMultiListCard:(NSArray<CDWhatsNewItem *> *)items dark:(BOOL)dark
++{
++   UIColor *mint = cqg_accent_ink(dark);
++   UIView *card = [[UIView alloc] init];
++   card.layer.cornerRadius = 16.0;
++   card.layer.cornerCurve = kCACornerCurveContinuous;
++   card.clipsToBounds = YES;
++   card.backgroundColor = cqg_subtle_card_bg(dark);
++   card.layer.borderWidth = 0.85;
++   card.layer.borderColor = cqg_card_border(dark).CGColor;
++
++   UIStackView *col = ra_threeds_stack(@[], YES, 0);
++   [card addSubview:col];
++   ra_threeds_pin(col, card, UIEdgeInsetsZero);
++
++   for (NSUInteger i = 0; i < items.count; i++)
++   {
++      if (i > 0)
++      {
++         UIView *sep = [[UIView alloc] init];
++         sep.backgroundColor = rd_line();
++         [sep.heightAnchor constraintEqualToConstant:1.0 / MAX(1.0, UIScreen.mainScreen.scale)].active = YES;
++         [col addArrangedSubview:sep];
++      }
++      CDWhatsNewItem *it = items[i];
++      UIView *rowWrap = [[UIView alloc] init];
++
++      UIView *badge = [[UIView alloc] init];
++      badge.translatesAutoresizingMaskIntoConstraints = NO;
++      badge.layer.cornerRadius = 9.0;
++      badge.layer.cornerCurve = kCACornerCurveContinuous;
++      badge.backgroundColor = [mint colorWithAlphaComponent:dark ? 0.14 : 0.09];
++      badge.layer.borderWidth = 0.8;
++      badge.layer.borderColor = [mint colorWithAlphaComponent:dark ? 0.34 : 0.25].CGColor;
++      [badge.widthAnchor constraintEqualToConstant:30.0].active = YES;
++      [badge.heightAnchor constraintEqualToConstant:30.0].active = YES;
++
++      NSString *sym = it.iconSymbol.length ? it.iconSymbol : @"sparkles";
++      UIImage *img = [[UIImage systemImageNamed:sym
++         withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:13.5 weight:UIFontWeightSemibold]]
++         imageWithTintColor:mint renderingMode:UIImageRenderingModeAlwaysOriginal];
++      UIImageView *iv = [[UIImageView alloc] initWithImage:img];
++      iv.translatesAutoresizingMaskIntoConstraints = NO;
++      [badge addSubview:iv];
++      [NSLayoutConstraint activateConstraints:@[
++         [iv.centerXAnchor constraintEqualToAnchor:badge.centerXAnchor],
++         [iv.centerYAnchor constraintEqualToAnchor:badge.centerYAnchor]
++      ]];
++
++      NSMutableArray<UIView *> *txtViews = [NSMutableArray array];
++      if (it.title.length)
++      {
++         UILabel *tLbl = ra_threeds_text(it.title, rd_font(13.5, UIFontWeightBold), rd_ink());
++         tLbl.numberOfLines = 0;
++         [txtViews addObject:tLbl];
++      }
++      if (it.detail.length)
++      {
++         UILabel *dLbl = ra_threeds_text(it.detail, rd_font(12.2, UIFontWeightRegular), rd_sub());
++         dLbl.numberOfLines = 0;
++         [txtViews addObject:dLbl];
++      }
++      if (it.pathHint.length)
++      {
++         UILabel *pLbl = ra_threeds_text(it.pathHint, [UIFont monospacedSystemFontOfSize:10.8 weight:UIFontWeightSemibold], mint);
++         pLbl.numberOfLines = 0;
++         [txtViews addObject:pLbl];
++      }
++      UIStackView *txtCol = ra_threeds_stack(txtViews, YES, 2.5);
++      UIStackView *line = ra_threeds_stack(@[badge, txtCol], NO, 11.0);
++      line.alignment = UIStackViewAlignmentTop;
++      [rowWrap addSubview:line];
++      ra_threeds_pin(line, rowWrap, UIEdgeInsetsMake(11.5, 12.5, 11.5, 12.5));
++      [col addArrangedSubview:rowWrap];
++   }
++   return card;
++}
++
++- (void)build
++{
++   if (!self.scrollView) return;
++   for (UIView *v in [self.stack.arrangedSubviews copy]) [v removeFromSuperview];
++   self.armed = nil;
++   self.gotItBtn = nil;
++   self.cachedPanelHeight = 0;
++
++   CDWhatsNewRelease *r = self.releaseInfo;
++   if (!r) return;
++
++   BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
++   UIColor *mint = cqg_accent_ink(dark);
++
++   /* 1. Consistent Top Anchor: Compact mint version pill -> Bold Title (No X button, no LCD bar) */
++   NSMutableArray<UIView *> *hdrItems = [NSMutableArray array];
++   if (r.versionBadge.length)
++   {
++      UIView *pillWrap = [[UIView alloc] init];
++      UIView *pill = [[UIView alloc] init];
++      pill.translatesAutoresizingMaskIntoConstraints = NO;
++      pill.layer.cornerRadius = 9.0;
++      pill.layer.cornerCurve = kCACornerCurveContinuous;
++      pill.backgroundColor = [mint colorWithAlphaComponent:dark ? 0.13 : 0.09];
++      pill.layer.borderWidth = 0.8;
++      pill.layer.borderColor = [mint colorWithAlphaComponent:dark ? 0.34 : 0.25].CGColor;
++
++      UIView *dot = [[UIView alloc] init];
++      dot.translatesAutoresizingMaskIntoConstraints = NO;
++      dot.layer.cornerRadius = 3.0;
++      dot.backgroundColor = mint;
++      [dot.widthAnchor constraintEqualToConstant:6.0].active = YES;
++      [dot.heightAnchor constraintEqualToConstant:6.0].active = YES;
++
++      UILabel *vLbl = ra_threeds_text(r.versionBadge, rd_font(11.2, UIFontWeightBold), mint);
++      vLbl.numberOfLines = 1;
++      vLbl.lineBreakMode = NSLineBreakByTruncatingTail;
++
++      UIStackView *pRow = ra_threeds_stack(@[dot, vLbl], NO, 6.0);
++      pRow.alignment = UIStackViewAlignmentCenter;
++      [pill addSubview:pRow];
++      ra_threeds_pin(pRow, pill, UIEdgeInsetsMake(4.0, 9.5, 4.0, 9.5));
++
++      [pillWrap addSubview:pill];
++      [NSLayoutConstraint activateConstraints:@[
++         [pill.topAnchor constraintEqualToAnchor:pillWrap.topAnchor],
++         [pill.bottomAnchor constraintEqualToAnchor:pillWrap.bottomAnchor],
++         [pill.leadingAnchor constraintEqualToAnchor:pillWrap.leadingAnchor],
++         [pill.trailingAnchor constraintLessThanOrEqualToAnchor:pillWrap.trailingAnchor]
++      ]];
++      [hdrItems addObject:pillWrap];
++   }
++   if (r.title.length)
++   {
++      UILabel *titleLbl = ra_threeds_text(r.title, rd_font(21.0, UIFontWeightHeavy), rd_ink());
++      titleLbl.numberOfLines = 0;
++      titleLbl.accessibilityTraits = UIAccessibilityTraitHeader;
++      [hdrItems addObject:titleLbl];
++   }
++   if (hdrItems.count)
++   {
++      UIStackView *hdrCol = ra_threeds_stack(hdrItems, YES, 6.5);
++      [self.stack addArrangedSubview:hdrCol];
++   }
++
++   /* 2. Optional Flexible Media Slot (heroImage or heroView; completely omitted if neither is set) */
++   if (r.heroImage || r.heroView)
++   {
++      UIView *mediaBox = [[UIView alloc] init];
++      mediaBox.layer.cornerRadius = 16.0;
++      mediaBox.layer.cornerCurve = kCACornerCurveContinuous;
++      mediaBox.clipsToBounds = YES;
++      mediaBox.backgroundColor = cqg_elevated_card_bg(dark);
++      mediaBox.layer.borderWidth = 0.85;
++      mediaBox.layer.borderColor = cqg_card_border(dark).CGColor;
++
++      if (r.heroView)
++      {
++         r.heroView.translatesAutoresizingMaskIntoConstraints = NO;
++         [mediaBox addSubview:r.heroView];
++         ra_threeds_pin(r.heroView, mediaBox, UIEdgeInsetsMake(12.0, 12.0, 12.0, 12.0));
++      }
++      else if (r.heroImage)
++      {
++         UIImageView *iv = [[UIImageView alloc] initWithImage:r.heroImage];
++         iv.translatesAutoresizingMaskIntoConstraints = NO;
++         iv.contentMode = UIViewContentModeScaleAspectFit;
++         CGFloat ratio = r.heroAspectRatio > 0.2 ? r.heroAspectRatio
++            : (r.heroImage.size.height > 1.0 ? (r.heroImage.size.width / r.heroImage.size.height) : 2.0);
++         [mediaBox addSubview:iv];
++         ra_threeds_pin(iv, mediaBox, UIEdgeInsetsZero);
++         NSLayoutConstraint *ar = [iv.widthAnchor constraintEqualToAnchor:iv.heightAnchor multiplier:MIN(MAX(ratio, 1.2), 2.8)];
++         ar.priority = UILayoutPriorityDefaultHigh;
++         ar.active = YES;
++         [iv.heightAnchor constraintLessThanOrEqualToConstant:196.0].active = YES;
++      }
++      [self.stack addArrangedSubview:mediaBox];
++   }
++
++   /* 3. Content Body: Auto-switch between Multi-Item List (2+ items) vs Single-Item Copy */
++   if (r.items.count >= 2)
++   {
++      [self.stack addArrangedSubview:[self wnMultiListCard:r.items dark:dark]];
++   }
++   else
++   {
++      if (r.body.length)
++      {
++         UILabel *bodyLbl = ra_threeds_text(r.body, rd_font(13.8, UIFontWeightMedium), [rd_ink() colorWithAlphaComponent:0.90]);
++         bodyLbl.numberOfLines = 0;
++         [self.stack addArrangedSubview:bodyLbl];
++      }
++      if (r.attributedNote.length || r.note.length)
++      {
++         UIView *noteBox = [[UIView alloc] init];
++         noteBox.layer.cornerRadius = 13.0;
++         noteBox.layer.cornerCurve = kCACornerCurveContinuous;
++         noteBox.backgroundColor = cqg_subtle_card_bg(dark);
++         noteBox.layer.borderWidth = 0.85;
++         noteBox.layer.borderColor = cqg_card_border(dark).CGColor;
++
++         UILabel *nLbl = [[UILabel alloc] init];
++         nLbl.translatesAutoresizingMaskIntoConstraints = NO;
++         nLbl.numberOfLines = 0;
++         if (r.attributedNote.length)
++         {
++            nLbl.attributedText = r.attributedNote;
++         }
++         else
++         {
++            nLbl.text = r.note;
++            nLbl.font = rd_font(12.2, UIFontWeightRegular);
++            nLbl.textColor = rd_sub();
++         }
++         [noteBox addSubview:nLbl];
++         ra_threeds_pin(nLbl, noteBox, UIEdgeInsetsMake(10.0, 12.0, 10.0, 12.0));
++         [self.stack addArrangedSubview:noteBox];
++      }
++   }
++
++   /* 4. Primary Confirm Button: "Got It" (>= 48pt height) */
++   UIButton *gotIt = [UIButton buttonWithType:UIButtonTypeSystem];
++   gotIt.translatesAutoresizingMaskIntoConstraints = NO;
++   [gotIt.heightAnchor constraintGreaterThanOrEqualToConstant:48.0].active = YES;
++   gotIt.layer.cornerRadius = 14.0;
++   gotIt.layer.cornerCurve = kCACornerCurveContinuous;
++   gotIt.backgroundColor = rd_ink();
++   [gotIt setTitleColor:rd_bg() forState:UIControlStateNormal];
++   gotIt.titleLabel.font = rd_font(15.0, UIFontWeightBold);
++   gotIt.titleLabel.numberOfLines = 1;
++   gotIt.titleLabel.adjustsFontSizeToFitWidth = YES;
++   gotIt.titleLabel.minimumScaleFactor = 0.85;
++   NSString *btnTitle = r.confirmTitle.length ? r.confirmTitle : CDLoc(@"controller.first.btn.got_it", @"Got It");
++   [gotIt setTitle:btnTitle forState:UIControlStateNormal];
++   [gotIt addTarget:self action:@selector(gotItTapped) forControlEvents:UIControlEventTouchUpInside];
++   self.gotItBtn = gotIt;
++   [self.stack addArrangedSubview:gotIt];
++
++   [self updatePadFocusVisuals];
++}
++
++@end
++
++__attribute__((unused))
++static void cd_present_whats_new(UIViewController *host, CDWhatsNewRelease *releaseInfo,
++   void (^onWillDismiss)(BOOL dismissedByPad), void (^onDidDismiss)(void))
++{
++   if (!host || !releaseInfo) return;
++   RADeckWhatsNewSheet *sheet = [[RADeckWhatsNewSheet alloc] init];
++   sheet.releaseInfo = releaseInfo;
++   sheet.onWillDismiss = onWillDismiss;
++   sheet.onDidDismiss = onDidDismiss;
++   rgp_present_panel(host, sheet);
++}
++
++static void cd_update_present(UIViewController *host, void (^will)(BOOL), dispatch_block_t did)
++{
++   cd_present_whats_new(host, cd_whats_new_current_release(), will, did);
++}
